@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Popup nivel de prácticas completo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 540px; padding: 0; font-family: 'Inter', system-ui, sans-serif">
+  <dc-import name="ModalCelebracion" wide="{{ true }}" lines="{{ lines }}" body="{{ body }}" cta="Seguir avanzando" ctaIcon="party" hint-size="540px,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":540,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      lines: ['¡Felicitaciones, Súper Profe!', 'Completaste todas las prácticas clave'],
+      body: [{ text: 'Tu dedicación y constancia te han permitido alcanzar todas las habilidades de este nivel. ¡Un nuevo desafío te espera!' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

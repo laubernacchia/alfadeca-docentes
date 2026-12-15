@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Próximo acompañamiento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes vmFade{from{opacity:0}to{opacity:1}}
+@keyframes vmFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes vmPop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes vmPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes vmStepA{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes vmStepB{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes vmShake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.vm-ovl{position:fixed;top:0;left:0;right:0;bottom:0;z-index:120;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:vmFade .3s ease both}
+.vm-ovl-out{animation:vmFadeOut .24s ease both}
+.vm-wrap{position:fixed;top:0;left:0;right:0;bottom:0;z-index:121;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none}
+.vm-dlg{pointer-events:auto;animation:vmPop .5s cubic-bezier(.32,.72,0,1) both}
+.vm-dlg-out{animation:vmPopOut .24s ease both}
+.vm-step{animation-duration:.4s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.vm-x{transition:background-color .2s ease}
+.vm-x:hover{background:#EEF2F9}
+.vm-x:focus-visible,.vm-ta:focus-visible,.vm-mot:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.vm-mot{background:#FFFFFF;color:#1F2A37;border:1px solid #C9D3DD;transition:background-color .2s ease,border-color .2s ease,color .2s ease,padding .25s ease}
+.vm-mot:hover{border-color:#5890C8;background:#EEF2F9}
+.vm-mot-on,.vm-mot-on:hover{background:#004676;border-color:#004676;color:#FFFFFF}
+.vm-check{display:none}
+.vm-mot-on .vm-check{display:inline-flex;animation:vmPopC .3s cubic-bezier(.22,1,.36,1)}
+@keyframes vmPopC{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.vm-ta{transition:border-color .2s ease}
+.vm-ta:hover{border-color:#5890C8}
+.vm-err{animation:vmShake .35s ease}
+@media (prefers-reduced-motion:reduce){.vm-ovl,.vm-dlg,.vm-step{animation:none}}
+</style>
+</helmet>
+<div>
+  <div class="{{ ovlCls }}" aria-hidden="true" onClick="{{ cerrar }}"></div>
+  <div class="vm-wrap">
+    <div class="{{ dlgCls }}" role="dialog" aria-modal="true" aria-labelledby="vm-t" style="width: min(600px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 26px 28px 26px 28px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 14px">
+          <span aria-hidden="true" style="flex: 0 0 auto; width: 56px; height: 60px; border-radius: 14px; border: 1px solid #DCE3EA; overflow: hidden; display: flex; flex-direction: column; text-align: center">
+            <span style="height: 18px; background: #EEF2F9; color: #004676; font-size: 15px; line-height: 20px; font-weight: 700">{{ mesCorto }}</span>
+            <span style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #004676">{{ dia }}</span>
+          </span>
+          <span style="display: flex; flex-direction: column">
+            <h2 id="vm-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">{{ titulo }}</h2>
+            <span style="font-size: 16px; color: #5F6B78">{{ subtitulo }}</span>
+          </span>
+        </div>
+        <button class="vm-x" aria-label="Cerrar" onClick="{{ cerrar }}" style="flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+
+      <sc-if value="{{ enInfo }}" hint-placeholder-val="{{ true }}">
+        <div class="vm-step" style="animation-name: vmStepB">
+          <sc-if value="{{ haySolicitud }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; font-size: 16px; line-height: 20px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <span><strong style="font-weight: 700">Cambio de fecha solicitado.</strong> Propusiste el&nbsp;{{ solicitudFecha }}&nbsp;({{ solicitudMotivo }}). Leandro te confirmará la nueva fecha.</span>
+            </div>
+          </sc-if>
+          <dl style="margin: 18px 0 0 0; display: grid; grid-template-columns: 140px 1fr; row-gap: 0">
+            <sc-for list="{{ filas }}" as="f" hint-placeholder-count="4">
+              <dt style="padding: 12px 0; border-top: 1px solid #EEF1F4; font-size: 16px; color: #5F6B78">{{ f.k }}</dt>
+              <dd style="margin: 0; padding: 12px 0; border-top: 1px solid #EEF1F4; font-size: 16px; line-height: 21px; color: #1F2A37">{{ f.v }}</dd>
+            </sc-for>
+          </dl>
+          <div style="margin-top: 6px; padding: 14px 16px; border-radius: 14px; background: #EEF2F9">
+            <span style="font-size: 16px; font-weight: 700; color: #004676">Para prepararte</span>
+            <ul style="margin: 8px 0 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+              <sc-for list="{{ preparar }}" as="p" hint-placeholder-count="3">
+                <li style="display: flex; gap: 8px; font-size: 16px; line-height: 20px; color: #3B4652"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ p }}</li>
+              </sc-for>
+            </ul>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 22px">
+            <dc-import name="Boton" label="{{ cambioLabel }}" variant="outline" icon="pencil" onClick="{{ irCambio }}" hint-size="230px,46px"></dc-import>
+            <dc-import name="Boton" label="Entendido" variant="primary" icon="check" onClick="{{ cerrar }}" hint-size="150px,46px"></dc-import>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ enCambio }}" hint-placeholder-val="{{ false }}">
+        <div class="vm-step" style="animation-name: vmStepA">
+          <p style="margin: 16px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">Propón una nueva fecha y cuéntale a tu mentor por qué. El acompañamiento se mantiene el 28 May, 2026 hasta que Leandro confirme el cambio.</p>
+          <div style="position: relative; z-index: 3; margin-top: 16px; max-width: 300px"><dc-import name="DateField" label="Nueva fecha propuesta" value="{{ fecha }}" today="2026-05-20" onChange="{{ setFecha }}" hint-size="100%,80px"></dc-import></div>
+          <span style="display: block; margin-top: 16px; font-size: 16px; line-height: 22px">Motivo</span>
+          <div role="radiogroup" aria-label="Motivo del cambio" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+            <sc-for list="{{ motivos }}" as="m" hint-placeholder-count="5">
+              <button role="radio" aria-checked="{{ m.sel }}" class="{{ m.cls }}" onClick="{{ m.pick }}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 19px; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer"><span class="vm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{{ m.l }}</button>
+            </sc-for>
+          </div>
+          <label for="vm-ta" style="display: block; margin-top: 16px; margin-bottom: 6px; font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">¿Por qué necesitas cambiarla? <span style="font-size: 15px; color: #5F6B78">{{ taHint }}</span></label>
+          <textarea id="vm-ta" class="vm-ta" rows="3" maxlength="240" value="{{ porque }}" onChange="{{ setPorque }}" placeholder="Ej.: Ese día tenemos el acto del Día del Libro en el colegio." style="display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px 16px; border: 1px solid #C9D3DD; border-radius: 16px; font-family: inherit; font-size: 16px; line-height: 21px; color: #1F2A37; resize: none"></textarea>
+          <sc-if value="{{ hayError }}" hint-placeholder-val="{{ false }}">
+            <p class="vm-err" role="alert" style="margin: 10px 0 0 0; font-size: 15px; font-weight: 600; color: #C0353F">{{ error }}</p>
+          </sc-if>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 22px">
+            <dc-import name="Boton" label="Volver" variant="text" icon="arrowLeft" onClick="{{ volver }}" hint-size="120px,46px"></dc-import>
+            <dc-import name="Boton" label="Enviar solicitud" variant="primary" icon="check" onClick="{{ enviar }}" hint-size="190px,46px"></dc-import>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"solicitud":{"editor":null},"onClose":{"editor":null},"onEnviar":{"editor":null},"$preview":{"width":900,"height":760}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const paso = st.paso || 'info';
+    const MES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const fmt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return String(d).padStart(2, '0') + ' ' + MES[m - 1] + ', ' + y; };
+    const fecha = st.fecha || '2026-05-28';
+    const motivos = ['Actividad del colegio', 'Licencia o permiso', 'Suspensión de clases', 'Evaluación del curso', 'Otro'];
+    const mot = st.motivo || null;
+    const sol = this.props.solicitud || null;
+    const cerrar = () => { this.setState({ out: true }); clearTimeout(this._t); this._t = setTimeout(() => { if (this.props.onClose) this.props.onClose(); }, 240); };
+    return {
+      ovlCls: st.out ? 'vm-ovl vm-ovl-out' : 'vm-ovl',
+      dlgCls: st.out ? 'vm-dlg vm-dlg-out' : 'vm-dlg',
+      cerrar,
+      mesCorto: 'May', dia: '28',
+      titulo: paso === 'info' ? 'Próximo acompañamiento' : 'Solicitar cambio de fecha',
+      subtitulo: 'Jueves 28 May, 2026 · 10:00 a 11:30',
+      enInfo: paso === 'info',
+      enCambio: paso === 'cambio',
+      haySolicitud: !!sol,
+      solicitudFecha: sol ? fmt(sol.fecha) : '',
+      solicitudMotivo: sol ? sol.motivo.toLowerCase() : '',
+      cambioLabel: sol ? 'Editar solicitud' : 'Solicitar cambio de fecha',
+      filas: [
+        { k: 'Mentor', v: 'Leandro Ávila' },
+        { k: 'Curso', v: '1° Básico A · San Agustín de Atacama' },
+        { k: 'Qué se hará', v: 'Observación de clase y Monitoreo 3 (Pasos 3 a 5).' },
+        { k: 'Duración', v: '90 minutos, durante la clase de lenguaje.' }
+      ],
+      preparar: ['Ten listo el Libro A en el Paso 4, que corresponde a esa semana.', 'Revisa el feedback del acompañamiento del 14 May, 2026.', 'Prepara la lista de estudiantes en apoyo para conversar sobre ellos.'],
+      irCambio: () => this.setState({ paso: 'cambio', err: null, fecha: sol ? sol.fecha : st.fecha, motivo: sol ? sol.motivo : st.motivo, porque: sol ? sol.porque : st.porque }),
+      volver: () => this.setState({ paso: 'info', err: null }),
+      fecha,
+      setFecha: (v) => this.setState({ fecha: v, err: null }),
+      motivos: motivos.map((l) => ({ l, sel: l === mot ? 'true' : 'false', cls: l === mot ? 'vm-mot vm-mot-on' : 'vm-mot', pick: () => this.setState({ motivo: l, err: null }) })),
+      porque: st.porque || '',
+      setPorque: (e) => this.setState({ porque: e && e.target ? e.target.value : e, err: null }),
+      taHint: mot === 'Otro' ? '(obligatorio)' : '(opcional)',
+      hayError: !!st.err,
+      error: st.err || '',
+      enviar: () => {
+        const p = (st.porque || '').trim();
+        let err = null;
+        if (fecha === '2026-05-28') err = 'Elige una fecha distinta al 28 May, 2026.';
+        else if (fecha <= '2026-05-20') err = 'La nueva fecha tiene que ser posterior a hoy.';
+        else if (!mot) err = 'Elige un motivo.';
+        else if (mot === 'Otro' && !p) err = 'Cuéntale a tu mentor por qué necesitas el cambio.';
+        if (err) { this.setState({ err, errN: (st.errN || 0) + 1 }); return; }
+        if (this.props.onEnviar) this.props.onEnviar({ fecha, fechaTxt: fmt(fecha), motivo: mot, porque: p });
+        cerrar();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

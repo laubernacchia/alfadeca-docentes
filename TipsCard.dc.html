@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Antes de comenzar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes alfCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes alfTipIn{0%{opacity:0;transform:translateY(14px) scale(.985);filter:blur(4px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes alfWand{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}}
+@keyframes alfSpark{0%,100%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}}
+.alf-tips{animation:alfCardIn .55s cubic-bezier(.22,1,.36,1) .08s both}
+.alf-tip{animation:alfTipIn .7s cubic-bezier(.22,1,.36,1) both}
+.alf-wand{animation:alfWand 1s ease-in-out .35s both;transform-origin:20% 80%}
+.alf-spark{animation:alfSpark .9s ease-out .55s both;transform-origin:center;transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){.alf-tips,.alf-tip,.alf-wand,.alf-spark{animation:none}}
+</style>
+</helmet>
+<aside class="alf-tips" aria-labelledby="alf-tips-title" style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 22px 22px 18px 22px; display: flex; flex-direction: column; gap: 16px; font-family: 'Inter', system-ui, sans-serif">
+  <div style="display: flex; align-items: center; gap: 12px; padding-left: 4px">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <g class="alf-wand"><path d="M4 20 15 9" stroke="#1F2A37" stroke-width="2" stroke-linecap="round"></path><path d="M15 9l2-2" stroke="#E2A400" stroke-width="2.6" stroke-linecap="round"></path></g>
+      <path class="alf-spark" d="M19 2.5v3M17.5 4h3" stroke="#E2A400" stroke-width="1.6" stroke-linecap="round"></path>
+      <path class="alf-spark" d="M21 9.5v2M20 10.5h2" stroke="#5890C8" stroke-width="1.6" stroke-linecap="round"></path>
+      <path class="alf-spark" d="M11 3v2M10 4h2" stroke="#E84C64" stroke-width="1.6" stroke-linecap="round"></path>
+    </svg>
+    <h2 id="alf-tips-title" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Antes de comenzar</h2>
+  </div>
+  <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{ tips }}" as="tip" hint-placeholder-count="5">
+      <li class="alf-tip" style="animation-delay: {{ tip.delay }}; display: flex; gap: 10px; padding: 11px 14px; background: #F6F5EF; border-radius: 4px; font-size: 15px; line-height: 20px; color: #2B3440">
+        <span aria-hidden="true" style="flex: 0 0 auto; width: 4px; height: 4px; margin-top: 7px; border-radius: 50%; background: #2B3440"></span>
+        <span>{{ tip.text }}</span>
+      </li>
+    </sc-for>
+  </ul>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tips":{"editor":null},"$preview":{"width":432,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const list = Array.isArray(this.props.tips) ? this.props.tips : [
+      'El requisito principal para que el estudiante apruebe el nivel es su capacidad para leer e interpretar la comprensión.',
+      'Cada nivel corresponde al material y a los requisitos de los libros de trabajo.',
+      'Se espera que un estudiante promedio avance aproximadamente dos niveles por año.',
+      'La evaluación siempre finaliza cuando el estudiante comienza a presentar dificultades.',
+      'Si un estudiante tiene dificultades para leer el texto de comprensión, la evaluadora revisará sus conocimientos fónicos, lectura de palabras y fluidez.'
+    ];
+    return {
+      tips: list.map((text, i) => ({ text, delay: (420 + i * 170) + 'ms' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

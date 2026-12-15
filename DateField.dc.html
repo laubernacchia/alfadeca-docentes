@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Campo de fecha</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+.alf-df{border:1px solid #C9D3DD;transition:border-color .2s ease,box-shadow .2s ease}
+.alf-df:hover{border-color:#5890C8}
+.alf-df:focus-visible{outline:none;border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.35)}
+.alf-df-open{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.25)}
+@keyframes alfCalIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.alf-cal{animation:alfCalIn .24s cubic-bezier(.22,1,.36,1) backwards;transform-origin:top left}
+.alf-day{border:0;background:transparent;color:#1F2A37;transition:background-color .15s ease,color .15s ease,transform .15s ease}
+.alf-day:hover{background:#EEF2F9}
+.alf-day:active{transform:scale(.94)}
+.alf-day:focus-visible,.alf-nav-b:focus-visible,.alf-today:focus-visible{outline:2px solid #5890C8;outline-offset:1px}
+.alf-day-today{box-shadow:inset 0 0 0 1.5px #5890C8}
+.alf-day-sel,.alf-day-sel:hover{background:#004676;color:#FFFFFF}
+.alf-nav-b{transition:background-color .15s ease}
+.alf-nav-b:hover{background:#EEF2F9}
+.alf-today{transition:background-color .15s ease}
+.alf-today:hover{background:#EEF2F9}
+</style>
+</helmet>
+<div style="position: relative; display: flex; flex-direction: column; gap: 6px; font-family: 'Inter', system-ui, sans-serif">
+  <span style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">{{ label }}</span>
+  <button class="{{ fieldCls }}" aria-haspopup="dialog" aria-expanded="{{ expanded }}" aria-label="{{ aria }}" onClick="{{ toggle }}" style="height: 46px; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-radius: 999px; background: #FFFFFF; color: #1F2A37; font-family: inherit; font-size: 16px; text-align: left; cursor: pointer">
+    <span style="color: {{ shownColor }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ shown }}</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"></path></svg>
+  </button>
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" onClick="{{ close }}" style="position: fixed; inset: 0; z-index: 30"></div>
+    <div class="alf-cal" role="dialog" aria-label="Elegir fecha" style="position: absolute; top: 80px; left: 0; z-index: 31; width: 300px; box-sizing: border-box; padding: 14px 14px 10px 14px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; box-shadow: 0 4px 12px rgba(11,30,48,.10), 0 22px 52px rgba(11,30,48,.26), 0 2px 6px rgba(11,58,91,.06)">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px">
+        <button class="alf-nav-b" aria-label="Mes anterior" onClick="{{ prev }}" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        </button>
+        <span aria-live="polite" style="font-size: 16px; font-weight: 700; color: #004676">{{ mesTxt }}</span>
+        <button class="alf-nav-b" aria-label="Mes siguiente" onClick="{{ next }}" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-bottom: 2px">
+        <sc-for list="{{ dows }}" as="d" hint-placeholder-count="7"><span style="height: 26px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #6B7684">{{ d }}</span></sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+        <sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+          <div style="display: flex; justify-content: center">
+            <sc-if value="{{ c.blank }}" hint-placeholder-val="{{ false }}"><span style="width: 36px; height: 36px"></span></sc-if>
+            <sc-if value="{{ c.day }}" hint-placeholder-val="{{ true }}">
+              <button class="{{ c.cls }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.sel }}" onClick="{{ c.pick }}" style="width: 36px; height: 36px; border-radius: 50%; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; padding: 0">{{ c.n }}</button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 6px; padding-top: 6px; border-top: 1px solid #EEF1F4">
+        <button class="alf-today" onClick="{{ hoy }}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #004676; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Hoy</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"Fecha"},"value":{"editor":"text","default":"2026-05-20"},"today":{"editor":"text","default":"2026-05-20"},"placeholder":{"editor":"text","default":"dd/mm/aaaa"},"onChange":{"editor":null},"$preview":{"width":320,"height":80}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const pad = (x) => String(x).padStart(2, '0');
+    const today = this.props.today ?? '2026-05-20';
+    const value = this.props.onChange ? (this.props.value ?? '2026-05-20') : (st.value ?? this.props.value ?? '2026-05-20');
+    const vacio = !value;
+    const [vy, vm, vd] = (value || today).split('-').map(Number);
+    const viewY = st.viewY ?? vy;
+    const viewM = st.viewM ?? vm;
+    const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const first = new Date(viewY, viewM - 1, 1).getDay();
+    const lead = (first + 6) % 7;
+    const days = new Date(viewY, viewM, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ blank: true, day: false });
+    for (let d = 1; d <= days; d++) {
+      const iso = viewY + '-' + pad(viewM) + '-' + pad(d);
+      const sel = iso === value;
+      const isToday = iso === today;
+      cells.push({
+        blank: false, day: true, n: d,
+        sel: sel ? 'true' : 'false',
+        aria: d + ' de ' + meses[viewM - 1] + ' de ' + viewY,
+        cls: 'alf-day' + (isToday ? ' alf-day-today' : '') + (sel ? ' alf-day-sel' : ''),
+        pick: () => this.choose(iso)
+      });
+    }
+    const open = !!st.open;
+    const shown = vacio ? (this.props.placeholder || 'dd/mm/aaaa') : pad(vd) + '/' + pad(vm) + '/' + vy;
+    const shownColor = vacio ? '#6B7684' : '#1F2A37';
+    const move = (delta) => {
+      let m = viewM + delta, y = viewY;
+      if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+      this.setState({ viewM: m, viewY: y });
+    };
+    return {
+      label: this.props.label ?? 'Fecha',
+      shown, shownColor,
+      aria: (this.props.label ?? 'Fecha') + ': ' + shown,
+      open,
+      expanded: open ? 'true' : 'false',
+      fieldCls: open ? 'alf-df alf-df-open' : 'alf-df',
+      toggle: () => this.setState({ open: !open, viewY: vy, viewM: vm }),
+      close: () => this.setState({ open: false }),
+      prev: () => move(-1),
+      next: () => move(1),
+      hoy: () => this.choose(today),
+      mesTxt: meses[viewM - 1] + ' ' + viewY,
+      dows: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+      cells
+    };
+  }
+  choose(iso) {
+    this.setState({ value: iso, open: false });
+    if (this.props.onChange) this.props.onChange(iso);
+  }
+}
+</script>
+</body>
+</html>

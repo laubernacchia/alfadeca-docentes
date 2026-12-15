@@ -1,0 +1,535 @@
+{
+ "fuente": "Libros Alfadeca 2027 (1°: Libros A y B; 2°: Libros 1, 2 y 4 edición 2027, Libro 3 edición 2026). Listas \"¡Lee, tapa y escribe!\" de cada paso.",
+ "primero": {
+  "letras_por_paso": {
+   "Vocales": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+   ],
+   "1": [
+    "s",
+    "l"
+   ],
+   "2": [
+    "m",
+    "p"
+   ],
+   "3": [
+    "d",
+    "t"
+   ],
+   "4": [
+    "n",
+    "f"
+   ],
+   "5": [
+    "h",
+    "b"
+   ],
+   "6": [
+    "r",
+    "c"
+   ],
+   "7": [
+    "q",
+    "v"
+   ],
+   "8": [
+    "g",
+    "ñ",
+    "j"
+   ],
+   "9": [
+    "ll",
+    "x",
+    "z",
+    "y"
+   ],
+   "10": [
+    "k",
+    "ch",
+    "w"
+   ]
+  },
+  "palabras_por_paso": {
+   "1": [
+    "el",
+    "lo",
+    "es",
+    "al",
+    "se",
+    "si",
+    "le",
+    "la",
+    "sus",
+    "las"
+   ],
+   "2": [
+    "me",
+    "mi",
+    "más",
+    "mamá",
+    "papá",
+    "pues",
+    "su",
+    "ese",
+    "solo",
+    "les"
+   ],
+   "3": [
+    "de",
+    "del",
+    "dos",
+    "día",
+    "te",
+    "todo",
+    "todos",
+    "sido",
+    "está",
+    "los"
+   ],
+   "4": [
+    "ni",
+    "no",
+    "nos",
+    "fue",
+    "son",
+    "sin",
+    "uno",
+    "una",
+    "tan",
+    "en"
+   ],
+   "5": [
+    "ha",
+    "han",
+    "he",
+    "hasta",
+    "habas",
+    "bien",
+    "también",
+    "había",
+    "así",
+    "desde"
+   ],
+   "6": [
+    "como",
+    "cada",
+    "con",
+    "cuando",
+    "contra",
+    "era",
+    "sobre",
+    "entre",
+    "pero",
+    "forma"
+   ],
+   "7": [
+    "que",
+    "porque",
+    "quién",
+    "va",
+    "vida",
+    "ver",
+    "nuevo",
+    "esa",
+    "otra",
+    "Santiago"
+   ],
+   "8": [
+    "algo",
+    "gran",
+    "según",
+    "año",
+    "niños",
+    "señor",
+    "años",
+    "donde",
+    "dijo",
+    "mejor"
+   ],
+   "9": [
+    "ella",
+    "ellos",
+    "llegar",
+    "y",
+    "yo",
+    "voy",
+    "ya",
+    "vez",
+    "hoy",
+    "ayer"
+   ],
+   "10": [
+    "kilo",
+    "wifi",
+    "Chile",
+    "chico",
+    "chicas",
+    "hecho",
+    "mucho",
+    "muy",
+    "casa",
+    "nada"
+   ]
+  }
+ },
+ "segundo": {
+  "paso_abc_repaso": {
+   "nota": "Repaso del abecedario: 5 grupos de letras con 10 palabras de 1° cada uno (Libro 1, abc 13).",
+   "grupos": {
+    "m p s l": [
+     "el",
+     "lo",
+     "si",
+     "las",
+     "sus",
+     "más",
+     "mamá",
+     "papá",
+     "solo",
+     "les"
+    ],
+    "d t n f": [
+     "dos",
+     "día",
+     "todos",
+     "sido",
+     "está",
+     "nos",
+     "fue",
+     "era",
+     "tan",
+     "son"
+    ],
+    "h b r c": [
+     "han",
+     "hasta",
+     "bien",
+     "había",
+     "desde",
+     "cómo",
+     "cada",
+     "uno",
+     "forma",
+     "pero"
+    ],
+    "q v g ñ": [
+     "que",
+     "porque",
+     "vida",
+     "ver",
+     "nuevo",
+     "gran",
+     "años",
+     "señor",
+     "dijo",
+     "mejor"
+    ],
+    "j ll ch k y z": [
+     "ella",
+     "voy",
+     "hoy",
+     "vez",
+     "yo",
+     "kilo",
+     "chicas",
+     "mucho",
+     "casa",
+     "nada"
+    ]
+   }
+  },
+  "palabras_por_paso": {
+   "Ave": [
+    "ave",
+    "barco",
+    "cangrejo",
+    "dinosaurio",
+    "elefante",
+    "flecha",
+    "gato",
+    "hombre",
+    "isla",
+    "jabón"
+   ],
+   "Barco": [
+    "¿Cómo?",
+    "¿Cuándo?",
+    "¿Cuántos?",
+    "¿Cuál?",
+    "¿Cuáles?",
+    "¿Dónde?",
+    "¿Qué?",
+    "¿Quién?",
+    "¿Por qué?",
+    "¿Para qué?"
+   ],
+   "Cangrejo": [
+    "coautor",
+    "copiloto",
+    "convalidar",
+    "contener",
+    "convivir",
+    "desatar",
+    "desordenar",
+    "destapar",
+    "despeinar",
+    "descongelar"
+   ],
+   "Dinosaurio": [
+    "repasar",
+    "reutilizar",
+    "reenviar",
+    "rellenar",
+    "releer",
+    "inseguro",
+    "invisible",
+    "incompleto",
+    "incapaz",
+    "incómodo"
+   ],
+   "Elefante": [
+    "trabajador",
+    "pescador",
+    "ganador",
+    "corredor",
+    "explorador",
+    "entrevistadora",
+    "nadadora",
+    "entrenadora",
+    "vendedora",
+    "tejedora"
+   ],
+   "Flecha": [
+    "fácilmente",
+    "felizmente",
+    "finalmente",
+    "rápidamente",
+    "lealmente",
+    "levemente",
+    "ágilmente",
+    "débilmente",
+    "cruelmente",
+    "democráticamente"
+   ],
+   "Gato": [
+    "global",
+    "tropical",
+    "continental",
+    "cultural",
+    "social",
+    "cerebral",
+    "artesanal",
+    "central",
+    "dental",
+    "otoñal"
+   ],
+   "Hombre": [
+    "bloquear",
+    "clavar",
+    "flotar",
+    "plegar",
+    "blanquear",
+    "clasificar",
+    "planear",
+    "arreglar",
+    "planchar",
+    "fluir"
+   ],
+   "Isla": [
+    "breve",
+    "brillante",
+    "crujiente",
+    "crudo",
+    "frágil",
+    "fresco",
+    "gratis",
+    "gracioso",
+    "tremendo",
+    "trivial"
+   ],
+   "Jabón": [
+    "cine",
+    "cerezo",
+    "cielo",
+    "cerdo",
+    "círculo",
+    "cemento",
+    "científico",
+    "cereal",
+    "cinturón",
+    "cerebro"
+   ],
+   "Koala": [
+    "Argentina",
+    "México",
+    "Perú",
+    "Colombia",
+    "India",
+    "Australia",
+    "Asia",
+    "África",
+    "Europa",
+    "América"
+   ],
+   "Lámpara": [
+    "cerca",
+    "lejos",
+    "abajo",
+    "arriba",
+    "detrás",
+    "adelante",
+    "ahí",
+    "encima",
+    "aquí",
+    "acá"
+   ],
+   "Montaña": [
+    "ayer",
+    "mañana",
+    "siempre",
+    "nunca",
+    "ahora",
+    "luego",
+    "antes",
+    "después",
+    "pronto",
+    "tarde"
+   ],
+   "Nudo": [
+    "mejor",
+    "peor",
+    "despacio",
+    "educadamente",
+    "especialmente",
+    "bruscamente",
+    "dulcemente",
+    "exactamente",
+    "suavemente",
+    "hábilmente"
+   ],
+   "Ñandú": [
+    "albañil",
+    "araña",
+    "acompañar",
+    "otoñal",
+    "castaño",
+    "cariñoso",
+    "mañoso",
+    "guiñar",
+    "pequeño",
+    "enseñar"
+   ],
+   "Ojo": [
+    "mirar",
+    "notar",
+    "espiar",
+    "deslumbrar",
+    "observar",
+    "vigilar",
+    "ojear",
+    "percibir",
+    "distinguir",
+    "contemplar"
+   ],
+   "Pato": [
+    "caminar",
+    "apurarse",
+    "deambular",
+    "huir",
+    "acelerar",
+    "deslizarse",
+    "resbalar",
+    "tropezar",
+    "chocar",
+    "sacudir"
+   ],
+   "Queso": [
+    "confirmar",
+    "gritar",
+    "contestar",
+    "responder",
+    "exclamar",
+    "susurrar",
+    "murmurar",
+    "quejarse",
+    "mencionar",
+    "pronunciar"
+   ],
+   "Rama": [
+    "aburrido",
+    "carrera",
+    "carretera",
+    "derrotar",
+    "guitarra",
+    "terremoto",
+    "socorro",
+    "hierro",
+    "irritado",
+    "arrancar"
+   ],
+   "Serpiente": [
+    "quemadura",
+    "quejarse",
+    "aquietarse",
+    "quincena",
+    "adquirir",
+    "mosquito",
+    "máquina",
+    "quisiera",
+    "inquietud",
+    "arlequín"
+   ],
+   "Torre": [
+    "guión",
+    "guirnaldas",
+    "aguijón",
+    "guisantes",
+    "siguiente",
+    "higuera",
+    "carguero",
+    "persigue",
+    "embrague",
+    "manguera"
+   ],
+   "Unicornio": [
+    "único",
+    "peculiar",
+    "excepcional",
+    "exclusivo",
+    "extraordinario",
+    "distinto",
+    "original",
+    "incomparable",
+    "insuperable",
+    "inmejorable"
+   ],
+   "Vaca": [
+    "vacuna",
+    "vainilla",
+    "vacaciones",
+    "vehículo",
+    "ventaja",
+    "vandalismo",
+    "vaqueros",
+    "variable",
+    "velocidad",
+    "vigilancia"
+   ]
+  }
+ },
+ "repetidas_por_confirmar": {
+  "otoñal": [
+   "2° Paso Gato",
+   "2° Paso Ñandú"
+  ],
+  "quejarse": [
+   "2° Paso Queso",
+   "2° Paso Serpiente"
+  ]
+ }
+}

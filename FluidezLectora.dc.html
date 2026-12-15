@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Fluidez lectora</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes flRiseA{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes flRiseB{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes flDot{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes flCol{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes flTip{from{opacity:0;margin-top:4px}to{opacity:1;margin-top:0}}
+.fl-chart{animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.fl-dot{transform-origin:center;animation:flDot .45s cubic-bezier(.22,1,.36,1) backwards;cursor:pointer}
+.fl-col{transform-box:fill-box;transform-origin:bottom center;animation:flCol .6s cubic-bezier(.22,1,.36,1) backwards}
+.fl-seg-thumb{transition:transform .45s cubic-bezier(.32,.72,0,1),width .45s cubic-bezier(.32,.72,0,1)}
+.fl-seg-btn{transition:color .3s ease}
+.fl-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#4B5563;font-weight:600;transition:color .2s ease,border-color .25s ease,background-color .2s ease}
+.fl-tab:hover{color:#004676;background:#EEF2F9}
+.fl-tab-on,.fl-tab-on:hover{color:#004676;border-bottom-color:#004676;font-weight:700;background:transparent}
+.fl-chip{border:0;background:transparent;transition:opacity .2s ease,background-color .2s ease}
+.fl-chip:not([disabled]):hover{background:#EEF2F9}
+.fl-chip-off{opacity:.45;text-decoration:line-through}
+.fl-tip{position:absolute;z-index:40;box-shadow:0 8px 24px rgba(11,30,48,.22);transform:translate(-50%,-100%);white-space:nowrap;padding:8px 12px;border-radius:8px;background:#1F2A37;color:#FFFFFF;font-size:15px;line-height:20px;pointer-events:none;animation:flTip .15s ease both}
+.fl-tab:focus-visible,.fl-chip:focus-visible,.fl-seg-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fl-chart,.fl-dot,.fl-col{animation:none}}
+.alf-pill{height:36px;padding:0 14px;border:1px solid #C9D3DD;border-radius:18px;background:#FFFFFF;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.alf-pill:hover{border-color:#5890C8}
+.alf-pill-on,.alf-pill-on:hover{background:#004676;border-color:#004676;color:#FFFFFF}
+.alf-pill:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.dl-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dl-fecha{font-size:15px;line-height:20px;color:#5F6B78;white-space:nowrap}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#FFFFFF;color:#004676;font-family:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .2s ease}
+.dl-btn:hover{background:#EEF2F9}
+.dl-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<section style="display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; padding: 20px 22px 22px 22px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+    <div>
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5l5.5-6 4 3.5 7.5-8"></path><path d="M15.5 7h5v5"></path></svg></span>Evolución de la calidad lectora</h2>
+      <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">¿Cómo ha cambiado tu clase durante el año? Profundiza en los indicadores con cada monitoreo.</p>
+    </div>
+    
+    <div role="radiogroup" aria-label="Indicador" class="alf-seg">
+      <sc-for list="{{ modos }}" as="mo" hint-placeholder-count="2">
+        <button role="radio" aria-checked="{{ mo.sel }}" class="fl-seg-btn" onClick="{{ mo.pick }}" style="position: relative; z-index: 1; width: {{ mo.w }}; height: 38px; border: 0; border-radius: 999px; background: transparent; color: {{ mo.color }}; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ mo.l }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: 12px 16px; padding: 14px 16px; border-radius: 16px; background: #F4F8FC; border: 1px solid #DCE3EA">
+    <div style="width: min(240px, 100%)"><dc-import name="Select" label="Estudiante" value="{{ alumnoSel }}" options="{{ opcionesAlumno }}" onChange="{{ setAlumno }}" hint-size="100%,76px"></dc-import></div>
+    <p style="margin: 0; flex: 1 1 280px; max-width: 520px; min-height: 46px; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; color: #3B4652">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg>
+      <span>Elige "Promedio del curso" para ver el resultado general o un estudiante para ver su detalle. Se aplica a ambos gráficos.</span>
+    </p>
+  </div>
+
+  <div>
+    <div role="tablist" aria-label="Vistas" class="alf-seg">
+      <sc-for list="{{ vistas }}" as="vt" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{ vt.sel }}" class="{{ vt.cls }}" onClick="{{ vt.pick }}">{{ vt.l }}</button>
+      </sc-for>
+    </div>
+    <div class="fl-chart" style="animation-name: {{ anim }}">
+      <h3 style="margin: 18px 0 0 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ g.titulo }}</h3>
+      <p style="margin: 4px 0 0 0; font-size: 15px; font-weight: 700; color: #1F2A37">{{ g.sub }}</p>
+      <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ g.desc }}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px">
+        <sc-for list="{{ g.leyenda }}" as="lg" hint-placeholder-count="3">
+          <button class="{{ lg.cls }}" onClick="{{ lg.toggle }}" aria-pressed="{{ lg.on }}" disabled="{{ lg.fija }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 6px; margin: 0 -6px; border-radius: 8px; font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 400; color: #1F2A37; cursor: {{ lg.cursor }}">
+            <sc-if value="{{ lg.punto }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ lg.color }}"></span></sc-if><sc-if value="{{ lg.linea }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 18px; height: 0; border-top: 2.5px {{ lg.dash }} {{ lg.color }}"></span></sc-if>{{ lg.l }}
+          </button>
+        </sc-for>
+      </div>
+      <div style="position: relative; margin-top: 10px; padding-left: 40px; box-sizing: border-box">
+        <div style="position: relative; container-type: inline-size; ">
+        <svg viewBox="0 0 900 310" preserveAspectRatio="none" role="img" aria-label="{{ g.aria }}" style="display: block; overflow: visible; width: 100%; height: clamp(280px, calc(100cqw * 310 / 900), 340px)">
+          <rect x="{{ g.bandX }}" y="10" width="{{ g.bandW }}" height="250" fill="{{ g.bandFill }}" rx="4"></rect>
+          <sc-for list="{{ g.ejeY }}" as="ey" hint-placeholder-count="6">
+            <line vector-effect="non-scaling-stroke" x1="50" x2="890" y1="{{ ey.y }}" y2="{{ ey.y }}" stroke="#E3E8EF" stroke-width="1"></line>
+            
+          </sc-for>
+          
+          <sc-for list="{{ g.ejeX }}" as="ex" hint-placeholder-count="8">
+            
+            <sc-if value="{{ ex.futuro }}" hint-placeholder-val="{{ false }}"><line vector-effect="non-scaling-stroke" x1="{{ ex.x }}" x2="{{ ex.x }}" y1="20" y2="260" stroke="#E3E8EF" stroke-dasharray="3 4"></line></sc-if>
+          </sc-for>
+          <sc-for list="{{ g.cols }}" as="co" hint-placeholder-count="3">
+            <rect class="fl-col" x="{{ co.x }}" y="{{ co.y }}" width="{{ co.w }}" height="{{ co.h }}" fill="{{ co.color }}" rx="3" style="animation-delay: {{ co.delay }}"></rect>
+            
+          </sc-for>
+          <sc-for list="{{ g.lineas }}" as="ln" hint-placeholder-count="2">
+            <path vector-effect="non-scaling-stroke" d="{{ ln.d }}" fill="none" stroke="{{ ln.color }}" stroke-width="{{ ln.sw }}" stroke-dasharray="{{ ln.dash }}" stroke-linecap="round" stroke-linejoin="round"></path>
+          </sc-for>
+          
+        </svg>
+        <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{ g.ejeY }}" as="ey" hint-placeholder-count="6"><span style="position: absolute; left: calc(40 * 100% / 900); top: calc({{ ey.y }} * 100% / 310); transform: translate(-100%, -50%); transform-origin: 100% 50%; white-space: nowrap; line-height: 1; font-size: 15px; font-weight: 400; color: #6B7684">{{ ey.l }}</span></sc-for><span style="position: absolute; left: -30px; top: calc(135 * 100% / 310); transform: translate(-50%, -50%) rotate(-90deg); transform-origin: 50% 50%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #3B4652">{{ g.ejeTitulo }}</span><span style="position: absolute; left: calc(475 * 100% / 900); top: calc(306 * 100% / 310); transform: translate(-50%, -80%); white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #3B4652">{{ g.ejeXTitulo }}</span><sc-for list="{{ g.ejeX }}" as="ex" hint-placeholder-count="8"><span style="position: absolute; left: calc({{ ex.x }} * 100% / 900); top: calc(282 * 100% / 310); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: {{ ex.w }}; color: {{ ex.color }}">{{ ex.l }}</span></sc-for><sc-for list="{{ g.cols }}" as="co" hint-placeholder-count="3"><span style="position: absolute; left: calc({{ co.tx }} * 100% / 900); top: calc({{ co.ty }} * 100% / 310); transform: translate(-50%, -50%); transform-origin: 50% 50%; white-space: nowrap; line-height: 1; font-size: 15px; font-weight: 700; color: {{ co.txt }}">{{ co.label }}</span></sc-for><span style="position: absolute; left: calc(475 * 100% / 900); top: calc(304 * 100% / 310); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #004676">{{ g.bandLabel }}</span></div>
+                <sc-for list="{{ g.puntos }}" as="pt" hint-placeholder-count="2"><span class="fl-dot" onMouseEnter="{{ pt.enter }}" onMouseLeave="{{ pt.leave }}" style="position: absolute; z-index: 2; left: calc({{ pt.x }} * 100% / 900); top: calc({{ pt.y }} * 100% / 310); width: {{ pt.d }}; height: {{ pt.d }}; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 2.5px solid {{ pt.color }}; margin: {{ pt.m }} 0 0 {{ pt.m }}; animation-delay: {{ pt.delay }}"></span></sc-for>
+        <sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}">
+          <span class="fl-tip" role="tooltip" style="left: {{ tip.left }}; top: {{ tip.top }}; transform: {{ tip.tx }}"><strong style="display: block; font-weight: 700">{{ tip.a }}</strong>{{ tip.b }}</span>
+        </sc-if>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"$preview":{"width":1100,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // Tomas del año: marzo (Monitoreo 1) a noviembre. Hechas: marzo y abril.
+    const TOMAS = ['Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov'];
+    const HECHAS = 2;
+    const segundo = this.props.curso === '2A';
+    const TOT = segundo ? 30 : 28;
+    const GRADO = segundo ? '2° básico' : '1° básico';
+    const CURSO = segundo ? '2° Básico A' : '1° Básico A';
+    // Velocidad solo en 2° básico (bloque VelocidadLectora); este gráfico muestra solo calidad. Sin metas de velocidad de 1°.
+    const META = segundo ? [64, 64, 64, 64, 64, 64, 64, 64] : [];
+    const PAF1 = {
+      'Barrantes, José Luis': [4], 'Díaz, Tomás': [3], 'Fuentes, Benjamín': [8, 5], 'Muñoz, Joaquín': [2], 'Pérez, Agustín': [5], 'Rojas, Valentina': [8, 6], 'Soto, Matías': [3], 'Vargas, Emilia': [6],
+      'Aguilera, David': [9, 7], 'Anderson, Ana': [9, 6], 'Araya, María Paz': [8, 8, 6], 'Bravo, Leonardo': [10, 8, 7], 'Castillo, Martina': [10, 9, 7], 'Contreras, Isabella': [7], 'Espinoza, Sofía': [9, 8, 6],
+      'Fernández, Lucas': [8, 6], 'Gutiérrez, Antonia': [9, 9, 5], 'Herrera, Vicente': [6], 'Jiménez, Florencia': [8, 7], 'López, Maximiliano': [10, 8, 8, 6], 'Morales, Trinidad': [9, 8, 6], 'Núñez, Gaspar': [7], 'Toro, Juan Manuel': [8, 7],
+      'González, Isidora': [10, 9, 8, 9, 7], 'Ortiz, Renata': [10, 9, 9, 8, 8], 'Reyes, Cristóbal': [9, 10, 8, 7], 'Silva, Amanda': [10, 9, 9, 9, 9], 'Torres, Felipe': [9, 8, 8, 6]
+    };
+    const PAF = segundo ? {"Ibarra, Vicente": [22], "Bustos, Martín": [34], "Navarro, Joaquín": [38], "Quiroz, Gaspar": [31], "Tapia, Felipe": [36], "Acevedo, Tomás": [52], "Carrasco, Diego": [48], "Cortés, Antonella": [55], "Donoso, Ignacio": [50], "Figueroa, Matías": [58], "Fuentealba, Josefa": [47], "Gallardo, Sebastián": [53], "Guzmán, Alonso": [49], "Lagos, Trinidad": [56], "Maldonado, Benjamín": [51], "Paredes, Lucas": [54], "Pizarro, Amanda": [50], "Saavedra, Cristóbal": [57], "Urrutia, Sofía": [52], "Valdés, Maximiliano": [49], "Alarcón, Javiera": [66], "Cáceres, Florencia": [71], "Escobar, Catalina": [64], "Garrido, Emilia": [69], "Hidalgo, Constanza": [73], "Medina, Agustina": [62], "Olivares, Maite": [68], "Riquelme, Isidora": [75], "Salinas, Renata": [65], "Zúñiga, Antonia": [70]} : PAF1;
+    const CAL_NIV = [
+      { k: 'ini', l: 'Inicial', color: '#FDEEE3', txt: '#A1461F', dot: '#E0455F' },
+      { k: 'sil', l: 'Silábico', color: '#FCF6D2', txt: '#8A6D00', dot: '#F5901F' },
+      segundo ? { k: 'pap', l: 'Palabra a palabra', color: '#FFE3BC', txt: '#8A4A00', dot: '#F7BD14' } : { k: 'pap', l: 'Palabra a palabra', color: '#E6F3E2', txt: '#2F6B2E', dot: '#5DBE7C' },
+      { k: 'uc', l: 'Unidades cortas', color: '#D9EDD6', txt: '#2E6E33', dot: '#1F9A55' },
+      { k: 'flu', l: 'Fluido', color: '#CFE6D4', txt: '#1F5E2B', dot: '#1E6A43' }
+    ];
+    const CAL2 = { ini: [], sil: ["Ibarra, Vicente"], pap: ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"], uc: ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"], flu: ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"] };
+    const CAL1 = {
+      ini: ['Barrantes, José Luis', 'Contreras, Isabella', 'Díaz, Tomás', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Muñoz, Joaquín', 'Núñez, Gaspar', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
+      sil: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'Gutiérrez, Antonia', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Reyes, Cristóbal', 'Toro, Juan Manuel', 'Torres, Felipe'],
+      pap: ['González, Isidora', 'Ortiz, Renata', 'Silva, Amanda'], uc: [], flu: []
+    };
+    const CAL = segundo ? CAL2 : CAL1;
+    const nombres = Object.keys(PAF).sort((a, b) => a.localeCompare(b, 'es'));
+    const pcpm = (n) => PAF[n].reduce((a, b) => a + b, 0);
+    const promA = Math.round(nombres.reduce((a, n) => a + pcpm(n), 0) / nombres.length);
+    // Velocidad lectora (PCPM) se mide solo en 2° básico; en 1° se informa calidad y comprensión.
+    // La velocidad lectora tiene su propio bloque (VelocidadLectora); aquí solo la evolución de la calidad.
+    const modo = 'cal';
+    const vista = st.vista === 'comp' ? 'evo' : (st.vista || 'evo');
+    const alumno = st.alumno || 'Promedio del curso';
+    const esAlumno = alumno !== 'Promedio del curso';
+    const ocultas = st.ocultas || {};
+    const wave = st.wave || 0;
+    const X0 = 110, XS = (860 - 110) / 8;
+    const xAt = (i) => X0 + i * XS;
+    const yMax = modo === 'vel' ? (segundo ? 100 : 50) : 100;
+    const yAt = (v) => 260 - (v / yMax) * 240;
+    const ejeY = (modo === 'vel' ? (segundo ? [0, 20, 40, 60, 80, 100] : [0, 10, 20, 30, 40, 50]) : [0, 25, 50, 75, 100]).map((v) => ({ y: yAt(v).toFixed(1), l: modo === 'vel' ? String(v) : v + '%' }));
+    const ejeX = TOMAS.map((t, i) => ({ x: xAt(i).toFixed(1), l: t + (i < HECHAS ? '' : ''), color: i < HECHAS ? '#1F2A37' : '#6B7684', w: i < HECHAS ? 700 : 500, futuro: i >= HECHAS }));
+    const tipSet = (a, b, x, y) => () => this.setState({ tip: { a, b, left: (x / 900 * 100).toFixed(2) + '%', tx: x < 130 ? 'translate(-14px,-100%)' : x > 770 ? 'translate(calc(-100% + 14px),-100%)' : 'translate(-50%,-100%)', top: 'calc(' + (y / 310 * 100).toFixed(2) + '% - 10px)' } });
+    const tipOff = () => this.setState({ tip: null });
+    const lineas = [], puntos = [], cols = [];
+    let leyenda = [], titulo = '', desc = '', nota = '', bandX = 0, bandW = 0, bandFill = 'transparent';
+    const sub = (esAlumno ? alumno + ' (' + CURSO + ')' : CURSO) + ' · Año 2026 · ' + (modo === 'vel' ? 'PCPM' : 'Calidad lectora');
+    const metaPath = META.map((v, i) => (i ? 'L ' : 'M ') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1)).join(' ');
+    const serie = (key, label, color, valor, opts) => {
+      if (ocultas[key]) return;
+      lineas.push({ d: 'M ' + xAt(0) + ' ' + yAt(valor).toFixed(1) + ' L ' + xAt(0) + ' ' + yAt(valor).toFixed(1), color, sw: 3, dash: 'none' });
+      const x = xAt(0), y = yAt(valor);
+      puntos.push({ x: x.toFixed(1), y: y.toFixed(1), r: opts && opts.r ? opts.r : 6, color, delay: (opts && opts.delay) || '.3s', enter: tipSet(label + ' · abril', modo === 'vel' ? valor + ' PCPM' : valor + '% palabra a palabra o más', x, y), leave: tipOff });
+    };
+    if (modo === 'vel') {
+      if (!ocultas.meta) lineas.push({ d: metaPath, color: '#E0455F', sw: 2, dash: '6 6' });
+      META.forEach((v, i) => { if (!ocultas.meta) puntos.push({ x: xAt(i).toFixed(1), y: yAt(v).toFixed(1), r: 3.5, color: '#E0455F', delay: (0.2 + i * 0.04).toFixed(2) + 's', enter: tipSet('Meta del grado · ' + TOMAS[i], v + ' PCPM', xAt(i), yAt(v)), leave: tipOff }); });
+    }
+    if (vista === 'evo' || vista === 'tray') {
+      titulo = vista === 'evo' ? 'Evolución por toma' : 'Trayectoria por año';
+      if (modo === 'vel') {
+        const val = esAlumno ? pcpm(alumno) : promA;
+        serie('main', esAlumno ? alumno : 'Promedio del curso', esAlumno ? '#1F2A37' : '#004676', val, { r: 7 });
+        if (esAlumno && vista === 'tray') serie('A', 'Tu curso', '#004676', promA, { r: 5, delay: '.4s' });
+        leyenda = [{ k: 'main', l: esAlumno ? alumno : 'Promedio del curso', color: esAlumno ? '#1F2A37' : '#004676', dash: 'solid', fija: true }, { k: 'meta', l: 'Meta del grado', color: '#E0455F', dash: 'dashed', fija: false }];
+        desc = vista === 'evo' ? 'Palabras correctas por minuto en cada toma, comparadas con la meta del grado (' + GRADO + ').' : 'Este curso aún no tiene años anteriores: a partir de 2027 verás aquí su evolución en 2° básico.';
+        nota = (segundo ? 'Por ahora hay 1 toma: el Monitoreo 2 (Set de inicio: Bongo). La próxima es el Monitoreo 3 (La magia de Igor y Lupín). Velocidad = palabras del texto ÷ segundos de lectura × 60. Las metas mensuales de 2° básico son de ejemplo, por confirmar con el equipo.' : '');
+      } else {
+        // Marzo (Monitoreo 1): cada estudiante en su nivel de abril o uno más abajo (datos de ejemplo).
+        const ORD = CAL_NIV.map((x) => x.k);
+        const nivelAbr = (n) => ORD.findIndex((k) => CAL[k].indexOf(n) >= 0);
+        const hashN = (n) => [...n].reduce((t, ch) => t + ch.charCodeAt(0), 0);
+        const nivelMar = (n) => { const v = nivelAbr(n); return v > 0 && hashN(n) % 3 !== 0 ? v - 1 : v; };
+        const todosN = ORD.reduce((acc, k) => acc.concat(CAL[k]), []);
+        const CAL_MAR = {}; ORD.forEach((k) => { CAL_MAR[k] = []; }); todosN.forEach((n) => { CAL_MAR[ORD[Math.max(0, nivelMar(n))]].push(n); });
+        const tomasCal = [['marzo', 0, CAL_MAR, nivelMar], ['abril', 1, CAL, nivelAbr]];
+        if (esAlumno) {
+          tomasCal.forEach(([mes, ti, , fn], q) => {
+            const k = CAL_NIV[Math.max(0, fn(alumno))]; const i0 = xAt(ti) - 22;
+            cols.push({ x: i0.toFixed(1), y: yAt(100).toFixed(1), w: 44, h: (yAt(0) - yAt(100)).toFixed(1), color: k.color, txt: k.txt, label: '', tx: xAt(ti), ty: yAt(50), delay: (0.2 + q * 0.15).toFixed(2) + 's' });
+            puntos.push({ x: xAt(ti).toFixed(1), y: yAt(50).toFixed(1), r: 7, color: '#1F2A37', delay: (0.4 + q * 0.15).toFixed(2) + 's', enter: tipSet(alumno + ' · ' + mes, k.l, xAt(ti), yAt(100)), leave: tipOff });
+          });
+          leyenda = CAL_NIV.map((x) => ({ k: x.k, l: x.l, color: x.dot, dash: 'solid', fija: true, punto: true }));
+          desc = 'Nivel de calidad lectora de ' + alumno + ' en cada toma.';
+        } else {
+          tomasCal.forEach(([mes, ti, CX], q) => {
+            let acc = 0; const i0 = xAt(ti) - 22;
+            CAL_NIV.forEach((x, j) => {
+              const n = CX[x.k].length; if (!n) return;
+              const p = (n / TOT) * 100; const yTop = yAt(acc + p), yBot = yAt(acc); acc += p;
+              cols.push({ x: i0.toFixed(1), y: yTop.toFixed(1), w: 44, h: (yBot - yTop - 1.5).toFixed(1), color: x.dot, txt: ((x.dot === '#F7BD14' || x.dot === '#F5901F' || x.dot === '#5DBE7C') ? '#1F2A37' : '#FFFFFF'), label: p >= 7 ? Math.round(p) + '%' : '', tx: xAt(ti), ty: ((yTop + yBot) / 2).toFixed(1), delay: (0.2 + q * 0.2 + j * 0.08).toFixed(2) + 's' });
+            });
+          });
+          leyenda = CAL_NIV.map((x) => ({ k: x.k, l: x.l, color: x.dot, dash: 'solid', fija: true, punto: true }));
+          desc = 'Distribución del curso por nivel de calidad en cada toma.';
+        }
+        nota = (segundo ? 'Hay 2 tomas: Monitoreo 1 (marzo, Paso ABC) y Monitoreo 2 (abril, Set de inicio: Bongo). En 2° básico se espera lectura en unidades cortas o fluida.' : 'Hay 2 tomas: Monitoreo 1 (marzo, diagnóstico) y Monitoreo 2 (abril). En 1° básico, desde Palabra a palabra se considera un avance esperado.');
+      }
+      if (vista === 'tray') { bandX = 60; bandW = 830; bandFill = '#EEF2F9'; ejeX.forEach((e) => { e.l = e.l; }); }
+    }
+    // Vista docente: solo su curso (promedio del curso y cada estudiante). La comparación con otros cursos y con el grado queda para directivos, mentoras y SLEP.
+    const vistasList = [['evo', 'Evolución por toma'], ['tray', 'Trayectoria por año']];
+    return {
+      fechaTxt: this.props.fecha || '30 Abr, 2026',
+      descargar: () => { if (this.props.onToast) this.props.onToast('Descargando «' + titulo + '» (' + sub + ') con fecha ' + (this.props.fecha || '30 Abr, 2026') + ' (PNG).'); },
+      modos: [['cal', 'Calidad lectora', '140px']].map(([k, l, w]) => ({ l, w, sel: k === modo ? 'true' : 'false', color: k === modo ? '#FFFFFF' : '#3B4652', pick: () => this.setState({ modo: k, wave: wave + 1, tip: null }) })),
+      thumbW: modo === 'vel' ? '150px' : '140px',
+      thumbX: 'translateX(0)',
+      alumnoSel: alumno,
+      opcionesAlumno: ['Promedio del curso'].concat(nombres),
+      setAlumno: (v) => this.setState({ alumno: v, wave: wave + 1, tip: null }),
+      vistas: vistasList.map(([k, l]) => ({ l, sel: k === vista ? 'true' : 'false', cls: k === vista ? 'alf-pill alf-pill-on' : 'alf-pill', pick: () => this.setState({ vista: k, wave: wave + 1, tip: null }) })),
+      anim: wave % 2 ? 'flRiseB' : 'flRiseA',
+      g: {
+        titulo, desc, nota, sub,
+        aria: titulo + '. ' + sub,
+        ejeTitulo: modo === 'vel' ? 'PCPM' : '% del curso', ejeXTitulo: vista === 'tray' ? '' : 'Mes de la toma',
+        ejeY, ejeX, lineas, puntos: puntos.map((q) => Object.assign({}, q, { d: (q.r * 2 + 2) + 'px', m: (-(q.r + 1)) + 'px' })), cols, bandX, bandW, bandFill,
+        bandLabel: vista === 'tray' ? '2026 · ' + GRADO : '',
+        leyenda: leyenda.map((x) => ({ l: x.l, color: x.color, dash: x.dash, fija: x.fija, punto: !!x.punto, linea: !x.punto, on: ocultas[x.k] ? 'false' : 'true', cursor: x.fija ? 'default' : 'pointer', cls: 'fl-chip' + (ocultas[x.k] ? ' fl-chip-off' : ''), toggle: () => { if (x.fija) return; const o = Object.assign({}, st.ocultas || {}); o[x.k] = !o[x.k]; this.setState({ ocultas: o, tip: null }); } }))
+      },
+      hasTip: !!st.tip,
+      tip: st.tip || { a: '', b: '', left: '0', top: '0' }
+    };
+  }
+}
+</script>
+</body>
+</html>

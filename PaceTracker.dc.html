@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Avance del curso (pace tracker)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes ptkNode{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes ptkLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ptkPulse{0%{box-shadow:0 0 0 0 rgba(88,144,200,.45)}100%{box-shadow:0 0 0 12px rgba(88,144,200,0)}}
+@keyframes ptkPulseO{0%{box-shadow:0 0 0 0 rgba(252,147,0,.4)}100%{box-shadow:0 0 0 12px rgba(252,147,0,0)}}
+@keyframes ptkChip{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes ptkBand{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ptk-node{animation:ptkNode .5s cubic-bezier(.22,1,.36,1) backwards}
+.ptk-now{animation:ptkNode .5s cubic-bezier(.22,1,.36,1) backwards,ptkPulse 1.8s ease-out 1.2s infinite}
+.ptk-esp{animation:ptkNode .5s cubic-bezier(.22,1,.36,1) backwards,ptkPulseO 1.8s ease-out 1.4s 3}
+.ptk-line{transform-origin:left center;animation:ptkLine .45s cubic-bezier(.22,1,.36,1) backwards}
+.ptk-chip{animation:ptkChip .45s cubic-bezier(.22,1,.36,1) backwards}
+.ptk-band{animation:ptkBand .5s cubic-bezier(.22,1,.36,1) backwards}
+.ptk-scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.ptk-head{container-type:inline-size}
+.ptk-c{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}
+.ptk-c-main{flex:1 1 260px}
+.ptk-c-grid{flex:3 1 640px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 0}
+.ptk-c-cell{display:flex;flex-direction:column;gap:6px;padding:2px 18px;border-left:1px solid #E3E8EF;min-width:0}
+.ptk-c-lbl{font-size:15px;font-weight:600;color:#5F6B78}
+@media (max-width:900px){.ptk-c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ptk-c-cell:nth-child(odd){border-left:0;padding-left:0}}
+@keyframes ptkFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ptk-fill{transform-origin:left center;animation:ptkFill .9s cubic-bezier(.22,1,.36,1) .2s backwards}
+@container (max-width: 620px){.ptk-sep{display:none}.ptk-metrics{width:100%}}
+@media (prefers-reduced-motion:reduce){.ptk-node,.ptk-now,.ptk-esp,.ptk-line,.ptk-chip,.ptk-band{animation:none}}
+</style>
+</helmet>
+<section style="box-sizing: border-box; padding: {{ pad }}; border: {{ borde }}; border-radius: 16px; background: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+    <div class="ptk-c">
+      <div class="ptk-c-main" style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Avance del curso</span>
+        <span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ actual }}</strong><span style="font-size: 16px; color: #5F6B78">de&nbsp;{{ total }} pasos del año</span></span>
+        <span role="img" aria-label="{{ aria }}" style="position: relative; display: block; height: 8px; border-radius: 4px; background: #EEF1F4; margin-top: 4px; max-width: 360px">
+          <span class="ptk-fill" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ pctActual }}; border-radius: 4px; background: #1F9A55"></span>
+          <span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: {{ pctEsp }}; width: 2px; border-radius: 1px; background: #F5901F"></span>
+        </span>
+        <span style="font-size: 15px; color: #6B7684">La línea naranja marca lo esperado a esta fecha.</span>
+      </div>
+      <div class="ptk-c-grid">
+        <div class="ptk-c-cell"><span class="ptk-c-lbl">Libro actual</span><span style="display: inline-flex; align-self: flex-start; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-size: 15px; font-weight: 700">{{ libro.l }}</span></div>
+        <div class="ptk-c-cell"><span class="ptk-c-lbl">Esperado a la fecha</span><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Paso&nbsp;{{ esperado }}</strong></div>
+        <div class="ptk-c-cell"><span class="ptk-c-lbl">Ritmo</span><span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ ritmo.bg }}; color: {{ ritmo.fg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ ritmo.dot }}"></span>{{ ritmo.l }}</span></div>
+        <div class="ptk-c-cell"><span class="ptk-c-lbl">Clase de hoy</span><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37; white-space: nowrap">Día&nbsp;{{ dia }}<span style="font-weight: 500; color: #5F6B78">&nbsp;de&nbsp;{{ diasTotal }} del Paso&nbsp;{{ actual }}</span></strong>
+          <span role="img" aria-label="{{ diaAria }}" style="display: flex; gap: 3px; width: 120px"><sc-for list="{{ diasSegs }}" as="ds" hint-placeholder-count="4"><span style="flex: 1 1 0; height: 6px; border-radius: 3px; box-sizing: border-box; background: {{ ds.bg }}; border: {{ ds.bd }}"></span></sc-for></span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ full }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ conHead }}" hint-placeholder-val="{{ true }}">
+  <div class="ptk-head">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Avance del curso</span>
+        <span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ actual }}</strong><span style="font-size: 16px; color: #5F6B78">de&nbsp;{{ total }} pasos del año</span></span>
+      </div>
+      <div class="ptk-metrics" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px 20px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Libro actual</span>
+          <span style="display: inline-flex; align-self: flex-start; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-size: 15px; font-weight: 700">{{ libro.l }}</span>
+        </div>
+        <span class="ptk-sep" aria-hidden="true" style="width: 1px; background: #E3E8EF"></span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Esperado a esta fecha</span>
+          <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Paso&nbsp;{{ esperado }}</strong><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ ritmo.bg }}; color: {{ ritmo.fg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ ritmo.dot }}"></span>{{ ritmo.l }}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <div id="{{ scrollId }}" class="ptk-scroll" role="img" aria-label="{{ aria }}" style="margin-top: 8px; padding: 14px 0 22px 0; margin-bottom: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin">
+    <div style="min-width: {{ minW }}; padding: 0 22px">
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat({{ cols }}, minmax(0, 1fr)); margin-bottom: 14px">
+        <sc-for list="{{ bandas }}" as="bd" hint-placeholder-count="4">
+          <span class="ptk-band" style="animation-delay: {{ bd.delay }}; grid-column: {{ bd.col }}; display: flex; justify-content: center; padding: 2px 0 6px 0; margin: 0 6px; border-bottom: 2px solid {{ bd.fg }}"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ bd.bg }}; color: {{ bd.fg }}; font-size: 15px; font-weight: 700">{{ bd.l }}</span></span>
+        </sc-for>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 46px 0 0 0; display: grid; grid-template-columns: repeat({{ cols }}, minmax(0, 1fr))">
+        <sc-for list="{{ nodos }}" as="nd" hint-placeholder-count="23">
+          <li id="{{ nd.id }}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <sc-if value="{{ nd.chip }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; bottom: calc(100% + 2px); left: 50%; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: {{ nd.chipLine }}"></span><span class="ptk-chip" style="animation-delay: {{ nd.chipDelay }}; position: absolute; bottom: calc(100% + 12px); left: 50%; transform: {{ nd.chipX }}; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid {{ nd.chipBd }}; background: {{ nd.chipBg }}; color: {{ nd.chipFg }}; font-size: 15px; font-weight: 800; white-space: nowrap; box-sizing: border-box"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ nd.chipDot }}"></span>{{ nd.chipL }}</span></sc-if>
+            <sc-if value="{{ nd.notFirst }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 14px; right: 50%; width: 100%; height: 4px; border-radius: 2px; background: #E6EAEE; overflow: hidden"><span class="ptk-line" style="animation-delay: {{ nd.lineDelay }}; display: block; height: 100%; background: {{ nd.line }}"></span></span></sc-if>
+            <span class="{{ nd.cls }}" style="animation-delay: {{ nd.delay }}; position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{ nd.bg }}; border: 3px solid {{ nd.ring }}; color: {{ nd.ic }}">
+              <sc-if value="{{ nd.check }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              <sc-if value="{{ nd.pin }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 5 3 3H7l3-3z"></path><path d="M12 12v8"></path></svg></sc-if>
+              <sc-if value="{{ nd.flag }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M5 4h11l-2 4 2 4H5"></path></svg></sc-if>
+              <sc-if value="{{ nd.dot }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #C7CDD3"></span></sc-if>
+            </span>
+            <span style="text-align: center; font-size: 15px; line-height: 20px; font-weight: {{ nd.fw }}; color: {{ nd.fg }}; white-space: pre-line">{{ nd.label }}</span>
+          </li>
+        </sc-for>
+      </ol>
+      <sc-if value="{{ conMon }}" hint-placeholder-val="{{ true }}">
+        <div role="list" aria-label="Monitoreos en la línea de pasos" style="display: grid; grid-template-columns: repeat({{ cols }}, minmax(0, 1fr)); margin-top: 14px">
+          <sc-for list="{{ mons }}" as="mo" hint-placeholder-count="9">
+            <span role="listitem" class="ptk-band" title="{{ mo.tip }}" aria-label="{{ mo.tip }}" style="animation-delay: {{ mo.delay }}; grid-column: {{ mo.col }}; grid-row: 1; display: flex; flex-direction: column; align-items: center; gap: 3px">
+                            <span style="display: inline-flex; align-items: center; gap: 3px; height: {{ mo.h }}; padding: 0 12px; border-radius: 999px; background: {{ mo.bg }}; color: {{ mo.fg }}; border: {{ mo.bw }} {{ mo.bs }} {{ mo.bd }}; font-size: {{ mo.fs }}; font-weight: 700; white-space: nowrap; box-sizing: border-box">M{{ mo.n }}</span>
+              <sc-if value="{{ mo.hito }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; line-height: 20px; font-weight: 700; color: #004676; white-space: nowrap">{{ mo.hitoL }}</span></sc-if>
+            </span>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ conMon }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #EEF1F4; font-size: 16px; color: #1F2A37">
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #1F2A37">{{ leyendaMon }}</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9A55"></span>Completado</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: #5890C8"></span>En curso</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: #C7CDD3"></span>Pendiente de habilitación</span>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"actual":{"editor":"number","default":6},"esperado":{"editor":"number","default":5},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"compact":{"editor":"boolean","default":false},"dia":{"editor":"number","default":3},"diasTotal":{"editor":"number","default":4},"diaRegistrado":{"editor":"boolean","default":false},"embebido":{"editor":"boolean","default":false},"monitoreos":{"editor":"boolean","default":true},"monActual":{"editor":"number","default":3},"$preview":{"width":1100,"height":250}}'>
+class Component extends DCLogic {
+  componentDidMount() { this._t = setTimeout(() => this.centrar(), 80); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  centrar() {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById(this._sid); const cur = document.getElementById(this._sid + '-now');
+    if (!el || !cur || el.scrollWidth <= el.clientWidth) return;
+    el.scrollLeft = Math.max(0, cur.offsetLeft + cur.parentElement.parentElement.offsetLeft - el.clientWidth / 2);
+  }
+  renderVals() {
+    if (!this._sid) this._sid = 'ptk' + Math.random().toString(36).slice(2, 8);
+    // Fuente: Planificación anual 1° y 2° 2027 (VF 26 nov).
+    const segundo = this.props.curso === '2A';
+    const LET1 = { 1: 's-l', 2: 'm-p', 3: 'd-t', 4: 'n-f', 5: 'h-b', 6: 'c-r', 7: 'q-v', 8: 'g-ñ-j', 9: 'll-x-y-z', 10: 'k-ch-w' };
+    const PASOS2 = ['ABC', 'Ave', 'Barco', 'Cangrejo', 'Dinosaurio', 'Elefante', 'Flecha', 'Gato', 'Hombre', 'Isla', 'Jabón', 'Koala', 'Lámpara', 'Montaña', 'Nudo', 'Ñandú', 'Ojo', 'Pato', 'Queso', 'Rama', 'Serpiente', 'Torre', 'Unicornio', 'Vaca'];
+    const TOTAL = segundo ? PASOS2.length : 20; const POR_LIBRO = segundo ? 6 : 5;
+    const A = Number(this.props.actual ?? 6), E = Number(this.props.esperado ?? 5);
+    const COL = [['#FFF6F8', '#E4032E'], ['#F3FAF5', '#1B7A3D'], ['#F4F4F4', '#000000'], ['#EEF2FA', '#284C9B']];
+    const LIB = (segundo ? ['Libro 1', 'Libro 2', 'Libro 3', 'Libro 4'] : ['Libro A', 'Libro B', 'Libro C', 'Libro D']).map((l, k) => [l, COL[k][0], COL[k][1]]);
+    const raw = segundo ? [] : [{ t: 'alf', label: 'Paso\nVocales', done: true }];
+    for (let p = 1; p <= TOTAL; p++) raw.push({ t: 'paso', p, label: segundo ? 'Paso\n' + PASOS2[p - 1] : 'P' + p });
+    const nombrePaso = (p) => segundo ? 'Paso ' + PASOS2[p - 1] : 'Paso ' + p;
+    const isDone = (n) => n.t === 'alf' ? n.done : n.p < A;
+    const nodos = raw.map((n, i) => {
+      const done = isDone(n);
+      const now = n.t === 'paso' && n.p === A;
+      const esp = n.t === 'paso' && n.p === E; const espPend = esp && !done && !now;
+      const lineOn = i > 0 && isDone(raw[i - 1]) && (done || now);
+      return {
+        id: now ? this._sid + '-now' : this._sid + '-' + i, notFirst: i > 0, label: n.label,
+        check: done, pin: now, flag: !done && !now && (n.t === 'alf' || esp), dot: !done && !now && n.t === 'paso' && !esp,
+        cls: now ? 'ptk-node ptk-now' : espPend ? 'ptk-node ptk-esp' : 'ptk-node',
+        bg: done ? '#1F9A55' : now ? '#5890C8' : espPend ? '#F5901F' : n.t === 'alf' ? '#EEF2F9' : '#FFFFFF',
+        ring: esp ? '#FFC979' : done ? '#CDEBD8' : now ? '#EEF2F9' : espPend ? '#FFE3BC' : n.t === 'alf' ? '#EEF2FA' : '#E3E8EF',
+        ic: n.t === 'alf' && !done ? '#004676' : '#FFFFFF',
+        line: lineOn ? '#1F9A55' : '#E6EAEE',
+        chip: esp || now, isNow: now, chipL: now && esp ? 'Actual y esperado' : now ? 'Actual' : 'Esperado',
+        chipBg: now ? '#EEF2F9' : '#FFF1DC', chipFg: now ? '#004676' : '#8A4A00', chipBd: now ? '#5890C8' : '#F5901F', chipDot: now ? '#5890C8' : '#F5901F', chipLine: now ? '#5890C8' : '#F5901F',
+        chipX: (A === E || Math.abs(A - E) > 1) ? 'translateX(-50%)' : (now ? (A > E ? 'translateX(-12px)' : 'translateX(calc(-100% + 12px))') : (E < A ? 'translateX(calc(-100% + 12px))' : 'translateX(-12px)')),
+        fw: n.t === 'alf' || done || now ? 700 : 600,
+        fg: n.t === 'alf' ? '#004676' : (done || now) ? '#1F2A37' : '#6B7684',
+        delay: (0.1 + i * 0.035).toFixed(3) + 's', lineDelay: (0.08 + i * 0.035).toFixed(3) + 's', chipDelay: (0.5 + i * 0.035).toFixed(3) + 's'
+      };
+    });
+    // columna de cada paso en la grilla (1-based)
+    const colOf = (p) => raw.findIndex((n) => n.t === 'paso' && n.p === p) + 1;
+    // Planificación anual 1° y 2° 2027 (VF 27 nov). Vacaciones de invierno: 5 al 16 de julio.
+    // 1° básico: cada monitoreo se aplica al completar el paso marcado (el 5 va al final del Paso 10).
+    // 2° básico: un monitoreo al mes; se marca en el último paso terminado antes de su fecha.
+    const MON_FIN = segundo ? [1, 2, 6, 9, 11, 12, 15, 18, 24] : [0, 2, 5, 7, 10, 12, 15, 17, 20];
+    const MON_RANGO = segundo
+      ? ['Inicial · lun 8 mar', 'lun 12 abr', 'lun 24 may', 'lun 14 jun', 'Intermedio · lun 26 jul', 'lun 16 ago', 'lun 6 sep', 'mar 12 oct', 'Final · noviembre']
+      : ['Inicial · Vocales · lun 8 mar', 'Pasos 1 y 2 · lun 12 abr', 'Pasos 3 a 5 · lun 10 may', 'Pasos 6 y 7 · lun 7 jun', 'Intermedio · Pasos 8 a 10 · lun 26 jul', 'Pasos 11 y 12 y calidad · lun 16 ago', 'Pasos 13 a 15 y calidad · lun 20 sep', 'Pasos 16 y 17 y calidad · mar 12 oct', 'Final · Pasos 18 a 20 y calidad · lun 8 nov'];
+    const HITOS = { 1: 'Inicial', 5: 'Intermedio', 9: 'Final' };
+    const MA = Number(this.props.monActual ?? 3);
+    const mons = MON_FIN.map((p, k) => {
+      const n = k + 1; const done = n < MA; const now = n === MA; const c = p === 0 ? 1 : colOf(p); const hito = HITOS[n];
+      return {
+        n, col: c + ' / ' + (c + 1), delay: (0.55 + k * 0.05).toFixed(2) + 's',
+        hito: !!hito, hitoL: hito || '', h: hito ? '34px' : '28px', fs: hito ? '16px' : '15px', bw: hito ? '2px' : '1px',
+        bg: done ? '#E6F3E2' : now ? '#EEF2F9' : '#FFFFFF',
+        fg: done ? '#2F6B2E' : now ? '#004676' : '#5F6B78',
+        bd: done ? '#CDEBD8' : now ? '#5890C8' : hito ? '#5890C8' : '#C9D3DD', bs: done || now || hito ? 'solid' : 'dashed',
+        tip: 'Monitoreo ' + n + ' · ' + MON_RANGO[k] + ' · ' + (done ? 'Completado' : now ? 'En curso' : 'Pendiente de habilitación')
+      };
+    });
+    const bandas = LIB.map(([l, bg, fg], k) => ({ l, bg, fg, col: (k === 0 && !segundo ? 1 : colOf(k * POR_LIBRO + 1)) + ' / ' + (colOf(k * POR_LIBRO + POR_LIBRO) + 1), delay: (0.4 + k * 0.12).toFixed(2) + 's' }));
+    const d = E - A; const lib = LIB[Math.min(3, Math.floor((A - 1) / POR_LIBRO))];
+    return {
+      compact: !!this.props.compact, full: !this.props.compact,
+      pad: this.props.embebido ? '0' : this.props.compact ? '20px 22px 20px 22px' : '20px 22px 16px 22px',
+      borde: this.props.embebido ? '0' : '1px solid #DCE3EA',
+      conHead: !this.props.embebido,
+      pctActual: ((A - 1) / TOTAL * 100 + 100 / TOTAL / 2).toFixed(1) + '%', pctEsp: ((E - 1) / TOTAL * 100 + 100 / TOTAL / 2).toFixed(1) + '%',
+      dia: Number(this.props.dia ?? 3), diasTotal: Number(this.props.diasTotal ?? 4),
+      diaAria: 'Día ' + (this.props.dia ?? 3) + ' de ' + (this.props.diasTotal ?? 4) + ' del Paso ' + A,
+      diasSegs: Array.from({ length: Number(this.props.diasTotal ?? 4) }, (_, i) => { const d = Number(this.props.dia ?? 3); const reg = !!this.props.diaRegistrado; return i + 1 < d || (i + 1 === d && reg) ? { bg: '#1F9A55', bd: '0' } : i + 1 === d ? { bg: '#5890C8', bd: '0' } : { bg: '#EEF1F4', bd: '0' }; }),
+      minW: segundo ? '1560px' : '1180px',
+      actual: A, esperado: E, total: TOTAL, cols: raw.length, nodos, bandas, mons, conMon: this.props.monitoreos !== false, leyendaMon: segundo ? 'M = Monitoreo mensual · se aplica en la fecha planificada' : 'M = Monitoreo · se aplica al completar el paso marcado', scrollId: this._sid,
+      libro: { l: lib[0], bg: lib[1], fg: lib[2] },
+      ritmo: d < 0 ? { l: -d === 1 ? '1 paso por delante' : -d + ' pasos por delante', bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' } : d === 0 ? { l: 'Al día', bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' } : { l: d === 1 ? '1 paso de desfase' : d + ' pasos de desfase', bg: '#FFF1DC', fg: '#8A4A00', dot: '#F5901F' },
+      aria: 'Avance del curso: ' + nombrePaso(A) + ' (' + A + ' de ' + TOTAL + '). Esperado a esta fecha: ' + nombrePaso(E) + '.'
+    };
+  }
+}
+</script>
+</body>
+</html>

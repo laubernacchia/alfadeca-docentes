@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Estudiantes en apoyo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes eaRiseA{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes eaRiseB{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes eaBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ea-rise{animation:eaRiseA .6s cubic-bezier(.22,1,.36,1) backwards}
+.ea-card{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .2s ease;animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.ea-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,58,91,.12);border-color:#DCE3EA}
+.ea-card:focus-visible,.ea-crumb:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ea-bar{transform-origin:left center;animation:eaBar .9s cubic-bezier(.22,1,.36,1) backwards}
+.ea-input{border:1px solid #C9D3DD;transition:border-color .2s ease,box-shadow .2s ease}
+.ea-input:hover{border-color:#5890C8}
+.ea-input:focus-within{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.ea-crumb{color:#1F2A37;background:transparent;border:0;padding:0;font-family:inherit;cursor:pointer;transition:color .2s ease}
+.ea-crumb:hover{color:#004676;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.ea-rise,.ea-card,.ea-bar{animation:none}}
+@property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+.ea-card{position:relative}
+.ea-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);border-color:#DCE3EA}
+.ea-card::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:16px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ea-card:hover::after,.ea-card:focus-visible::after{animation:alfSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.ea-card:active::after{animation:alfSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@keyframes alfSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes alfSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+.ea-vista{flex:0 0 auto;display:inline-flex;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:999px;background:#FFFFFF;align-self:flex-end}
+.ea-vbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.ea-vbtn:hover{background:#EEF2F9}
+.ea-vbtn-on,.ea-vbtn-on:hover{background:#004676;color:#FFFFFF}
+.ea-vbtn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ea-list{display:flex;flex-direction:column}
+.ea-lhead,.ea-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.2fr);align-items:center;gap:12px 20px;padding:0 16px}
+.ea-lhead{min-height:44px;background:#F4F6F8;border-radius:10px;font-size:15px;line-height:20px;font-weight:600;color:#3B4652}
+.ea-lhead>span{text-align:left}
+.ea-row{width:100%;min-height:58px;border:0;border-bottom:1px solid #EEF1F4;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;border-radius:0;animation:eaRowIn .4s cubic-bezier(.22,1,.36,1) backwards;transition:background-color .2s ease}
+.ea-row:last-child{border-bottom:0}
+.ea-row:hover{background:#EEF2F9}
+.ea-row:focus-visible{outline:2px solid #5890C8;outline-offset:-2px;border-radius:10px}
+.ea-c-n{font-size:16px;line-height:22px;font-weight:600;color:#1F2A37}
+.ea-c-ap{font-weight:400}
+.ea-c-p{white-space:nowrap;font-size:16px;line-height:22px;font-weight:400;color:#3B4652}
+.ea-c-lbl{display:none}
+.ea-row-cta{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;font-size:16px;font-weight:700;color:#004676;white-space:nowrap}
+.ea-row:hover .ea-row-cta{text-decoration:underline;text-underline-offset:3px}
+.ea-row:hover .alf-ctx-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.ea-rep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:6px 10px 6px 14px;border:1px solid #F1E3A6;border-radius:12px;background:#FCF6D2}
+.ea-rep-txt{display:flex;align-items:center;gap:8px;flex:1 1 320px;font-size:15px;line-height:20px;color:#1F2A37}
+.ea-rep-txt svg{flex:0 0 auto}
+.ea-rep-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#004676;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;text-underline-offset:3px}
+.ea-rep-btn:hover{text-decoration:underline}
+.ea-rep-btn:focus-visible,.ea-tipo:focus-visible,.ea-x:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ea-rep-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;background:#FFFFFF;color:#8A6D00;font-size:15px;font-weight:700;white-space:nowrap}
+.ea-ovl{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:eaFade .3s ease both}
+.ea-wrap{position:fixed;inset:0;z-index:201;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none;overflow:auto}
+.ea-dlg{pointer-events:auto;width:640px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:28px;padding:30px 32px 26px 36px;display:flex;flex-direction:column;gap:20px;box-shadow:0 24px 60px rgba(11,58,91,.22);animation:eaPop .45s cubic-bezier(.32,.72,0,1) both}
+@keyframes eaFade{from{opacity:0}to{opacity:1}}
+@keyframes eaPop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.ea-x{flex:0 0 auto;width:44px;height:44px;margin:-3px -8px 0 0;border:0;border-radius:50%;background:transparent;color:#004676;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s ease}
+.ea-x:hover{background:#EEF2F9}
+.ea-tipo{height:36px;padding:0 14px;white-space:nowrap;border:1px solid #C9D3DD;border-radius:18px;background:#FFFFFF;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.ea-tipo:hover{border-color:#5890C8}
+.ea-tipo-on,.ea-tipo-on:hover{background:#004676;border-color:#004676;color:#FFFFFF}
+.ea-ta{width:100%;min-height:128px;box-sizing:border-box;padding:12px 16px;border:1px solid #C9D3DD;border-radius:16px;font-family:inherit;font-size:16px;line-height:22px;color:#1F2A37;resize:vertical;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.ea-ta:hover{border-color:#5890C8}
+.ea-ta:focus{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.ea-ta-err,.ea-ta-err:hover,.ea-ta-err:focus{border-color:#C0353F;box-shadow:0 0 0 3px rgba(192,53,63,.15)}
+@media (max-width:640px){.ea-dlg{padding:24px 20px 20px 22px;border-radius:28px}}
+@keyframes eaRowIn{from{opacity:0;transform:translateY(4px)}}
+@media (max-width:640px){.ea-c-n:not(.ea-c-ap)::after{content:","}.ea-lhead{display:none}.ea-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;padding:14px 12px}.ea-c-n{order:1;flex:0 0 auto}.ea-c-ap{order:2;flex:1 1 auto}.ea-row-cta{order:3;font-size:0;gap:0}.ea-c-niv{order:4;flex:0 0 100%}.ea-c-p{order:5;flex:0 0 100%;font-size:15px;font-weight:700}.ea-c-lbl{display:inline;font-weight:400;color:#5F6B78;margin-right:4px}.ea-c-lbl::after{content:":"}}
+@media (prefers-reduced-motion:reduce){.ea-row{animation:none}}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 16px 8px 40px 8px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <div class="ea-rise" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+    <div>
+      <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Estudiantes</span></nav>
+      <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ titulo }} <span style="font-size: 16px; font-weight: 400; color: #5F6B78">({{ total }})</span></h1>
+      <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Revisa el nivel lector y el último monitoreo de cada estudiante.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <dc-import name="Boton" label="Exportar" variant="ghost" icon="download" onClick="{{ exportar }}" hint-size="130px,46px"></dc-import>
+      <dc-import name="Boton" label="Continuar monitoreo" variant="primary" icon="monitoreo" onClick="{{ monitoreo }}" hint-size="200px,46px"></dc-import>
+    </div>
+  </div>
+
+  <div class="ea-rise" style="animation-delay: .06s; position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 12px 12px 14px 12px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+    <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px">
+      <label for="ea-q" style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Buscar</label>
+      <div class="ea-input" style=" height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; box-sizing: border-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <input id="ea-q" type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Buscar estudiantes..." style="flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #1F2A37">
+      </div>
+    </div>
+    <div style="flex: 0 1 250px">
+      <dc-import name="Select" label="Ordenar por" value="{{ orden }}" options="{{ ordenes }}" onChange="{{ setOrden }}" hint-size="100%,76px"></dc-import>
+    </div>
+    <div role="radiogroup" aria-label="Vista" class="ea-vista alf-seg">
+      <button role="radio" aria-checked="{{ vLista }}" class="{{ vListaCls }}" onClick="{{ verLista }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg>Lista</button>
+      <button role="radio" aria-checked="{{ vCards }}" class="{{ vCardsCls }}" onClick="{{ verCards }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>Tarjetas</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ esCurso }}" hint-placeholder-val="{{ true }}">
+  <div class="ea-rise ea-rep" style="animation-delay: .09s" role="note">
+    <span class="ea-rep-txt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A6D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg><span>{{ repTxt }}</span></span>
+    <sc-if value="{{ repEnviado }}" hint-placeholder-val="{{ false }}"><span class="ea-rep-chip"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F5901F"></span>Reporte en revisión</span></sc-if>
+    <button class="ea-rep-btn" onClick="{{ abrirRep }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg>{{ repBtn }}</button>
+  </div>
+  </sc-if>
+
+  <section class="ea-rise" style="animation-delay: .12s; padding: 12px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+    <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ showLista }}" hint-placeholder-val="{{ true }}">
+      <div class="ea-list" role="table" aria-label="Estudiantes">
+        <div class="ea-lhead" role="row"><span role="columnheader">Apellido</span><span role="columnheader">Nombre</span><span role="columnheader">Nivel lector</span><span role="columnheader">Último monitoreo</span></div>
+        <sc-for list="{{ items }}" as="e" hint-placeholder-count="8">
+          <button class="ea-row" role="row" onClick="{{ e.open }}" aria-label="{{ e.aria }}" style="animation-delay: {{ e.rowDelay }}">
+            <span class="ea-c-n" role="cell">{{ e.ape }}</span>
+            <span class="ea-c-n ea-c-ap" role="cell">{{ e.nom }}</span>
+            <span class="ea-c-niv" role="cell"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ e.nbg }}; color: {{ e.nfg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ e.bar }}"></span>{{ e.nivel }}</span></span>
+            <span class="ea-c-p" role="cell"><span class="ea-c-lbl">Último monitoreo</span>{{ e.ultMon }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+        <sc-for list="{{ items }}" as="e" hint-placeholder-count="7">
+          <button class="ea-card" onClick="{{ e.open }}" aria-label="{{ e.aria }}" style="animation-name: {{ e.anim }}; animation-delay: {{ e.delay }}; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 16px 12px 16px; border: 1px solid #DCE3EA; border-radius: 16px; background: #FFFFFF; font-family: inherit; text-align: left; cursor: pointer">
+            <span><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ e.nbg }}; color: {{ e.nfg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ e.bar }}"></span>{{ e.nivel }}</span></span>
+            <span style="font-size: 20px; line-height: 26px; font-weight: 600; color: #1F2A37">{{ e.nomCompleto }}</span>
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; color: #3B4652"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg><span>{{ e.ultMon }}</span></span>
+            <span class="alf-ctx" aria-hidden="true" style="display: flex; align-self: stretch; margin: 2px 0 0 0; padding-top: 10px; border-top: 1px solid #EEF1F4; justify-content: flex-end">Ver detalle<span class="alf-ctx-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+    </sc-if>
+    <sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
+      <p class="ea-rise" style="margin: 0; padding: 30px 12px; text-align: center; font-size: 16px; color: #5F6B78">No hay estudiantes que coincidan con tu búsqueda.</p>
+    </sc-if>
+  </section>
+</div>
+
+<sc-if value="{{ repOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="ea-ovl" aria-hidden="true" onClick="{{ cerrarRep }}"></div>
+  <div class="ea-wrap">
+    <div class="ea-dlg" role="dialog" aria-modal="true" aria-labelledby="ea-rep-t" aria-describedby="ea-rep-d">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <div>
+          <h2 id="ea-rep-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Reportar un cambio en la lista</h2>
+          <p id="ea-rep-d" style="margin: 4px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">Envía tu comentario y el equipo lo revisará a la brevedad.</p>
+        </div>
+        <button class="ea-x" aria-label="Cerrar" onClick="{{ cerrarRep }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div role="radiogroup" aria-labelledby="ea-rep-tipo" style="display: flex; flex-direction: column; gap: 10px">
+        <span id="ea-rep-tipo" style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">¿Qué tipo de cambio es?</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ repTipos }}" as="tp" hint-placeholder-count="4">
+            <button role="radio" aria-checked="{{ tp.sel }}" class="{{ tp.cls }}" onClick="{{ tp.pick }}">{{ tp.l }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="ea-rep-msg" style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Describe el cambio <span aria-hidden="true" style="color: #C0353F">*</span></label>
+        <textarea id="ea-rep-msg" class="{{ repTaCls }}" aria-required="true" aria-invalid="{{ repInvalid }}" aria-describedby="ea-rep-help" maxlength="500" placeholder="{{ repPh }}" value="{{ repMsg }}" onChange="{{ setRepMsg }}"></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <sc-if value="{{ repErr }}" hint-placeholder-val="{{ false }}"><span id="ea-rep-help" role="alert" style="display: inline-flex; align-items: flex-start; gap: 6px; font-size: 15px; line-height: 20px; color: #C0353F; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg>Escribe un mensaje para poder enviar el reporte.</span></sc-if>
+          <sc-if value="{{ repNoErr }}" hint-placeholder-val="{{ true }}"><span id="ea-rep-help" style="font-size: 15px; line-height: 20px; color: #5F6B78">Incluye el nombre y apellido del estudiante y qué hay que corregir.</span></sc-if>
+          <span aria-live="polite" style="flex: 0 0 auto; font-size: 15px; line-height: 20px; color: #5F6B78; font-variant-numeric: tabular-nums">{{ repCount }}/500</span>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap">
+        <dc-import name="Boton" label="Cancelar" variant="text" icon="x" onClick="{{ cerrarRep }}" hint-size="130px,46px"></dc-import>
+        <dc-import name="Boton" label="Enviar reporte" variant="primary" icon="check" onClick="{{ enviarRep }}" hint-size="190px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onBack":{"editor":null},"onMonitoreo":{"editor":null},"onToast":{"editor":null},"todos":{"editor":"boolean","default":false},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"onCurso":{"editor":null},"filtro":{"editor":"enum","options":["apoyo","todos","monitoreados","activos","paf","textos"],"default":"apoyo"},"$preview":{"width":1160,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const niveles = {
+      'No lector': { nbg: '#EEF1F4', nfg: '#4B5866', bar: '#8995A2' },
+      'Inicial': { nbg: '#FDEEE3', nfg: '#A1461F', bar: '#E0455F' },
+      'En proceso': { nbg: '#FCF6D2', nfg: '#8A6D00', bar: '#F5901F' },
+      'Lector primario': { nbg: '#E6F3E2', nfg: '#2F6B2E', bar: '#1F9A55' },
+      'Comprensivo': { nbg: '#CFE6D4', nfg: '#1F5E2B', bar: '#1B6B35' }
+    };
+    const base = [
+      { n: 'Anderson, Ana', nivel: 'Inicial', paso: 2, clase: '1A' },
+      { n: 'Barrantes, José Luis', nivel: 'No lector', paso: 1, clase: '1A' },
+      { n: 'Díaz, Tomás', nivel: 'No lector', paso: 1, clase: '1A' },
+      { n: 'Fuentes, Benjamín', nivel: 'No lector', paso: 2, clase: '1A' },
+      { n: 'Muñoz, Joaquín', nivel: 'No lector', paso: 1, clase: '1A' },
+      { n: 'Rojas, Valentina', nivel: 'No lector', paso: 2, clase: '1A' },
+      { n: 'Soto, Matías', nivel: 'No lector', paso: 1, clase: '1A' }
+    ];
+    const TODOS = [['Barrantes, José Luis','No lector',1],['Díaz, Tomás','No lector',1],['Fuentes, Benjamín','No lector',2],['Muñoz, Joaquín','No lector',1],['Pérez, Agustín','No lector',1],['Rojas, Valentina','No lector',2],['Soto, Matías','No lector',1],['Vargas, Emilia','No lector',1],
+      ['Aguilera, David','Inicial',2],['Anderson, Ana','Inicial',2],['Araya, María Paz','Inicial',3],['Bravo, Leonardo','Inicial',3],['Castillo, Martina','Inicial',3],['Contreras, Isabella','Inicial',1],['Espinoza, Sofía','Inicial',3],['Fernández, Lucas','Inicial',2],['Gutiérrez, Antonia','Inicial',3],['Herrera, Vicente','Inicial',1],['Jiménez, Florencia','Inicial',2],['López, Maximiliano','Inicial',4],['Morales, Trinidad','Inicial',3],['Núñez, Gaspar','Inicial',1],['Toro, Juan Manuel','Inicial',2],
+      ['González, Isidora','En proceso',5],['Ortiz, Renata','Lector primario',6],['Reyes, Cristóbal','En proceso',4],['Silva, Amanda','Lector primario',7],['Torres, Felipe','En proceso',4]]
+      .map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '1A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+    const TODOS2 = [["Ibarra, Vicente", "Inicial", 3], ["Bustos, Martín", "En proceso", 4], ["Navarro, Joaquín", "En proceso", 4], ["Quiroz, Gaspar", "En proceso", 5], ["Tapia, Felipe", "En proceso", 4], ["Acevedo, Tomás", "Lector primario", 5], ["Carrasco, Diego", "Lector primario", 5], ["Cortés, Antonella", "Lector primario", 5], ["Donoso, Ignacio", "Lector primario", 5], ["Figueroa, Matías", "Lector primario", 5], ["Fuentealba, Josefa", "Lector primario", 5], ["Gallardo, Sebastián", "Lector primario", 5], ["Guzmán, Alonso", "Lector primario", 5], ["Lagos, Trinidad", "Lector primario", 5], ["Maldonado, Benjamín", "Lector primario", 5], ["Paredes, Lucas", "Lector primario", 5], ["Pizarro, Amanda", "Lector primario", 5], ["Saavedra, Cristóbal", "Lector primario", 5], ["Urrutia, Sofía", "Lector primario", 5], ["Valdés, Maximiliano", "Lector primario", 5], ["Alarcón, Javiera", "Comprensivo", 5], ["Cáceres, Florencia", "Comprensivo", 6], ["Escobar, Catalina", "Comprensivo", 5], ["Garrido, Emilia", "Comprensivo", 5], ["Hidalgo, Constanza", "Comprensivo", 6], ["Medina, Agustina", "Comprensivo", 5], ["Olivares, Maite", "Comprensivo", 5], ["Riquelme, Isidora", "Comprensivo", 6], ["Salinas, Renata", "Comprensivo", 5], ["Zúñiga, Antonia", "Comprensivo", 5]].map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '2A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+    const segundo = this.props.curso === '2A';
+    const PASOS2 = ['ABC', 'Ave', 'Barco', 'Cangrejo', 'Dinosaurio', 'Elefante', 'Flecha', 'Gato', 'Hombre', 'Isla', 'Jabón', 'Koala', 'Lámpara', 'Montaña', 'Nudo', 'Ñandú', 'Ojo', 'Pato', 'Queso', 'Rama', 'Serpiente', 'Torre', 'Unicornio', 'Vaca'];
+    const PORL = segundo ? 6 : 5;
+    const cursoNombre = segundo ? '2° Básico A' : '1° Básico A';
+    const filtro = this.props.filtro || (this.props.todos ? 'todos' : 'apoyo');
+    const NO_ACTIVOS = segundo ? ['Ibarra, Vicente', 'Quiroz, Gaspar', 'Lagos, Trinidad'] : ['Díaz, Tomás', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Soto, Matías', 'Herrera, Vicente'];
+    const MONITOREADOS = segundo ? ["Acevedo, Tomás", "Alarcón, Javiera", "Bustos, Martín", "Carrasco, Diego", "Cortés, Antonella", "Cáceres, Florencia", "Donoso, Ignacio", "Escobar, Catalina", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Garrido, Emilia", "Guzmán, Alonso", "Hidalgo, Constanza", "Ibarra, Vicente", "Lagos, Trinidad", "Maldonado, Benjamín", "Medina, Agustina", "Navarro, Joaquín", "Olivares, Maite", "Paredes, Lucas"] : ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Barrantes, José Luis'];
+    const LISTA = segundo ? TODOS2 : TODOS;
+    const BASE = segundo ? TODOS2.filter((e) => e.nivel === 'Inicial' || e.nivel === 'En proceso') : base;
+    const NTEX = segundo ? 25 : 2;
+    const RK = { 'No lector': 0, 'Inicial': 1, 'En proceso': 2, 'Lector primario': 3, 'Comprensivo': 4 };
+    const porNivel = LISTA.slice().sort((x, y) => RK[y.nivel] - RK[x.nivel] || y.paso - x.paso || x.n.localeCompare(y.n, 'es'));
+    const TEXTOS = porNivel.slice(0, NTEX).map((e) => e.n);
+    const fuente = filtro === 'textos' ? LISTA.filter((e) => TEXTOS.indexOf(e.n) >= 0) : filtro === 'paf' ? LISTA.filter((e) => TEXTOS.indexOf(e.n) < 0) : filtro === 'todos' ? LISTA : filtro === 'activos' ? LISTA.filter((e) => NO_ACTIVOS.indexOf(e.n) < 0) : filtro === 'monitoreados' ? LISTA.filter((e) => MONITOREADOS.indexOf(e.n) >= 0) : BASE;
+    const TIT = { paf: 'Leen PAF · último monitoreo', textos: 'Leen textos · último monitoreo', todos: 'Estudiantes de ' + cursoNombre, activos: 'Activos en la App', monitoreados: 'Monitoreados en el Monitoreo 3', apoyo: 'Estudiantes en apoyo' };
+    const clase = segundo ? '2A' : '1A';
+    const q = st.q || '';
+    const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const list = fuente.filter((e) => e.clase === clase && (!q.trim() || norm(e.n).indexOf(norm(q.trim())) >= 0));
+    const RANK = { 'No lector': 0, 'Inicial': 1, 'En proceso': 2, 'Lector primario': 3, 'Comprensivo': 4 };
+    const orden = st.orden || (filtro === 'apoyo' ? 'Necesidad de apoyo' : 'Apellido (A-Z)');
+    const az = (a, b) => a.n.localeCompare(b.n, 'es');
+    list.sort(orden === 'Apellido (Z-A)' ? (a, b) => -az(a, b)
+      : orden === 'Necesidad de apoyo' ? (a, b) => RANK[a.nivel] - RANK[b.nivel] || a.paso - b.paso || az(a, b)
+      : orden === 'Nivel lector (mayor a menor)' ? (a, b) => RANK[b.nivel] - RANK[a.nivel] || b.paso - a.paso || az(a, b)
+      : az);
+    const wave = st.wave || 0;
+    const anim = wave % 2 ? 'eaRiseB' : 'eaRiseA';
+    const toast = (m) => { if (this.props.onToast) this.props.onToast(m); };
+    const REP_TIPOS = [['falta', 'Falta un estudiante'], ['sobra', 'Ya no está en el curso'], ['dato', 'Nombre o apellido incorrecto'], ['otro', 'Otro']];
+    const TOTAL_CURSO = segundo ? 30 : 28;
+    return {
+      repTxt: st.repEnviado ? 'Enviaste un reporte sobre esta lista.' : '¿Hay algún dato incorrecto o faltante en la lista?',
+      repEnviado: !!st.repEnviado, repBtn: st.repEnviado ? 'Reportar otro cambio' : 'Reportar un cambio',
+      esCurso: filtro === 'todos', repOpen: !!st.repOpen, repTotal: TOTAL_CURSO,
+      abrirRep: () => this.setState({ repOpen: true, repMsg: '', repTipo: null, repErr: false }),
+      cerrarRep: () => this.setState({ repOpen: false, repErr: false }),
+      repTipos: REP_TIPOS.map(([k, l]) => ({ l, sel: st.repTipo === k ? 'true' : 'false', cls: st.repTipo === k ? 'ea-tipo ea-tipo-on' : 'ea-tipo', pick: () => this.setState({ repTipo: st.repTipo === k ? null : k }) })),
+      repPh: ({ falta: 'Ej.: Falta Sofía Rojas Pérez; se incorporó al curso el 2 de mayo.', sobra: 'Ej.: Tomás Díaz se cambió de colegio en abril.', dato: 'Ej.: El apellido de Ana es Andersen, no Anderson.' })[st.repTipo] || 'Ej.: Falta Sofía Rojas Pérez; se incorporó al curso el 2 de mayo.',
+      repMsg: st.repMsg || '', repCount: (st.repMsg || '').length,
+      repErr: !!st.repErr, repNoErr: !st.repErr, repInvalid: st.repErr ? 'true' : 'false',
+      repTaCls: st.repErr ? 'ea-ta ea-ta-err' : 'ea-ta',
+      setRepMsg: (e) => { const v = e && e.target ? e.target.value.slice(0, 500) : ''; this.setState({ repMsg: v, repErr: st.repErr && !v.trim() }); },
+      enviarRep: () => {
+        if (!(this.state && this.state.repMsg || '').trim()) { this.setState({ repErr: true }); const el = typeof document !== 'undefined' && document.getElementById('ea-rep-msg'); if (el && el.focus) el.focus(); return; }
+        this.setState({ repOpen: false, repEnviado: true, repErr: false });
+        toast('Reporte enviado. El equipo de Alfadeca revisará la lista de ' + cursoNombre + '.');
+      },
+      showLista: (st.vista || 'lista') === 'lista', showCards: st.vista === 'tarjetas',
+      vLista: (st.vista || 'lista') === 'lista' ? 'true' : 'false', vCards: st.vista === 'tarjetas' ? 'true' : 'false',
+      vListaCls: (st.vista || 'lista') === 'lista' ? 'ea-vbtn ea-vbtn-on' : 'ea-vbtn', vCardsCls: st.vista === 'tarjetas' ? 'ea-vbtn ea-vbtn-on' : 'ea-vbtn',
+      verLista: () => this.setState({ vista: 'lista', wave: wave + 1 }), verCards: () => this.setState({ vista: 'tarjetas', wave: wave + 1 }),
+      back: () => { if (this.props.onBack) this.props.onBack(); },
+      monitoreo: () => { if (this.props.onMonitoreo) this.props.onMonitoreo(); },
+      exportar: () => toast('Exportación: por definir.'),
+      noop: () => {},
+      total: fuente.length,
+      titulo: TIT[filtro],
+      q,
+      setQ: (e) => this.setState({ q: e && e.target ? e.target.value : '', wave: wave + 1 }),
+      clase: cursoNombre,
+      clases: ['1° Básico A', '2° Básico A'],
+      cursoNombre,
+      orden,
+      ordenes: ['Necesidad de apoyo', 'Nivel lector (mayor a menor)', 'Apellido (A-Z)', 'Apellido (Z-A)'],
+      setOrden: (v) => this.setState({ orden: v, wave: wave + 1 }),
+      setClase: (v) => { this.setState({ wave: wave + 1 }); if (this.props.onCurso) this.props.onCurso(v === '2° Básico A' ? '2A' : '1A'); },
+      hasItems: list.length > 0,
+      noItems: list.length === 0,
+      items: list.map((e, i) => Object.assign({}, niveles[e.nivel], {
+        n: e.n,
+        nivel: e.nivel,
+        curso: cursoNombre,
+        libro: (segundo ? ['Libro 1', 'Libro 2', 'Libro 3', 'Libro 4'] : ['Libro A', 'Libro B', 'Libro C', 'Libro D'])[Math.min(3, Math.floor((e.paso - 1) / PORL))],
+        lbg: ['#FFF6F8', '#F3FAF5', '#F4F4F4', '#EEF2FA'][Math.min(3, Math.floor((e.paso - 1) / PORL))],
+        lfg: ['#E4032E', '#1B7A3D', '#000000', '#284C9B'][Math.min(3, Math.floor((e.paso - 1) / PORL))],
+        pasoTxt: segundo ? PASOS2[e.paso - 1] : e.paso + '/20',
+        pasoLbl: segundo ? PASOS2[e.paso - 1] : 'Paso ' + e.paso,
+        nom: (e.n.split(', ')[1] || ''), ape: e.n.split(', ')[0], nomCompleto: e.n,
+        ultMon: MONITOREADOS.indexOf(e.n) >= 0 ? 'Monitoreo 3 · ' + (12 + (i % 8)) + ' May, 2026' : 'Monitoreo 2 · ' + (22 + (i % 8)) + ' Abr, 2026',
+        rowDelay: (0.04 + i * 0.025).toFixed(3) + 's',
+        paso: e.paso,
+        pct: Math.round(e.paso / (segundo ? 24 : 20) * 100) + '%',
+        anim,
+        delay: (0.1 + i * 0.05).toFixed(2) + 's',
+        barDelay: (0.35 + i * 0.05).toFixed(2) + 's',
+        aria: e.n + ', nivel lector ' + e.nivel + ', último monitoreo ' + (MONITOREADOS.indexOf(e.n) >= 0 ? 'Monitoreo 3' : 'Monitoreo 2') + '. Ver detalle',
+        open: () => toast('Perfil de ' + e.n + ': pantalla por diseñar.')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

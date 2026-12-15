@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Activar cuenta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+.lg-root{position:fixed;inset:0;z-index:120;display:flex;background:linear-gradient(to right,#004676 50%,#FFFFFF 50%);font-family:'Inter',system-ui,sans-serif;color:#1F2A37;overflow:auto}
+.lg-hero{flex:1 1 50%;min-width:0;box-sizing:border-box;background:#004676;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;padding:48px 48px 40px 48px}
+.lg-hero-mid{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:520px}
+.lg-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:#E84C64;color:#FFFFFF;font-size:15px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.lg-side{flex:1 1 50%;min-width:0;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;padding:32px 32px;background:#FFFFFF}
+.lg-form{width:100%;max-width:360px;margin:auto 0;display:flex;flex-direction:column;gap:16px}
+.lg-row{display:flex;flex-direction:column;gap:16px}
+.lg-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lg-lbl{font-size:15px;line-height:20px;font-weight:700;color:#1F2A37}
+.lg-in{height:46px;box-sizing:border-box;width:100%;padding:0 16px;border:1px solid #C9D3DD;border-radius:999px;background:#FFFFFF;font-family:inherit;font-size:16px;color:#1F2A37;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.lg-in:hover{border-color:#5890C8}
+.lg-in:focus{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.lg-in[readonly]{background:#F4F6F8;border-color:#E4E8ED;color:#3B4652}
+.lg-pw{position:relative}
+.lg-pw .lg-in{padding-right:44px}
+.lg-eye{position:absolute;right:3px;top:3px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#5F6B78;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
+.lg-eye:hover{background:#EEF2F9;color:#004676}
+.lg-main{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#004676;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.lg-main:hover{background:#EEF2F9;color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.18)}
+.lg-main:active{transform:scale(.98)}
+.lg-or{display:flex;align-items:center;gap:12px;font-size:15px;color:#5F6B78}
+.lg-or::before,.lg-or::after{content:'';flex:1 1 auto;height:1px;background:#DCE3EA}
+.lg-sso-gap{}
+.lg-sso{height:44px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #1F2A37;border-radius:999px;background:#FFFFFF;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.lg-sso:hover{background:#EEF2F9;border-color:#004676}
+.lg-link{align-self:center;border:0;background:transparent;padding:4px 6px;border-radius:8px;font-family:inherit;font-size:15px;font-weight:700;color:#004676;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lg-link:hover{background:#EEF2F9}
+.lg-main:focus-visible,.lg-sso:focus-visible,.lg-link:focus-visible,.lg-eye:focus-visible,.lg-x:focus-visible,.lg-txt:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.lg-chk-row{display:flex;align-items:flex-start;gap:10px}
+.lg-chk{flex:0 0 auto;width:24px;height:24px;margin-top:-1px;box-sizing:border-box;border:2px solid #5F6B78;border-radius:6px;background:#FFFFFF;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .15s ease,border-color .15s ease}
+.lg-chk:hover{border-color:#004676}
+.lg-chk[aria-checked="true"]{background:#004676;border-color:#004676}
+.lg-chk-err{border-color:#C0353F}
+.lg-chk:focus-visible,.lg-pol:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.lg-chk-t{font-size:15px;line-height:21px;color:#1F2A37;cursor:pointer}
+.lg-pol{display:inline;border:0;background:transparent;padding:0;font:inherit;font-weight:700;color:#004676;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lg-pol-body{max-height:min(52vh,420px);overflow-y:auto;padding-right:8px;font-size:15px;line-height:22px;color:#1F2A37}
+.lg-pol-body h3{margin:16px 0 4px 0;font-size:16px;line-height:22px;font-weight:700;color:#1F2A37}
+.lg-pol-body h3:first-child{margin-top:0}
+.lg-pol-body p{margin:0}
+.lg-pol-body ul{margin:4px 0 0 0;padding-left:20px}
+.lg-opt{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid #C9D3DD;border-radius:999px;background:#FFFFFF;color:#1F2A37;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.lg-opt:hover{border-color:#5890C8;background:#EEF2F9}
+.lg-opt[aria-pressed="true"]{background:#004676;border-color:#004676;color:#FFFFFF}
+.lg-opt:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.lg-opts-err .lg-opt{border-color:#C0353F}
+.lg-ovl{position:fixed;inset:0;z-index:130;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:lgFade .3s ease both}
+.lg-wrap{position:fixed;inset:0;z-index:131;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none;overflow:auto}
+.lg-dlg{pointer-events:auto;width:560px;max-width:100%;box-sizing:border-box;background:#FFFFFF;border-radius:28px;padding:28px 30px 24px 32px;display:flex;flex-direction:column;gap:18px;box-shadow:0 24px 60px rgba(11,58,91,.22);animation:lgPop .45s cubic-bezier(.32,.72,0,1) both}
+@keyframes lgFade{from{opacity:0}to{opacity:1}}
+@keyframes lgPop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.lg-x{flex:0 0 auto;width:44px;height:44px;margin:-4px -8px 0 0;border:0;border-radius:50%;background:transparent;color:#004676;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s ease}
+.lg-x:hover{background:#EEF2F9}
+.lg-code{width:46px;height:54px;box-sizing:border-box;border:1px solid #C9D3DD;border-radius:12px;text-align:center;font-family:inherit;font-size:22px;font-weight:700;color:#1F2A37;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.lg-code:hover{border-color:#5890C8}
+.lg-code:focus{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.lg-dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+.lg-dl>div{padding:12px 0;border-bottom:1px solid #E3E8EF}
+.lg-dl>div:nth-last-child(-n+2){border-bottom:0}
+.lg-dt{font-size:15px;line-height:20px;color:#5F6B78}
+.lg-dd{margin:2px 0 0 0;font-size:20px;line-height:26px;font-weight:700;color:#1F2A37}
+.lg-txt{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#004676;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .2s ease}
+.lg-txt:hover{background:#EEF2F9}
+.lg-ta{width:100%;min-height:130px;box-sizing:border-box;padding:12px 16px;border:1px solid #C9D3DD;border-radius:16px;font-family:inherit;font-size:16px;line-height:22px;color:#1F2A37;resize:vertical;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.lg-ta:hover{border-color:#5890C8}
+.lg-ta:focus{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.lg-ta-err,.lg-ta-err:hover,.lg-ta-err:focus{border-color:#C0353F;box-shadow:0 0 0 3px rgba(192,53,63,.15)}
+@media (max-width:900px){.lg-root{flex-direction:column;background:#FFFFFF}.lg-hero{flex:0 0 auto;padding:28px 24px;gap:14px}.lg-hero-mid h1{font-size:26px!important;line-height:32px!important}.lg-hero-foot{display:none}.lg-side{padding:28px 20px 40px 20px}}
+@media (max-width:520px){.lg-row{grid-template-columns:1fr}.lg-dlg{padding:22px 20px 20px 22px;border-radius:28px}.lg-dl{grid-template-columns:1fr}.lg-dl>div:nth-last-child(2){border-bottom:1px solid #E3E8EF}.lg-code{width:40px;height:50px}}
+</style>
+</helmet>
+<div class="lg-root">
+  <section class="lg-hero" aria-label="Alfadeca">
+    <span aria-hidden="true"></span>
+    <div class="lg-hero-mid">
+      <span class="lg-chip">Módulo docentes</span>
+      <h1 style="margin: 0; font-size: 36px; line-height: 44px; font-weight: 700; color: #FFFFFF">Acompañando el aprendizaje lector de niños y niñas en Chile</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 22px; color: #DCE7F3">Una plataforma para enseñar, practicar y monitorear la lectoescritura, conectando a docentes, familias y mentores.</p>
+    </div>
+    <div class="lg-hero-foot"><img src="/_blob/8a760ed83a596095c0ded927a5f24c32" alt="Fundación Rassmuss" style="width: 150px; height: auto; display: block; filter: brightness(0) invert(1)"></div>
+  </section>
+
+  <section class="lg-side">
+    <sc-if value="{{ noPendiente }}" hint-placeholder-val="{{ true }}">
+    <form class="lg-form" onSubmit="{{ activar }}" novalidate="">
+      <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 136px; height: auto; display: block; margin-bottom: 4px">
+      <div>
+        <h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Activar cuenta</h2>
+        <p style="margin: 4px 0 0 0; font-size: 16px; line-height: 21px; color: #5F6B78">Ingresa tus datos para comenzar a usar Alfadeca.</p>
+        <p style="margin: 8px 0 6px 0; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; color: #5F6B78"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 6.5 12 13l8.5-6.5"></path></svg><span>Cuenta para <strong style="font-weight: 700; color: #1F2A37">{{ email }}</strong></span></p>
+      </div>
+      <div class="lg-row">
+      <div class="lg-field">
+        <label class="lg-lbl" for="lg-nom">Nombre/s</label>
+        <input id="lg-nom" class="lg-in" type="text" autocomplete="given-name" value="{{ nombre }}" onChange="{{ setNombre }}">
+      </div>
+      <div class="lg-field">
+        <label class="lg-lbl" for="lg-ape">Apellido/s</label>
+        <input id="lg-ape" class="lg-in" type="text" autocomplete="family-name" value="{{ apellido }}" onChange="{{ setApellido }}">
+      </div>
+      </div>
+      <div class="lg-row">
+      <div class="lg-field">
+        <label class="lg-lbl" for="lg-pw1">Contraseña</label>
+        <div class="lg-pw">
+          <input id="lg-pw1" class="lg-in" type="{{ pwType }}" autocomplete="new-password" value="{{ pw1 }}" onChange="{{ setPw1 }}">
+          <button type="button" class="lg-eye" aria-label="{{ eyeLabel }}" aria-pressed="{{ pwShown }}" onClick="{{ togglePw }}">
+            <sc-if value="{{ pwHidden }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+            <sc-if value="{{ pwShownB }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.6M6.6 6.6C4 8.3 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.6 0 3-.4 4.2-1"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></sc-if>
+          </button>
+        </div>
+      </div>
+      <div class="lg-field">
+        <label class="lg-lbl" for="lg-pw2">Confirma tu contraseña</label>
+        <div class="lg-pw">
+          <input id="lg-pw2" class="lg-in" type="{{ pwType }}" autocomplete="new-password" value="{{ pw2 }}" onChange="{{ setPw2 }}">
+        </div>
+      </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div class="lg-chk-row">
+          <button type="button" id="lg-acepta" class="{{ chkCls }}" role="checkbox" aria-checked="{{ aceptaAria }}" aria-required="true" aria-invalid="{{ aceptaInvalid }}" aria-labelledby="lg-acepta-t" aria-describedby="lg-acepta-e" onClick="{{ toggleAcepta }}"><sc-if value="{{ acepta }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button>
+          <span id="lg-acepta-t" class="lg-chk-t"><span onClick="{{ toggleAcepta }}">He leído y acepto la </span><button type="button" class="lg-pol" onClick="{{ verPolitica }}">Política de protección de datos personales</button><span aria-hidden="true" style="color: #C0353F"> *</span></span>
+        </div>
+        <sc-if value="{{ errAcepta }}" hint-placeholder-val="{{ false }}"><span id="lg-acepta-e" role="alert" style="display: inline-flex; align-items: flex-start; gap: 6px; padding-left: 34px; font-size: 15px; line-height: 20px; color: #C0353F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>Debes aceptar la política para activar tu cuenta.</span></sc-if>
+      </div>
+      <button type="submit" class="lg-main" style="margin-top: 8px">Activar cuenta</button>
+      <div class="lg-or">o</div>
+      <button type="button" class="lg-sso" onClick="{{ activar }}"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg>Activar cuenta con Google</button>
+      <button type="button" class="lg-sso" onClick="{{ activar }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F25022" d="M1 1h10.5v10.5H1z"></path><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"></path><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"></path><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"></path></svg>Activar cuenta con Microsoft</button>
+      <button type="button" class="lg-link" onClick="{{ yaTengo }}">¿Ya tienes una cuenta? Inicia sesión</button>
+    </form>
+    </sc-if>
+    <sc-if value="{{ isPendiente }}" hint-placeholder-val="{{ false }}">
+    <div class="lg-form" role="status" aria-live="polite">
+      <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 136px; height: auto; display: block; margin-bottom: 4px">
+      <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 16px; background: #FFE3BC; color: #8A4A00; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+      <div>
+        <h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Tu cuenta está en revisión</h2>
+        <p style="margin: 8px 0 0 0; font-size: 16px; line-height: 22px; color: #1F2A37">Recibimos tu solicitud de corrección. Como se trata de datos importantes de tu cuenta, podrás ingresar a Alfadeca cuando el equipo los haya actualizado.</p>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 16px; background: #EEF2F9; font-size: 15px; line-height: 20px; color: #1F2A37"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#004676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5 12 13l8.5-6.5"></path></svg><span>Te avisaremos por correo a <strong style="font-weight: 700">{{ email }}</strong> cuando tu cuenta esté lista.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Lo que nos enviaste</span>
+        <sc-if value="{{ hayTipos }}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ tiposSel }}" as="ts" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 700">{{ ts.l }}</span></sc-for></span></sc-if>
+        <p style="margin: 0; padding: 12px 16px; border: 1px solid #DCE3EA; border-radius: 16px; font-size: 15px; line-height: 21px; color: #3B4652; white-space: pre-wrap">{{ corrTxt }}</p>
+      </div>
+      <button type="button" class="lg-link" onClick="{{ volverForm }}">Volver al inicio</button>
+    </div>
+    </sc-if>
+  </section>
+</div>
+
+<sc-if value="{{ verPol }}" hint-placeholder-val="{{ false }}">
+  <div class="lg-ovl" aria-hidden="true" onClick="{{ cerrarPol }}"></div>
+  <div class="lg-wrap">
+    <div class="lg-dlg" role="dialog" aria-modal="true" aria-labelledby="lg-p-t" style="width: 640px">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <div><h2 id="lg-p-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Política de protección de datos personales</h2><p style="margin: 6px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">Fundación Rassmuss · Plataforma Alfadeca</p></div>
+        <button class="lg-x" aria-label="Cerrar" onClick="{{ cerrarPol }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div class="lg-pol-body" tabindex="0" aria-label="Texto de la política">
+        <h3>1. Quién trata tus datos</h3>
+        <p>La Fundación Rassmuss es responsable de los datos personales que se registran en Alfadeca, en el marco del programa de lectoescritura que se implementa en tu establecimiento.</p>
+        <h3>2. Qué datos usamos</h3>
+        <ul><li>Tus datos de cuenta: nombre, apellido, correo institucional, establecimiento y cursos a cargo.</li><li>Los registros que haces en la plataforma: avance de pasos, clases registradas y monitoreos.</li><li>Los resultados de lectura de tus estudiantes, asociados a su nombre y curso.</li></ul>
+        <h3>3. Para qué los usamos</h3>
+        <p>Para darte acceso a la plataforma, acompañar tu trabajo en aula con tu mentora, mostrar el avance lector de tus cursos y elaborar reportes agregados del programa. No usamos los datos con fines comerciales ni los vendemos.</p>
+        <h3>4. Datos de estudiantes</h3>
+        <p>Los datos de niños y niñas se tratan con especial cuidado, solo para fines pedagógicos y siempre bajo la autorización del establecimiento. Solo las personas que acompañan el curso pueden verlos.</p>
+        <h3>5. Con quién los compartimos</h3>
+        <p>Con tu establecimiento y su sostenedor, y con proveedores tecnológicos que nos ayudan a operar la plataforma bajo contratos de confidencialidad. No los compartimos con otros terceros sin tu autorización, salvo obligación legal.</p>
+        <h3>6. Cuánto tiempo los guardamos</h3>
+        <p>Mientras participes en el programa y luego por el plazo necesario para cumplir sus fines y obligaciones legales.</p>
+        <h3>7. Tus derechos</h3>
+        <p>Puedes pedir acceso, rectificación, supresión u oposición al tratamiento de tus datos, de acuerdo con la legislación chilena de protección de datos personales, escribiendo al correo de contacto de la Fundación Rassmuss.</p>
+        <p style="margin-top: 16px; font-size: 15px; line-height: 20px; color: #5F6B78">Texto de referencia para el prototipo. La versión oficial la define la Fundación Rassmuss.</p>
+      </div>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap">
+        <dc-import name="Boton" label="Cerrar" variant="text" icon="x" onClick="{{ cerrarPol }}" hint-size="120px,46px"></dc-import>
+        <dc-import name="Boton" label="Acepto la política" variant="primary" icon="checkCircle" onClick="{{ aceptarPol }}" hint-size="210px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isCodigo }}" hint-placeholder-val="{{ false }}">
+  <div class="lg-ovl" aria-hidden="true" onClick="{{ cerrar }}"></div>
+  <div class="lg-wrap">
+    <div class="lg-dlg" role="dialog" aria-modal="true" aria-labelledby="lg-c-t" aria-describedby="lg-c-d" style="width: 480px">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <h2 id="lg-c-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Verifica tu correo</h2>
+        <button class="lg-x" aria-label="Cerrar" onClick="{{ cerrar }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p id="lg-c-d" style="margin: -6px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">Te enviamos un código a <strong style="font-weight: 700; color: #1F2A37">{{ email }}</strong>. Cópialo y pégalo aquí:</p>
+      <div role="group" aria-label="Código de verificación de 6 dígitos" style="display: flex; justify-content: center; gap: 8px">
+        <sc-for list="{{ celdas }}" as="cd" hint-placeholder-count="6">
+          <input id="{{ cd.id }}" class="lg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="{{ cd.aria }}" value="{{ cd.v }}" onChange="{{ cd.set }}" onPaste="{{ pegar }}">
+        </sc-for>
+      </div>
+      <button class="lg-link" onClick="{{ reenviar }}">¿No recibiste el código? Reenviar</button>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap">
+        <dc-import name="Boton" label="Cancelar" variant="text" icon="x" onClick="{{ cerrar }}" hint-size="130px,46px"></dc-import>
+        <dc-import name="Boton" label="Verificar correo" variant="primary" icon="checkCircle" onClick="{{ verificar }}" hint-size="200px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isDatos }}" hint-placeholder-val="{{ false }}">
+  <div class="lg-ovl" aria-hidden="true"></div>
+  <div class="lg-wrap">
+    <div class="lg-dlg" role="dialog" aria-modal="true" aria-labelledby="lg-d-t" aria-describedby="lg-d-d" style="width: 600px">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <h2 id="lg-d-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">¿Estos datos son correctos?</h2>
+        <button class="lg-x" aria-label="Cerrar" onClick="{{ cerrar }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p id="lg-d-d" style="margin: -6px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">Antes de comenzar, revisa que la información asociada a tu cuenta sea correcta.</p>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 14px; border-bottom: 1px solid #E3E8EF">
+        <span class="lg-dd" style="margin: 0">{{ nombreCompleto }}</span>
+        <span style="font-size: 15px; line-height: 20px; color: #5F6B78">RUT {{ rut }}</span>
+      </div>
+      <dl class="lg-dl" style="margin-top: -6px">
+        <sc-for list="{{ datos }}" as="dt" hint-placeholder-count="4">
+          <div><dt class="lg-dt">{{ dt.k }}</dt><dd class="lg-dd">{{ dt.v }}</dd></div>
+        </sc-for>
+      </dl>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px">
+        <button class="lg-txt" onClick="{{ irCorregir }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"></path><path d="M12 10v4.5M12 17.2v.01"></path></svg>Necesito corregir mis datos</button>
+        <dc-import name="Boton" label="Sí, son correctos" variant="primary" icon="checkCircle" onClick="{{ confirmar }}" hint-size="210px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isCorregir }}" hint-placeholder-val="{{ false }}">
+  <div class="lg-ovl" aria-hidden="true"></div>
+  <div class="lg-wrap">
+    <div class="lg-dlg" role="dialog" aria-modal="true" aria-labelledby="lg-k-t" aria-describedby="lg-k-d">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <h2 id="lg-k-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">¿Qué dato necesitas corregir?</h2>
+        <button class="lg-x" aria-label="Volver" onClick="{{ volverDatos }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p id="lg-k-d" style="margin: -6px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">Elige qué datos están mal y cuéntanos cuál es el dato correcto.</p>
+      <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+        <legend id="lg-k-tipo" style="padding: 0; margin-bottom: 8px; font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Datos a corregir <span aria-hidden="true" style="color: #C0353F">*</span> <span style="font-weight: 400; color: #5F6B78">(puedes elegir más de uno)</span></legend>
+        <div class="{{ optsCls }}" role="group" aria-labelledby="lg-k-tipo" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ tipos }}" as="tp" hint-placeholder-count="6"><button type="button" class="lg-opt" aria-pressed="{{ tp.on }}" onClick="{{ tp.pick }}"><sc-if value="{{ tp.sel }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{ tp.l }}</button></sc-for>
+        </div>
+        <sc-if value="{{ errTipo }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: inline-flex; align-items: flex-start; gap: 6px; font-size: 15px; line-height: 20px; color: #C0353F; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>Elige al menos un dato a corregir.</span></sc-if>
+      </fieldset>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="lg-k-msg" style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Detalle de la corrección <span aria-hidden="true" style="color: #C0353F">*</span></label>
+        <textarea id="lg-k-msg" class="{{ taCls }}" aria-required="true" aria-invalid="{{ invalid }}" aria-describedby="lg-k-help" maxlength="500" placeholder="Ej.: Figura un solo curso a cargo cuando en realidad son dos cursos, 1° básico A y 1° básico B." value="{{ corr }}" onChange="{{ setCorr }}"></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><span id="lg-k-help" role="alert" style="display: inline-flex; align-items: flex-start; gap: 6px; font-size: 15px; line-height: 20px; color: #C0353F; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg>Escribe qué dato hay que corregir para enviar la solicitud.</span></sc-if>
+          <sc-if value="{{ noErr }}" hint-placeholder-val="{{ true }}"><span id="lg-k-help" style="font-size: 15px; line-height: 20px; color: #5F6B78">{{ ayudaCorr }}</span></sc-if>
+          <span aria-live="polite" style="flex: 0 0 auto; font-size: 15px; line-height: 20px; color: #5F6B78; font-variant-numeric: tabular-nums">{{ corrCount }}/500</span>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap">
+        <dc-import name="Boton" label="Cancelar" variant="text" icon="x" onClick="{{ volverDatos }}" hint-size="130px,46px"></dc-import>
+        <dc-import name="Boton" label="Enviar solicitud" variant="primary" icon="checkCircle" onClick="{{ enviarCorr }}" hint-size="200px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isEnviada }}" hint-placeholder-val="{{ false }}">
+  <div class="lg-ovl" aria-hidden="true"></div>
+  <div class="lg-wrap">
+    <div class="lg-dlg" role="dialog" aria-modal="true" aria-labelledby="lg-e-t" aria-describedby="lg-e-d">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <h2 id="lg-e-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Solicitud enviada</h2>
+        <button class="lg-x" aria-label="Cerrar" onClick="{{ trasEnvio }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p id="lg-e-d" style="margin: -6px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">{{ enviadaTxt }} Te avisaremos por correo a <strong style="font-weight: 700; color: #1F2A37">{{ email }}</strong> {{ enviadaFin }}</p>
+      <div style="display: flex; justify-content: flex-end">
+        <dc-import name="Boton" label="{{ enviadaCta }}" variant="primary" icon="checkCircle" onClick="{{ trasEnvio }}" hint-size="160px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onEntrar":{"editor":null},"onToast":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const paso = st.paso || 'form';
+    const email = 'mariasepulveda@escuela.edu';
+    const nombre = st.nombre ?? 'María', apellido = st.apellido ?? 'Sepúlveda';
+    const code = st.code || ['', '', '', '', '', ''];
+    const pwShown = !!st.pwShown;
+    const focusId = (id) => { setTimeout(() => { const el = typeof document !== 'undefined' && document.getElementById(id); if (el && el.focus) el.focus(); }, 30); };
+    const CRIT = ['RUT', 'Cargo', 'Escuela', 'Cursos']; const critSel = (st.tipos || []).filter((t) => CRIT.indexOf(t) >= 0).map((t) => t === 'RUT' ? 'RUT' : t.toLowerCase()); const critico = critSel.length > 0;
+    const entrar = () => { if (this.props.onEntrar) this.props.onEntrar({ nombre: (nombre || 'María').trim() }); };
+    return {
+      email, nombre, apellido,
+      pw1: st.pw1 ?? 'shakespeare123?', pw2: st.pw2 ?? 'shakespeare123?',
+      pwType: pwShown ? 'text' : 'password', pwShown: pwShown ? 'true' : 'false', pwHidden: !pwShown, pwShownB: pwShown,
+      eyeLabel: pwShown ? 'Ocultar contraseña' : 'Mostrar contraseña',
+      togglePw: () => this.setState({ pwShown: !pwShown }),
+      setNombre: (e) => this.setState({ nombre: e && e.target ? e.target.value : '' }),
+      setApellido: (e) => this.setState({ apellido: e && e.target ? e.target.value : '' }),
+      setPw1: (e) => this.setState({ pw1: e && e.target ? e.target.value : '' }),
+      setPw2: (e) => this.setState({ pw2: e && e.target ? e.target.value : '' }),
+      activar: (e) => { if (e && e.preventDefault) e.preventDefault(); if (!(this.state && this.state.acepta)) { this.setState({ errAcepta: true }); focusId('lg-acepta'); return; } this.setState({ paso: 'codigo', code: ['', '', '', '', '', ''] }); focusId('lg-cd-0'); },
+      acepta: !!st.acepta, aceptaAria: st.acepta ? 'true' : 'false', errAcepta: !!st.errAcepta, aceptaInvalid: st.errAcepta ? 'true' : 'false',
+      chkCls: st.errAcepta ? 'lg-chk lg-chk-err' : 'lg-chk',
+      toggleAcepta: () => { const v = !(this.state && this.state.acepta); this.setState({ acepta: v, errAcepta: false }); },
+      verPol: !!st.verPol,
+      verPolitica: () => this.setState({ verPol: true }),
+      cerrarPol: () => { this.setState({ verPol: false }); focusId('lg-acepta'); },
+      aceptarPol: () => { this.setState({ verPol: false, acepta: true, errAcepta: false }); focusId('lg-acepta'); },
+      yaTengo: () => entrar(),
+      isPendiente: paso === 'pendiente', noPendiente: paso !== 'pendiente', corrTxt: (st.corr || '').trim() || '—',
+      irPendiente: () => this.setState({ paso: 'pendiente' }),
+      trasEnvio: () => { if (critico) this.setState({ paso: 'pendiente' }); else entrar(); },
+      enviadaTxt: critico ? 'Recibimos tu solicitud de corrección. Como incluye datos importantes de tu cuenta (' + critSel.join(', ') + '), no podrás ingresar a la plataforma hasta que el equipo los actualice.' : 'Recibimos tu solicitud de corrección. Puedes seguir usando Alfadeca mientras el equipo la revisa.',
+      enviadaFin: critico ? 'cuando tu cuenta esté lista.' : 'cuando tus datos estén actualizados.',
+      enviadaCta: critico ? 'Entendido' : 'Ir a la plataforma',
+      ayudaCorr: critico ? 'Al corregir RUT, cargo, escuela o cursos no podrás ingresar hasta que actualicemos tus datos.' : (st.tipos && st.tipos.length ? 'Podrás seguir usando Alfadeca mientras revisamos tu solicitud.' : 'Si corriges RUT, cargo, escuela o cursos, no podrás ingresar hasta que actualicemos tus datos.'),
+      volverForm: () => this.setState({ paso: 'form', corr: '', tipos: [], acepta: false }),
+      isCodigo: paso === 'codigo', isDatos: paso === 'datos', isCorregir: paso === 'corregir', isEnviada: paso === 'enviada',
+      cerrar: () => this.setState({ paso: 'form' }),
+      celdas: code.map((v, i) => ({
+        id: 'lg-cd-' + i, v, aria: 'Dígito ' + (i + 1) + ' de 6',
+        set: (e) => {
+          const d = (e && e.target ? e.target.value : '').replace(/\s/g, '').slice(-1);
+          const c = ((this.state && this.state.code) || ['', '', '', '', '', '']).slice(); c[i] = d;
+          this.setState({ code: c });
+          if (d && i < 5) { const nx = typeof document !== 'undefined' && document.getElementById('lg-cd-' + (i + 1)); if (nx && nx.focus) nx.focus(); }
+        }
+      })),
+      pegar: (e) => {
+        const t = e && e.clipboardData ? e.clipboardData.getData('text') : '';
+        const ds = t.replace(/\s/g, '').slice(0, 6).split('');
+        if (!ds.length) return;
+        if (e.preventDefault) e.preventDefault();
+        const c = ['', '', '', '', '', '']; ds.forEach((d, k) => { c[k] = d; });
+        this.setState({ code: c }); focusId('lg-cd-' + Math.min(5, ds.length - 1));
+      },
+      reenviar: () => { if (this.props.onToast) this.props.onToast('Te enviamos un nuevo código a ' + email + '.'); this.setState({ code: ['', '', '', '', '', ''] }); focusId('lg-cd-0'); },
+      // Prototipo: acepta cualquier código para no bloquear el ingreso.
+      verificar: () => this.setState({ paso: 'datos' }),
+      nombreCompleto: ((nombre || '').trim() + ' ' + (apellido || '').trim()).trim() || '—', rut: '15.234.567-8',
+      datos: [['Cargo', 'Docente'], ['Escuela', 'San Agustín de Atacama'], ['Curso 1', '1° Básico A'], ['Curso 2', '2° Básico A']].map(([k, v]) => ({ k, v })),
+      irCorregir: () => { this.setState({ paso: 'corregir', err: false }); focusId('lg-k-msg'); },
+      volverDatos: () => this.setState({ paso: 'datos', err: false }),
+      confirmar: () => entrar(),
+      corr: st.corr || '', corrCount: (st.corr || '').length,
+      tipos: ['Nombre', 'Apellido', 'RUT', 'Cargo', 'Escuela', 'Cursos', 'Otro'].map((l) => { const on = (st.tipos || []).indexOf(l) >= 0; return { l, sel: on, on: on ? 'true' : 'false', pick: () => { const cur = ((this.state && this.state.tipos) || []).slice(); const i = cur.indexOf(l); if (i >= 0) cur.splice(i, 1); else cur.push(l); this.setState({ tipos: cur, errTipo: false }); } }; }),
+      errTipo: !!st.errTipo, optsCls: st.errTipo ? 'lg-opts-err' : '',
+      tiposSel: (st.tipos || []).map((l) => ({ l })), hayTipos: !!(st.tipos && st.tipos.length),
+      setCorr: (e) => { const v = e && e.target ? e.target.value.slice(0, 500) : ''; this.setState({ corr: v, err: st.err && !v.trim() }); },
+      err: !!st.err, noErr: !st.err, invalid: st.err ? 'true' : 'false', taCls: st.err ? 'lg-ta lg-ta-err' : 'lg-ta',
+      enviarCorr: () => {
+        const s0 = this.state || {}; const sinTipo = !(s0.tipos && s0.tipos.length); const sinTxt = !(s0.corr || '').trim();
+        if (sinTipo || sinTxt) { this.setState({ errTipo: sinTipo, err: sinTxt }); if (sinTxt && !sinTipo) focusId('lg-k-msg'); return; }
+        this.setState({ paso: 'enviada', err: false, errTipo: false });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

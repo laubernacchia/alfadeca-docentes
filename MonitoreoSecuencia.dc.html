@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Secuencia de monitoreos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+@keyframes msPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes msLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes msPulse{0%{box-shadow:0 0 0 0 rgba(88,144,200,.45)}70%{box-shadow:0 0 0 10px rgba(88,144,200,0)}100%{box-shadow:0 0 0 0 rgba(88,144,200,0)}}
+.ms-node{animation:msPop .45s cubic-bezier(.22,1,.36,1) backwards}
+.ms-now{animation:msPop .45s cubic-bezier(.22,1,.36,1) backwards,msPulse 2s ease-out 1s 3}
+.ms-line{transform-origin:left center;animation:msLine .5s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){.ms-node,.ms-now,.ms-line{animation:none}}
+</style>
+</helmet>
+<section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 18px 22px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+    <div>
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FDE7E7; color: #C0353F; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg></span>Monitoreos del año</h2>
+      <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ bajada }}</p>
+    </div>
+  </div>
+  <div style="margin-top: 14px; overflow-x: auto; scrollbar-width: thin">
+    <ol aria-label="Secuencia de monitoreos" style="list-style: none; margin: 0; padding: 4px 0 2px 0; min-width: {{ minW }}; display: grid; grid-template-columns: repeat({{ total }}, minmax(0, 1fr))">
+      <sc-for list="{{ items }}" as="m" hint-placeholder-count="9">
+        <li aria-label="{{ m.aria }}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+          <sc-if value="{{ m.notFirst }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 22px; right: 50%; width: 100%; height: 3px; background: #DCE1E6; overflow: hidden"><span class="ms-line" style="animation-delay: {{ m.lineDelay }}; display: block; height: 100%; background: {{ m.line }}"></span></span></sc-if>
+          <span style="position: relative; z-index: 1; height: 46px; display: flex; align-items: center; justify-content: center">
+            <span class="{{ m.cls }}" style="animation-delay: {{ m.delay }}; height: {{ m.h }}; min-width: {{ m.h }}; padding: {{ m.pad }}; border-radius: 999px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: {{ m.bg }}; border: 3px solid {{ m.ring }}; color: {{ m.fg }}; font-size: 16px; font-weight: 700; white-space: nowrap">
+              <sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              <sc-if value="{{ m.num }}" hint-placeholder-val="{{ true }}"><span>{{ m.n }}</span></sc-if>
+              <sc-if value="{{ m.hito }}" hint-placeholder-val="{{ false }}"><span>{{ m.hitoL }}</span></sc-if>
+            </span>
+          </span>
+          <span style="margin-top: 2px; font-size: 15px; line-height: 20px; font-weight: 700; color: {{ m.tFg }}">Monitoreo&nbsp;{{ m.n }}</span>
+          <span style="font-size: 15px; line-height: 20px; color: #5F6B78">{{ m.fecha }}</span>
+          <span style="display: inline-flex; align-items: center; justify-content: center; max-width: 92%; min-height: 20px; box-sizing: border-box; padding: 2px 8px; border-radius: 10px; background: {{ m.chipBg }}; color: {{ m.chipFg }}; font-size: 15px; line-height: 20px; font-weight: 700">{{ m.estado }}</span>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+  </section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"actual":{"editor":"number","default":3},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"estudiantes":{"editor":"number","default":28},"total":{"editor":"number","default":9},"monitoreados":{"editor":"number","default":9},"$preview":{"width":1100,"height":280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const A = Number(this.props.actual ?? 3), T = Number(this.props.total ?? 9), M = Number(this.props.monitoreados ?? 9), TOT = Number(this.props.estudiantes ?? 28);
+    const segundo = this.props.curso === '2A';
+    // Fuente: Planificación anual 1° y 2° 2027 y textos de monitoreo (Drive Alfadeca).
+    // Alfadeca (1 dic 2026): 9 monitoreos por curso, uno cada mes de marzo a noviembre.
+    // Fechas: Planificación anual 1° y 2° 2027 (VF 27 nov). Vacaciones de invierno: 5 al 16 de julio.
+    // Hitos del año: Monitoreo 1 inicial, 5 intermedio y 9 final (1° y 2° básico).
+    const FECHAS = segundo
+      ? ['8 Mar, 2026', '12 Abr, 2026', '24 May, 2026', '14 Jun, 2026', '26 Jul, 2026', '16 Ago, 2026', '6 Sep, 2026', '12 Oct, 2026', 'Noviembre']
+      : ['8 Mar, 2026', '12 Abr, 2026', '10 May, 2026', '7 Jun, 2026', '26 Jul, 2026', '16 Ago, 2026', '20 Sep, 2026', '12 Oct, 2026', '8 Nov, 2026'];
+    const HITOS = { 1: 'Inicial', 5: 'Intermedio', 9: 'Final' };
+    const MESES = ['marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre'];
+    const CONT = segundo
+      ? ['Paso ABC (50 PAF)', 'Set de inicio: Bongo', 'La magia de Igor y Lupín', 'El pequeño cangrejo', 'Texto nuevo (por definir por la Fundación)', 'Ahora sí, ahora no', 'Los quesos de Natita', 'La misión de Dudú', 'Nino quiere jugar']
+      : ['Vocales', 'Pasos 1 y 2', 'Pasos 3 a 5', 'Pasos 6 y 7', 'Pasos 8 a 10', 'Pasos 11 y 12 · La mona Mimí', 'Pasos 13 a 15 · Caco el gorila', 'Pasos 16 y 17 · Félix el gato', 'Pasos 18 a 20 · La granja del abuelo'];
+    const items = Array.from({ length: T }, (_, i) => {
+      const n = i + 1; const done = n < A; const now = n === A;
+      return {
+        n, done, num: !done && !HITOS[n], notFirst: i > 0,
+        hito: !!HITOS[n], hitoL: HITOS[n] || '', h: HITOS[n] ? '44px' : '34px', pad: HITOS[n] ? '0 14px' : '0',
+        fecha: FECHAS[i] || '',
+        cls: now ? 'ms-node ms-now' : 'ms-node',
+        delay: (0.1 + i * 0.06).toFixed(2) + 's', lineDelay: (0.05 + i * 0.06).toFixed(2) + 's',
+        line: n <= A ? '#1F9A55' : '#DCE1E6',
+        bg: done ? '#1F9A55' : now ? '#5890C8' : '#F1F3F5',
+        ring: done ? '#D9EFE0' : now ? '#D4DEF0' : '#E3E8EF',
+        fg: done || now ? '#FFFFFF' : '#5F6B78',
+        tFg: n > A ? '#5F6B78' : '#1F2A37',
+        estado: done ? 'Completado' : now ? 'En curso' : 'Pendiente',
+        chipBg: done ? '#E6F3E2' : now ? '#EEF2F9' : '#F1F3F5',
+        chipFg: done ? '#2F6B2E' : now ? '#004676' : '#4B5866',
+        cont: CONT[i] || '',
+        ref: done ? 'Aplicado en ' + MESES[i] : now ? M + ' de ' + TOT + ' estudiantes' : 'Planificado: ' + (MESES[i] || ''),
+        aria: 'Monitoreo ' + n + (HITOS[n] ? ' ' + HITOS[n].toLowerCase() : '') + ', ' + (FECHAS[i] || '') + ': ' + (done ? 'completado' : now ? 'en curso, ' + M + ' de ' + TOT + ' estudiantes' : 'pendiente')
+      };
+    });
+    return { conCta: typeof this.props.onIniciar === 'function', iniciar: () => this.props.onIniciar && this.props.onIniciar(), minW: T > 8 ? '1000px' : '860px', items, total: T, hechos: Math.max(0, A - 1), bajada: (segundo ? 'En 2° básico hay un monitoreo al mes y cada uno es un texto: se mide comprensión (grupal), calidad y velocidad (individual).' : 'Se habilitan en orden, según el avance de pasos.') + ' Los monitoreos 1, 5 y 9 son los hitos del año: inicial, intermedio y final.' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Stepper</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Pasos de la prueba" style="height: 64px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #FFFFFF; border-radius: 10px; font-family: 'Inter', system-ui, sans-serif">
+  <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+    <sc-if value="{{ s.notFirst }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="flex: 1 1 auto; height: 1px; min-width: 24px; background: {{ s.lineColor }}; transition: background-color .4s ease"></div>
+    </sc-if>
+    <div aria-current="{{ s.current }}" style="display: flex; align-items: center; gap: 12px; flex: 0 0 auto">
+      <span style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; background: {{ s.circleBg }}; color: {{ s.circleFg }}; transition: background-color .3s ease, color .3s ease">
+        <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+        <sc-if value="{{ s.showNum }}" hint-placeholder-val="{{ true }}">{{ s.num }}</sc-if>
+      </span>
+      <span style="font-size: 16px; font-weight: 700; color: {{ s.labelColor }}">{{ s.label }}</span>
+    </div>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"labels":{"editor":null},"step":{"editor":"int","min":1,"max":3,"default":1},"checks":{"editor":"int","min":0,"max":3,"default":null},"$preview":{"width":1112,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const step = Number(this.props.step ?? 1);
+    const checks = this.props.checks == null ? step - 1 : Number(this.props.checks);
+    const labels = Array.isArray(this.props.labels) ? this.props.labels : ['Setup', 'Monitoreo', 'Resultados'];
+    return {
+      steps: labels.map((label, i) => {
+        const n = i + 1;
+        const done = n < step;
+        const check = done && n <= checks;
+        const active = n === step;
+        return {
+          label,
+          num: n,
+          notFirst: i > 0,
+          done: check,
+          showNum: !check,
+          current: active ? 'step' : 'false',
+          circleBg: done || active ? '#004676' : '#E6EAEE',
+          circleFg: done || active ? '#FFFFFF' : '#4B5866',
+          labelColor: done || active ? '#004676' : '#4B5866',
+          lineColor: n <= step ? '#004676' : '#D5DBE2'
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

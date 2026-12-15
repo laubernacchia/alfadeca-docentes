@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Pestañas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+.alf-tab{color:#4B5563;border:0;border-bottom:2px solid transparent;background:transparent;font-weight:600;transition:color .2s ease,border-color .25s ease,background-color .2s ease}
+.alf-tab:hover{color:#004676;background:#EEF2F9}
+.alf-tab:focus-visible{outline:2px solid #5890C8;outline-offset:-2px}
+.alf-tab-on,.alf-tab-on:hover{color:#004676;border-bottom-color:#004676;background:transparent;font-weight:700}
+.alf-pill{height:36px;padding:0 14px;border:1px solid #C9D3DD;border-radius:18px;background:#FFFFFF;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.alf-pill:hover{border-color:#5890C8}
+.alf-pill-on,.alf-pill-on:hover{background:#004676;border-color:#004676;color:#FFFFFF}
+.alf-pill:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<div role="tablist" aria-label="Secciones de la prueba" class="alf-seg" style="font-family: 'Inter', system-ui, sans-serif">
+  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+    <button role="tab" class="{{ t.cls }}" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" >{{ t.label }}</button>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tabs":{"editor":null,"default":["C. Fonológica","Letras","Palabras de Alta Frecuencia","Lectura de textos"]},"active":{"editor":"int","min":0,"max":3,"default":1},"onChange":{"editor":null},"$preview":{"width":900,"height":52}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const list = Array.isArray(this.props.tabs) ? this.props.tabs : ['C. Fonológica', 'Letras', 'Palabras de Alta Frecuencia', 'Lectura de textos'];
+    const active = this.props.onChange ? Number(this.props.active ?? 1) : (st.active ?? Number(this.props.active ?? 1));
+    return {
+      tabs: list.map((label, idx) => ({
+        label,
+        sel: idx === active ? 'true' : 'false',
+        cls: idx === active ? 'alf-pill alf-pill-on' : 'alf-pill',
+        pick: () => {
+          this.setState({ active: idx });
+          if (this.props.onChange) this.props.onChange(idx);
+        }
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

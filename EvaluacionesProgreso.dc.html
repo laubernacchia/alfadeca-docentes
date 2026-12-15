@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Evaluaciones y Progreso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes epRise{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes epFade{from{opacity:0}to{opacity:1}}
+@keyframes epFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes epPop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes epPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes epGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes epGrowB{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes epTip{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes epNameA{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes epNameB{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ep-rise{animation:epRise .6s cubic-bezier(.22,1,.36,1) backwards}
+.ep-bar{display:flex;gap:3px;height:48px;transform-origin:left center;animation:epGrow .9s cubic-bezier(.22,1,.36,1) .25s backwards}
+.ep-seg{position:relative;border:0;padding:0;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;border-radius:8px;transition:box-shadow .2s ease,transform .2s ease}
+.ep-bar .ep-seg:first-child .ep-tip{left:0;transform:none}
+.ep-bar .ep-seg:last-child .ep-tip{left:auto;right:0;transform:none}
+.ep-bar .ep-seg:first-child:hover .ep-tip,.ep-bar .ep-seg:last-child:hover .ep-tip{animation:epTipS .2s ease}
+.ep-seg:hover{box-shadow:inset 0 0 0 1.5px currentColor;z-index:30}
+.ep-seg:focus-visible{z-index:30}
+.ep-colw{position:relative}
+.ep-colw:hover,.ep-colw:focus-within{z-index:30}
+.ep-tip.ep-tipL{left:0;transform:none}
+.ep-tip.ep-tipR{left:auto;right:0;transform:none}
+.ep-seg:hover .ep-tip.ep-tipL,.ep-seg:hover .ep-tip.ep-tipR,.ep-seg:focus-visible .ep-tip.ep-tipL,.ep-seg:focus-visible .ep-tip.ep-tipR{animation:epTipS .2s ease}
+@keyframes epTipS{from{opacity:0;margin-bottom:-4px}to{opacity:1;margin-bottom:0}}
+.ep-seg:focus-visible{outline:none;box-shadow:inset 0 0 0 2px currentColor,0 0 0 2px #5890C8}
+.ep-tip{position:absolute;z-index:40;box-shadow:0 8px 24px rgba(11,30,48,.22);bottom:calc(100% + 10px);left:50%;transform:translate(-50%,0);white-space:nowrap;padding:8px 12px;border-radius:8px;background:#1F2A37;color:#FFFFFF;font-size:15px;line-height:20px;text-align:left;pointer-events:none;opacity:0;transition:opacity .15s ease}
+.ep-seg:hover .ep-tip,.ep-seg:focus-visible .ep-tip{opacity:1;animation:epTip .2s ease}
+@keyframes epCol{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes epColB{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes epGrowC{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes epBanner{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.ep-banner{animation:epBanner .45s cubic-bezier(.22,1,.36,1) backwards}
+.ep-col{transform-origin:bottom center;animation:epCol .7s cubic-bezier(.22,1,.36,1) backwards}
+.ep-vseg{position:relative;flex-direction:column}
+.ep-vseg{border-radius:6px}
+@keyframes epAlfA{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes epAlfB{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ep-alf{animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.ep-slice{cursor:pointer;transition:opacity .2s ease}
+.ep-row{border:1px solid #DCE3EA;background:#FFFFFF;transition:background-color .2s ease,border-color .2s ease}
+.ep-row:hover,.ep-row-on{background:#EEF2F9;border-color:#004676}
+.ep-row:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+@keyframes epTrA{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes epTrB{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ep-tr{animation-duration:.4s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards;transition:background-color .15s ease}
+.ep-tr:hover{background:#EEF2F9}
+.ep-tr{position:relative;cursor:pointer}
+.ep-rowbtn{display:block;width:100%;padding:11px 10px;border:0;background:transparent;font:inherit;font-weight:700;color:#1F2A37;text-align:left;white-space:nowrap;cursor:pointer;border-radius:10px}
+.ep-rowbtn::after{content:"";position:absolute;inset:0;border-radius:10px}
+.ep-rowbtn:focus-visible{outline:none}
+.ep-rowbtn:focus-visible::after{outline:2px solid #5890C8;outline-offset:-2px}
+.ep-tr:hover .ep-rowbtn{text-decoration:underline;text-underline-offset:3px}
+.ep-chev{width:28px;height:28px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:background-color .2s ease,color .2s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.ep-tr:hover .ep-chev{background:#004676;color:#FFFFFF;transform:translateX(2px)}
+.ep-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ep-res-row{display:grid;grid-template-columns:minmax(0,1fr) auto 150px;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid #E3E8EF}
+@media (max-width:560px){.ep-res-row{grid-template-columns:minmax(0,1fr) auto}.ep-res-lvl{grid-column:1/-1}}
+.ep-ico{transition:background-color .2s ease}
+.ep-ico:hover,.ep-ico:focus-visible{z-index:30}
+.ep-tr:hover{position:relative;z-index:20}
+.ep-ico:hover{background:#EEF2F9}
+.ep-ico:focus-visible{outline:2px solid #5890C8;outline-offset:1px}
+.ep-icotip{position:absolute;bottom:calc(100% + 6px);left:50%;box-shadow:0 8px 24px rgba(11,30,48,.22);transform:translate(-50%,4px);white-space:nowrap;padding:6px 10px;border-radius:6px;background:#1F2A37;color:#FFFFFF;font-size:15px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .15s ease,transform .2s ease;z-index:5}
+.ep-ico:hover .ep-icotip,.ep-ico:focus-visible .ep-icotip{opacity:1;transform:translate(-50%,0)}
+.ep-chip{background:#FFFFFF;color:#1F2A37;border:1px solid #DCE3EA;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.ep-chip:hover{background:#EEF2F9;border-color:#5890C8}
+.ep-chip-on,.ep-chip-on:hover{background:#004676;border-color:#004676;color:#FFFFFF}
+.ep-chip:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ep-link{color:#004676;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .2s ease}
+.ep-link:hover{text-decoration-color:currentColor}
+.ep-link:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ep-cols{container-type:inline-size}
+@container (max-width: 640px){.ep-vlbl{display:none}}
+.ep-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#4B5563;font-weight:600;transition:color .2s ease,border-color .25s ease,background-color .2s ease}
+.ep-tab:hover{color:#004676;background:#EEF2F9}
+.ep-tab-on,.ep-tab-on:hover{color:#004676;border-bottom-color:#004676;font-weight:700;background:transparent}
+.ik-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.ik-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:16px 18px;border:1px solid #DCE3EA;border-radius:14px;background:#FFFFFF;font-family:inherit;text-align:left;color:#1F2A37;cursor:pointer;transition:border-color .2s ease,box-shadow .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+.ik-card:hover{border-color:#5890C8;box-shadow:0 8px 18px rgba(11,58,91,.10);transform:translateY(-2px)}
+.ik-card:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ik-t{display:flex;align-items:center;gap:10px;font-size:20px;line-height:26px;font-weight:700}
+.ik-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ik-big{display:flex;align-items:baseline;gap:8px;font-size:40px;line-height:46px;font-weight:800}
+.ik-big small{font-size:16px;font-weight:600;color:#3B4652}
+.ik-track{position:relative;display:block;height:10px;border-radius:5px;background:#EEF1F4}
+.ik-fill{display:block;height:100%;border-radius:5px}
+.ik-goal{position:absolute;top:-5px;width:2px;height:20px;background:#1F2A37;transform:translateX(-1px)}
+.ik-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;font-size:15px;font-weight:700}
+.ik-frase{font-size:15px;line-height:20px;color:#3B4652}
+.ik-lnk{margin-top:auto;padding-top:4px;align-self:flex-end;display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:20px;font-weight:700;color:#004676;white-space:nowrap}
+.ik-arr{width:24px;height:24px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.ik-card:hover .ik-lnk,.ik-card:focus-visible .ik-lnk{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.ik-card:hover .ik-arr,.ik-card:focus-visible .ik-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.ik-hist{display:grid;gap:8px;align-items:end;margin-top:14px}
+.ik-col{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer}
+.ik-colbar{position:relative;display:flex;align-items:flex-start;justify-content:center;border-radius:8px 8px 0 0;box-sizing:border-box;padding-top:4px;font-size:15px;font-weight:800;transition:filter .2s ease,box-shadow .2s ease}
+.ik-col:hover .ik-colbar{filter:brightness(.96)}
+.ik-col[aria-selected="true"] .ik-colbar{box-shadow:0 0 0 3px #004676}
+.ik-col[aria-selected="true"] .ik-collbl{color:#004676;font-weight:800}
+.ik-col:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ik-collbl{font-size:15px;line-height:19px;font-weight:600;color:#3B4652;text-align:center}
+.ik-colsub{font-size:15px;line-height:19px;color:#5F6B78;text-align:center}
+.ik-meta-band{grid-row:1;border-top:3px solid #1F9A55;padding-top:4px;font-size:15px;font-weight:700;color:#2F6B2E;text-align:center}
+.ep-lvl{border:1px solid transparent;background:transparent;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.ep-lvl:hover{background:#EEF2F9}
+.ep-lvl-on,.ep-lvl-on:hover{background:#EEF2F9;border-color:#004676}
+.ep-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:80;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:epFade .35s ease both}
+.ep-ovl-out{animation:epFadeOut .26s ease both}
+.ep-wrap{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:81;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none}
+.ep-dlg{pointer-events:auto;animation:epPop .5s cubic-bezier(.32,.72,0,1) both}
+.ep-dlg-out{animation:epPopOut .24s ease both}
+.ep-x{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.ep-x:hover{transform:rotate(90deg);background:#EEF2F9}
+.ep-name{animation-duration:.4s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.ep-tab:focus-visible,.ep-lvl:focus-visible,.ep-x:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+@media (max-width:860px){.ep-ovl,.ep-wrap{left:0}}
+@media (prefers-reduced-motion:reduce){.ep-rise,.ep-bar,.ep-dlg,.ep-ovl,.ep-name{animation:none}}
+.av-span{grid-column:span 2}
+@media (max-width:700px){.av-span{grid-column:auto}}
+.alf-pill{height:36px;padding:0 14px;border:1px solid #C9D3DD;border-radius:18px;background:#FFFFFF;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.alf-pill:hover{border-color:#5890C8}
+.alf-pill-on,.alf-pill-on:hover{background:#004676;border-color:#004676;color:#FFFFFF}
+.alf-pill:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.epm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.epm{display:flex;flex-direction:column;gap:16px;padding:20px 24px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF}
+.epm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 28px;align-items:stretch}
+.epm-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.epm-res-col{padding-left:28px;border-left:1px solid #E3E8EF;gap:8px}
+.epm-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.epm-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#FDE7E7;color:#C0353F;display:flex;align-items:center;justify-content:center}
+.epm-tit{font-size:20px;line-height:26px;font-weight:700;color:#1F2A37}
+.epm-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:#FDE7E7;color:#A0283A;font-size:15px;font-weight:700}
+.epm-kpi{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#1F2A37;margin-top:4px}
+.epm-kpi strong{font-size:32px;line-height:36px;font-weight:800}
+.epm-kpi-de{font-size:20px;font-weight:700}
+.epm-kpi-u{font-size:16px;font-weight:600;color:#3B4652}
+.epm-bar{display:block;height:8px;border-radius:4px;background:#EEF1F4;overflow:hidden}
+.epm-bar>span{display:block;height:100%;border-radius:4px;background:#E0455F}
+.epm-sub{font-size:15px;line-height:20px;color:#5F6B78}
+.epm-res-t{font-size:16px;line-height:22px;font-weight:700;color:#1F2A37}
+.epm-res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;flex:1 1 auto}
+.epm-res{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:14px 16px;border:0;border-radius:14px;font-family:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.epm-res strong{font-size:40px;line-height:44px;font-weight:800;color:#1F2A37}
+.epm-res-l{font-size:16px;line-height:20px;font-weight:700}
+.epm-res-arr{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .3s ease,background-color .2s ease,color .2s ease}
+.epm-res:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,58,91,.10)}
+.epm-res:hover .epm-res-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.epm-res:focus-visible,.epm-cta:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.epm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.epm-fecha{margin-top:-6px;display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:18px;color:#6B7684}
+.epm-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#004676;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.epm-cta:hover{background:#EEF2F9;color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.18)}
+.epm-cta:active{transform:scale(.98)}
+@media (max-width:860px){.epm-grid{grid-template-columns:minmax(0,1fr)}.epm-res-col{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid #E3E8EF}}
+@media (max-width:480px){.epm-cta{width:100%;justify-content:center}}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.dl-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dl-fecha{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:18px;color:#6B7684;white-space:nowrap}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#FFFFFF;color:#004676;font-family:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .2s ease}
+.dl-btn:hover{background:#EEF2F9}
+.dl-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 24px; padding: 12px 6px 40px 6px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <div class="ep-rise" style="position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+    <div style="flex: 1 1 380px">
+      <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Evaluaciones y Progreso</span></nav>
+      <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Evaluaciones y Progreso</h1>
+      <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Revisa el progreso de los estudiantes, los resultados de las evaluaciones y planifica los próximos pasos.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <div style="width: 160px"><dc-import name="Select" label="Curso" value="{{ cursoNombre }}" options="{{ cursos }}" onChange="{{ setCurso }}" hint-size="100%,76px"></dc-import></div>
+        <div style="width: 290px"><dc-import name="Select" label="Periodo" value="{{ periodo }}" options="{{ periodos }}" onChange="{{ setPeriodo }}" hint-size="100%,76px"></dc-import></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ep-rise" style="animation-delay: .04s; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px">
+    <div role="tablist" aria-label="Contexto" class="alf-seg">
+      <sc-for list="{{ modos }}" as="md" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{ md.sel }}" class="{{ md.cls }}" onClick="{{ md.pick }}">{{ md.l }}</button>
+      </sc-for>
+    </div>
+    <span class="dl-fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Datos al {{ fechaDatos }}</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 12px">
+      <dc-import name="Boton" label="Descargar informe" variant="primary" icon="download" onClick="{{ descargarInforme }}" hint-size="220px,46px"></dc-import>
+      <dc-import name="Boton" label="Continuar monitoreo" variant="primary" icon="monitoreo" onClick="{{ iniciar }}" hint-size="220px,46px"></dc-import>
+    </div>
+  </div>
+
+  <sc-if value="{{ pasado }}" hint-placeholder-val="{{ false }}">
+    <div class="ep-banner" role="status" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; padding: 14px 16px 14px 14px; background: #EEF2F9; border: 1px solid #EEF2F9; border-radius: 14px">
+      <span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path><path d="M3.5 4.5v4h4"></path><path d="M12 8v4.2l2.8 1.8"></path></svg></span>
+      <span style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 2px">
+        <strong style="font-size: 16px; line-height: 20px; font-weight: 700; color: #004676">Estás viendo una semana anterior</strong>
+        <span style="font-size: 15px; line-height: 20px; color: #3B4652">{{ bannerTxt }}</span>
+      </span>
+      <dc-import name="Boton" label="Volver a la semana actual" variant="primary" icon="arrowLeft" onClick="{{ volverActual }}" hint-size="250px,46px"></dc-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ enClase }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <section class="ep-rise" style="animation-delay: .18s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
+        <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"></circle><path d="M8.5 19h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"></path><path d="M17 3v5"></path><path d="M17 3.5h3.5l-1 1.2 1 1.3H17"></path></svg></span>El Camino Lector</h2></div>
+        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Distribución del curso según su nivel lector, con&nbsp;{{ per.fuenteCamino }}. Selecciona un nivel para ver quiénes lo integran.</p>
+        <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
+          <sc-for list="{{ niveles }}" as="lv" hint-placeholder-count="5">
+            <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lv.color }}"></span>{{ lv.l }}</li>
+          </sc-for>
+        </ul>
+        <div class="ep-bar" style="margin-top: 14px; animation-name: {{ pAnim }}" role="group" aria-label="Distribución del curso por nivel lector">
+          <sc-for list="{{ segs }}" as="sg" hint-placeholder-count="3">
+            <button class="ep-seg" onClick="{{ sg.open }}" aria-label="{{ sg.aria }}" style="flex: {{ sg.n }} 1 0; background: {{ sg.color }}; color: {{ sg.txt }}">
+              <span>{{ sg.pct }}</span>
+              <span class="ep-tip" role="tooltip"><strong style="display: block; font-weight: 700">{{ per.corte }}</strong>{{ sg.l }}&nbsp;·&nbsp;{{ sg.pct }}&nbsp;·&nbsp;{{ sg.n }}&nbsp;estudiantes</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ caminoNota }}</p>
+      </section>
+
+      <div class="ep-rise" style="animation-delay: .12s"><dc-import name="MonitoreoSecuencia" actual="{{ msActual }}" total="{{ msTotal }}" monitoreados="{{ msMon }}" curso="{{ cursoId }}" estudiantes="{{ TOT }}" hint-size="100%,290px"></dc-import></div>
+
+      <section class="ep-rise epm" aria-label="Monitoreo en curso" style="animation-delay: .08s">
+        <div class="epm-top"><span class="epm-head"><span class="epm-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span><span class="epm-tit">Monitoreo&nbsp;{{ msActual }}&nbsp;de&nbsp;{{ msTotal }}</span><span class="epm-chip">En curso</span></span><button class="epm-cta" onClick="{{ iniciar }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg>Continuar monitoreo</button></div>
+        <div class="epm-grid">
+          <div class="epm-col">
+            <span class="epm-kpi"><strong>{{ msMon }}</strong><span class="epm-kpi-de">de&nbsp;{{ TOT }}</span><span class="epm-kpi-u">estudiantes ya monitoreados</span></span>
+            <span class="epm-bar" aria-hidden="true"><span style="width: {{ monPct }}"></span></span>
+            <span class="epm-sub">Faltan {{ monPend }} estudiantes por monitorear.</span>
+            <span class="epm-fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ monFecha }}</span>
+          </div>
+          <div class="epm-col epm-res-col">
+            <span class="epm-res-t">Resultados del último monitoreo</span>
+            <div class="epm-res-grid">
+              <button class="epm-res" onClick="{{ verResultados }}" aria-label="{{ nPaf }} estudiantes leen PAF. Ver resultados por estudiante" style="background: #EEF2F9; color: #004676"><strong>{{ nPaf }}</strong><span class="epm-res-l">Leen PAF</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+              <button class="epm-res" onClick="{{ verResultados }}" aria-label="{{ nTextos }} estudiantes leen textos. Ver resultados por estudiante" style="background: #E6F3E2; color: #2F6B2E"><strong>{{ nTextos }}</strong><span class="epm-res-l">Leen textos</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <sc-if value="{{ es1 }}" hint-placeholder-val="{{ true }}">
+      <section class="ep-rise" style="animation-delay: .24s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
+        <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4.5-12L13 18M5.7 14h5.6"></path><path d="M15 12.5a2.5 2.5 0 1 1 0 3.2V18m0-5.5V10"></path></svg></span>{{ pafTitulo }}</h2></div>
+        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ pafDesc }}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652"><strong style="font-weight: 700; color: #1F2A37">{{ per.pasosEval }}&nbsp;de 20</strong> pasos con monitoreo</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652">{{ per.ultChipL }} <strong style="font-weight: 700; color: #1F2A37">{{ per.ultChip }}</strong></span>
+        </div>
+
+        <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
+          <sc-for list="{{ logroLeyenda }}" as="lg" hint-placeholder-count="4">
+            <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lg.color }}; border: {{ lg.border }}; box-sizing: border-box"></span>{{ lg.l }}</li>
+          </sc-for>
+        </ul>
+        <div style="margin-top: 14px">
+          <div role="group" aria-label="PAF: niveles de logro por paso" class="ep-cols" style="display: grid; grid-template-columns: repeat({{ nCols }}, minmax(0, 1fr)); gap: 5px; align-items: end">
+            <sc-for list="{{ columnas }}" as="col" hint-placeholder-count="20">
+              <div class="ep-colw" style="display: flex; flex-direction: column; align-items: stretch; gap: 6px">
+                <sc-if value="{{ col.evaluado }}" hint-placeholder-val="{{ false }}">
+                  <div class="ep-col" style="animation-name: {{ colAnim }}; animation-delay: {{ col.delay }}; height: 220px; display: flex; flex-direction: column; gap: 3px">
+                    <sc-for list="{{ col.segs }}" as="cs" hint-placeholder-count="3">
+                      <button class="ep-seg ep-vseg" onClick="{{ cs.open }}" aria-label="{{ cs.aria }}" style="flex: {{ cs.n }} 1 0; min-height: 4px; background: {{ cs.color }}; color: {{ cs.txt }}; font-size: 15px; border-radius: 6px">
+                        <span class="ep-vlbl">{{ cs.label }}</span>
+                        <span class="{{ col.tipCls }}" role="tooltip"><strong style="display: block; font-weight: 700">Paso&nbsp;{{ col.pNom }}</strong>{{ cs.l }}&nbsp;·&nbsp;{{ cs.pct }}<br>{{ cs.n }}&nbsp;de&nbsp;{{ col.total }}&nbsp;estudiantes{{ cs.extraTxt }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ col.vacio }}" hint-placeholder-val="{{ true }}">
+                  <div aria-label="{{ col.ariaVacio }}" role="img" style="height: 220px; box-sizing: border-box; border: 1.5px dashed #C9D3DD; border-radius: 6px"></div>
+                </sc-if>
+                <span style="text-align: center; font-size: 15px; font-weight: 700; color: {{ col.lblColor }}">{{ col.lbl }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px">
+            <sc-for list="{{ librosFila }}" as="lb" hint-placeholder-count="4">
+              <span style="display: flex; justify-content: center; padding: 4px 0; border-top: 2px solid {{ lb.fg }}"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ lb.bg }}; color: {{ lb.fg }}; font-size: 15px; font-weight: 700">{{ lb.l }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+        <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ pafNota }}</p>
+      </section>
+      </sc-if>
+
+
+      <section class="ep-rise" style="animation-delay: .28s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
+        <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg></span>Indicadores de lectura</h2></div>
+        <p style="margin: 6px 0 0 0; max-width: 720px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ indSub }}</p>
+        <div class="ik-grid">
+          <sc-for list="{{ indKpis }}" as="kp" hint-placeholder-count="3">
+            <button class="ik-card" onClick="{{ kp.open }}" aria-label="{{ kp.aria }}">
+              <span class="ik-t"><span class="ik-ico" aria-hidden="true" style="background: {{ kp.icoBg }}; color: {{ kp.icoFg }}">
+                <sc-if value="{{ kp.iCom }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"></path><path d="M12 14v.01"></path></svg></sc-if>
+                <sc-if value="{{ kp.iCal }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></sc-if>
+                <sc-if value="{{ kp.iVel }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 13l3.5-3"></path><path d="M10 2h4"></path></svg></sc-if>
+              </span>{{ kp.titulo }}</span>
+              <sc-if value="{{ kp.hay }}" hint-placeholder-val="{{ true }}">
+                <span class="ik-big">{{ kp.pct }}<small>en la meta</small></span>
+                <span class="ik-track" aria-hidden="true"><span class="ik-fill" style="width: {{ kp.pct }}; background: {{ kp.fill }}"></span><span class="ik-goal" style="left: {{ kp.goal }}"></span></span>
+                <span class="ik-chip" style="background: {{ kp.chipBg }}; color: {{ kp.chipFg }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ kp.fill }}"></span>{{ kp.estado }}</span>
+                <span class="ik-frase">{{ kp.frase }}</span>
+              </sc-if>
+              <sc-if value="{{ kp.vacio }}" hint-placeholder-val="{{ false }}"><span class="ik-frase" style="padding: 18px 0">{{ kp.vacioTxt }}</span></sc-if>
+              <span class="ik-lnk">Ver detalle<span class="ik-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <div class="ep-rise" style="animation-delay: .42s; position: relative; z-index: 3">
+        <sc-if value="{{ conFluidez }}" hint-placeholder-val="{{ true }}"><dc-import name="FluidezLectora" curso="{{ cursoId }}" fecha="{{ fechaDatos }}" onToast="{{ toastFn }}" hint-size="100%,720px"></dc-import></sc-if>
+        <sc-if value="{{ velOn }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 16px"><dc-import name="VelocidadLectora" fecha="{{ fechaDatos }}" curso="{{ cursoNombre }}" onToast="{{ toastFn }}" hint-size="100%,820px"></dc-import></div></sc-if>
+        <sc-if value="{{ esMarzo }}" hint-placeholder-val="{{ false }}">
+          <section style="background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5l5.5-6 4 3.5 7.5-8"></path><path d="M15.5 7h5v5"></path></svg></span>Evolución durante el año</h2>
+            <div style="margin-top: 14px; padding: 36px 16px; border: 1.5px dashed #C9D3DD; border-radius: 12px; text-align: center; color: #5F6B78; font-size: 16px">La primera toma de calidad lectora se realizó en el Monitoreo 2 (abril).</div>
+          </section>
+        </sc-if>
+      </div>
+
+      <section id="ep-resultados" class="ep-rise" style="animation-delay: .48s; scroll-margin-top: 80px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 18px 22px">
+        <div style="position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px">
+          <div>
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19.5a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M21 19.5a6 6 0 0 0-3.5-5.4"></path></svg></span>Resultado por estudiante</h2>
+            <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ per.tablaSub }}</p>
+          </div>
+        </div>
+        <div style="position: relative; z-index: 4; width: 340px; max-width: 100%; margin-top: 16px"><dc-import name="Select" label="Ordenar por" inline="{{ true }}" value="{{ orden }}" options="{{ ordenes }}" onChange="{{ setOrden }}" hint-size="100%,46px"></dc-import></div>
+        <ul aria-label="Colores de los resultados" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
+          <sc-for list="{{ tLeyenda }}" as="lg" hint-placeholder-count="6">
+            <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span aria-hidden="true" style="flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: {{ lg.bg }}; border: {{ lg.bd }}"></span>{{ lg.l }}</li>
+          </sc-for>
+        </ul>
+        <div style="margin-top: 16px; overflow-x: auto; padding-top: 34px; margin-top: -18px">
+          <div role="table" aria-label="Resultado por estudiante" style="font-size: 16px; min-width: 960px">
+            <div role="rowgroup">
+              <div role="row" style="display: grid; grid-template-columns: minmax(170px,1.5fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; background: #F4F6F8; border-radius: 10px">
+                <div role="columnheader" style="text-align: left; padding: 12px 10px;  font-weight: 600; color: #1F2A37">Estudiante</div>
+                <sc-for list="{{ tCols }}" as="tc" hint-placeholder-count="5">
+                  <div role="columnheader" style="text-align: left; padding: 10px 10px; font-weight: 600; line-height: 17px">{{ tc.l }}<span style="display: block; font-size: 15px; font-weight: 500; color: #5F6B78">{{ tc.s }}</span></div>
+                </sc-for>
+                <div role="columnheader" style="padding: 0"><span class="ep-sr">Abrir resultado</span></div>
+              </div>
+            </div>
+            <div role="rowgroup">
+              <sc-for list="{{ tabla }}" as="tr" hint-placeholder-count="10">
+                <div role="row" class="ep-tr" style="display: grid; grid-template-columns: minmax(170px,1.5fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; animation-name: {{ tr.anim }}; animation-delay: {{ tr.delay }}">
+                  <div role="rowheader" style="text-align: left; padding: 0; white-space: nowrap"><button class="ep-rowbtn" onClick="{{ tr.ver }}" aria-label="{{ tr.ariaVer }}">{{ tr.n }}</button></div>
+                  <sc-for list="{{ tr.cells }}" as="ce" hint-placeholder-count="5">
+                    <div role="cell" style="padding: 9px 10px; white-space: nowrap"><span title="{{ ce.tip }}" style="display: inline-flex; align-items: center; gap: 6px; min-width: 44px; height: 28px; padding: 0 12px; border-radius: 14px; box-sizing: border-box; border: {{ ce.bd }}; background: {{ ce.bg }}; color: {{ ce.fg }}; font-size: 15px; font-weight: 800">{{ ce.v }}<sc-if value="{{ ce.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 600; opacity: .85">{{ ce.sub }}</span></sc-if></span></div>
+                  </sc-for>
+                  <div role="cell" aria-hidden="true" style="display: flex; justify-content: center"><span class="ep-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <sc-if value="{{ es2 }}" hint-placeholder-val="{{ false }}">
+      <section class="ep-rise" style="animation-delay: .24s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
+        <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4.5-12L13 18M5.7 14h5.6"></path><path d="M15 12.5a2.5 2.5 0 1 1 0 3.2V18m0-5.5V10"></path></svg></span>{{ pafTitulo }}</h2></div>
+        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ pafDesc }}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652"><strong style="font-weight: 700; color: #1F2A37">{{ per.pasosEval }}&nbsp;de 20</strong> pasos con monitoreo</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652">{{ per.ultChipL }} <strong style="font-weight: 700; color: #1F2A37">{{ per.ultChip }}</strong></span>
+        </div>
+
+        <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
+          <sc-for list="{{ logroLeyenda }}" as="lg" hint-placeholder-count="4">
+            <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lg.color }}; border: {{ lg.border }}; box-sizing: border-box"></span>{{ lg.l }}</li>
+          </sc-for>
+        </ul>
+        <div style="margin-top: 14px">
+          <div role="group" aria-label="PAF: niveles de logro por paso" class="ep-cols" style="display: grid; grid-template-columns: repeat({{ nCols }}, minmax(0, 1fr)); gap: 5px; align-items: end">
+            <sc-for list="{{ columnas }}" as="col" hint-placeholder-count="20">
+              <div class="ep-colw" style="display: flex; flex-direction: column; align-items: stretch; gap: 6px">
+                <sc-if value="{{ col.evaluado }}" hint-placeholder-val="{{ false }}">
+                  <div class="ep-col" style="animation-name: {{ colAnim }}; animation-delay: {{ col.delay }}; height: 220px; display: flex; flex-direction: column; gap: 3px">
+                    <sc-for list="{{ col.segs }}" as="cs" hint-placeholder-count="3">
+                      <button class="ep-seg ep-vseg" onClick="{{ cs.open }}" aria-label="{{ cs.aria }}" style="flex: {{ cs.n }} 1 0; min-height: 4px; background: {{ cs.color }}; color: {{ cs.txt }}; font-size: 15px; border-radius: 6px">
+                        <span class="ep-vlbl">{{ cs.label }}</span>
+                        <span class="{{ col.tipCls }}" role="tooltip"><strong style="display: block; font-weight: 700">Paso&nbsp;{{ col.pNom }}</strong>{{ cs.l }}&nbsp;·&nbsp;{{ cs.pct }}<br>{{ cs.n }}&nbsp;de&nbsp;{{ col.total }}&nbsp;estudiantes{{ cs.extraTxt }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ col.vacio }}" hint-placeholder-val="{{ true }}">
+                  <div aria-label="{{ col.ariaVacio }}" role="img" style="height: 220px; box-sizing: border-box; border: 1.5px dashed #C9D3DD; border-radius: 6px"></div>
+                </sc-if>
+                <span style="text-align: center; font-size: 15px; font-weight: 700; color: {{ col.lblColor }}">{{ col.lbl }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px">
+            <sc-for list="{{ librosFila }}" as="lb" hint-placeholder-count="4">
+              <span style="display: flex; justify-content: center; padding: 4px 0; border-top: 2px solid {{ lb.fg }}"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ lb.bg }}; color: {{ lb.fg }}; font-size: 15px; font-weight: 700">{{ lb.l }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+        <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ pafNota }}</p>
+      </section>
+      </sc-if>
+
+      <section class="ep-rise" style="animation-delay: .36s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 24px 26px 28px 26px">
+        <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FDEEE3; color: #A1461F; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8 18h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"></path></svg></span>Alfaruta</h2></div>
+        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ alfDesc }}</p>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px">
+          <sc-for list="{{ alfGrupos }}" as="ag" hint-placeholder-count="2">
+            <div style="padding: 12px 14px 14px 14px; border-radius: 14px; background: #EEF2F9">
+              <span style="display: block; font-size: 15px; font-weight: 600; color: #5F6B78">{{ ag.l }}</span>
+              <div role="tablist" aria-label="{{ ag.l }}" class="alf-seg" style="margin-top: 10px">
+                <sc-for list="{{ ag.tabs }}" as="at" hint-placeholder-count="3">
+                  <button role="tab" aria-selected="{{ at.sel }}" class="{{ at.cls }}" onClick="{{ at.pick }}" style="min-height: 38px; padding: 0 14px; border-radius: 19px; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{ at.l }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid #EEF1F4">
+          <h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">{{ alf.t }}</h3>
+          <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ alf.d }}</p>
+        </div>
+        <sc-if value="{{ alf.evaluada }}" hint-placeholder-val="{{ true }}">
+          <div class="ep-alf" style="animation-name: {{ alf.anim }}; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; margin-top: 26px; padding: 8px 8px 0 8px">
+            <div style="position: relative; flex: 0 0 220px; height: 220px">
+              <div style="position: relative; container-type: inline-size; width: 220px">
+              <svg style="display: block" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+                <sc-for list="{{ alf.slices }}" as="sl" hint-placeholder-count="4">
+                  <path class="ep-slice" d="{{ sl.d }}" fill="{{ sl.color }}" stroke="{{ sl.stroke }}" stroke-width="{{ sl.sw }}" onMouseEnter="{{ sl.enter }}" onMouseLeave="{{ sl.leave }}" onClick="{{ sl.open }}"></path>
+                </sc-for>
+                <sc-for list="{{ alf.slices }}" as="sl" hint-placeholder-count="4">
+                  
+                </sc-for>
+              </svg>
+              <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{ alf.slices }}" as="sl" hint-placeholder-count="4"><span style="position: absolute; left: calc({{ sl.tx }} * 100% / 220); top: calc({{ sl.ty }} * 100% / 220); transform: translate(-50%, -50%); transform-origin: 50% 50%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 220); font-weight: 700; color: {{ sl.txt }}">{{ sl.label }}</span></sc-for></div>
+              </div>
+              <sc-if value="{{ alf.hasHover }}" hint-placeholder-val="{{ false }}">
+                <span role="tooltip" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: #1F2A37; color: #FFFFFF; font-size: 15px; line-height: 20px; pointer-events: none; animation: epFade .15s ease"><strong style="display: block; font-weight: 700">{{ alf.t }}</strong>{{ alf.hover.l }}&nbsp;·&nbsp;{{ alf.hover.pct }}<br>{{ alf.hover.n }}&nbsp;estudiantes</span>
+              </sc-if>
+            </div>
+            <ul style="flex: 1 1 380px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+              <sc-for list="{{ alf.filas }}" as="fl" hint-placeholder-count="4">
+                <li>
+                  <button class="{{ fl.cls }}" onClick="{{ fl.open }}" onMouseEnter="{{ fl.enter }}" onMouseLeave="{{ fl.leave }}" aria-label="{{ fl.aria }}" style="width: 100%; display: grid; grid-template-columns: 14px minmax(0, 1fr) 52px 116px; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 10px; font-family: inherit; text-align: left; cursor: {{ fl.cursor }}">
+                    <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ fl.color }}"></span>
+                    <span style="font-size: 16px; font-weight: 700; color: #1F2A37">{{ fl.l }}</span>
+                    <span style="font-size: 16px; font-weight: 700; color: #1F2A37; text-align: right">{{ fl.pct }}</span>
+                    <span style="font-size: 15px; color: #3B4652">{{ fl.cuenta }}</span>
+                  </button>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </sc-if>
+        <sc-if value="{{ alf.pendiente }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 26px; padding: 36px 16px; border: 1.5px dashed #C9D3DD; border-radius: 12px; text-align: center; color: #5F6B78; font-size: 16px">{{ alfPendTxt }}</div>
+        </sc-if>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ enCasa }}" hint-placeholder-val="{{ false }}">
+    <div class="ep-rise" style="padding: 40px 20px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; text-align: center; color: #5F6B78; font-size: 16px">Progreso de la práctica en casa (App de estudiantes). [Contenido por definir]</div>
+  </sc-if>
+</div>
+
+<sc-if value="{{ hasPopP }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlClsP }}" aria-hidden="true" onClick="{{ entendido }}" style="--sb: {{ sb }}"></div>
+  <div class="ep-wrap" style="--sb: {{ sb }}">
+    <div class="{{ dlgClsP }}" role="dialog" aria-modal="true" aria-labelledby="ep-popP-t" style="width: min(600px, 100%); box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 30px 32px 28px 32px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"></path><path d="M3.5 4.5v4h4"></path><path d="M12 8v4.2l2.8 1.8"></path></svg></span>
+      <h2 id="ep-popP-t" style="margin: 16px 0 0 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Estás viendo una semana anterior</h2>
+      <p style="margin: 12px 0 0 0; font-size: 20px; line-height: 26px; color: #1F2A37">Todos los gráficos muestran ahora el avance de tu curso hasta <strong style="font-weight: 700">{{ per.corto }}</strong>, tal como estaba en esa fecha.</p>
+      <p style="margin: 10px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">{{ per.modalNota }}</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 26px">
+        <dc-import name="Boton" label="Volver a la semana actual" variant="outline" icon="arrowLeft" onClick="{{ volverActual }}" hint-size="250px,46px"></dc-import>
+        <dc-import name="Boton" label="Entendido" variant="primary" icon="check" onClick="{{ entendido }}" hint-size="150px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasAlu }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlClsA }}" aria-hidden="true" onClick="{{ cerrarAlu }}" style="--sb: {{ sb }}"></div>
+  <div class="ep-wrap" style="--sb: {{ sb }}">
+    <div class="{{ dlgClsA }}" role="dialog" aria-modal="true" aria-labelledby="ep-alu-t" style="width: min(640px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 28px 32px 28px 32px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+        <div style="min-width: 0">
+          <p style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 700; color: #5F6B78">Resultado del último monitoreo</p>
+          <h2 id="ep-alu-t" style="margin: 4px 0 0 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">{{ alu.n }}</h2>
+          <p style="margin: 6px 0 0 0; display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 21px; color: #3B4652"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; color: #004676"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg><span><strong style="font-weight: 700; color: #1F2A37">{{ alu.mon }}</strong> · {{ alu.fecha }}</span></p>
+        </div>
+        <button class="ep-x" aria-label="Cerrar" onClick="{{ cerrarAlu }}" style="flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <ul aria-label="Resultados por medida" style="list-style: none; margin: 20px 0 0 0; padding: 0; border-bottom: 1px solid #E3E8EF">
+        <sc-for list="{{ alu.res }}" as="r" hint-placeholder-count="5">
+          <li class="ep-res-row">
+            <span style="min-width: 0"><span style="display: block; font-size: 16px; line-height: 21px; font-weight: 700; color: #1F2A37">{{ r.l }}</span><span style="display: block; font-size: 15px; line-height: 20px; color: #5F6B78">{{ r.tip }}</span></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; box-sizing: border-box; border: {{ r.bd }}; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 16px; font-weight: 800; white-space: nowrap">{{ r.v }}<sc-if value="{{ r.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 600; opacity: .85">{{ r.sub }}</span></sc-if></span>
+            <span class="ep-res-lvl" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37"><span aria-hidden="true" style="flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: {{ r.dot }}"></span>{{ r.nivel }}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px">
+        <span class="dl-wrap"><span class="dl-fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Datos al {{ fechaDatos }}</span><button class="dl-btn" onClick="{{ dlAlu }}" aria-label="Descargar el resultado del estudiante con fecha"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Descargar</button></span>
+        <dc-import name="Boton" label="Cerrar" variant="primary" icon="x" onClick="{{ cerrarAlu }}" hint-size="120px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasPop }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls }}" aria-hidden="true" onClick="{{ cerrar }}" style="--sb: {{ sb }}"></div>
+  <div class="ep-wrap" style="--sb: {{ sb }}">
+    <div class="{{ dlgCls }}" role="dialog" aria-modal="true" aria-labelledby="ep-pop-t" style="width: min(980px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 22px 24px 24px 24px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <h2 id="ep-pop-t" style="margin: 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">Nivel lector ·&nbsp;{{ per.corte }}</h2>
+        <button class="ep-x" aria-label="Cerrar" onClick="{{ cerrar }}" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div role="tablist" aria-label="Niveles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 16px">
+        <sc-for list="{{ niveles }}" as="lv" hint-placeholder-count="5">
+          <button role="tab" aria-selected="{{ lv.sel }}" class="{{ lv.cls }}" onClick="{{ lv.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 10px; font-family: inherit; text-align: left; cursor: pointer; opacity: {{ lv.op }}">
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lv.color }}"></span>{{ lv.l }}</span>
+            <span style="font-size: 15px; font-weight: 700; color: #1F2A37">{{ lv.pct }}</span>
+            <span style="font-size: 15px; line-height: 20px; color: #3B4652">{{ lv.d }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="height: 1px; background: #E3E8EF; margin: 18px 0 16px 0"></div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ actual.l }}</h3>
+        <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ actual.bg }}; color: {{ actual.fg }}; font-size: 15px; font-weight: 700">{{ actual.n }}&nbsp;de&nbsp;{{ TOT }}&nbsp;estudiantes</span>
+      </div>
+      <sc-if value="{{ actual.hay }}" hint-placeholder-val="{{ true }}">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+          <sc-for list="{{ actual.alumnos }}" as="al" hint-placeholder-count="8">
+            <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px">{{ al.n }}</li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{ actual.vacio }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 12px 0 0 0; font-size: 16px; color: #5F6B78">Ningún estudiante en este nivel por ahora. Este nivel se mide más adelante en el año.</p>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasPop2 }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls2 }}" aria-hidden="true" onClick="{{ cerrar2 }}" style="--sb: {{ sb }}"></div>
+  <div class="ep-wrap" style="--sb: {{ sb }}">
+    <div class="{{ dlgCls2 }}" role="dialog" aria-modal="true" aria-labelledby="ep-pop2-t" style="width: min(900px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 22px 24px 24px 24px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <span style="display: flex; align-items: center; gap: 10px">
+          <h2 id="ep-pop2-t" style="margin: 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">Paso&nbsp;{{ pasoSel.pNom }}</h2>
+          <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ pasoSel.lbg }}; color: {{ pasoSel.lfg }}; font-size: 15px; font-weight: 700">{{ pasoSel.lib }}</span>
+          <span style="font-size: 15px; color: #5F6B78">{{ pasoSel.totalTxt }} · Monitoreo 2</span>
+        </span>
+        <button class="ep-x" aria-label="Cerrar" onClick="{{ cerrar2 }}" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div role="tablist" aria-label="Niveles de logro" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 16px">
+        <sc-for list="{{ pasoSel.niveles }}" as="pn" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ pn.sel }}" class="{{ pn.cls }}" onClick="{{ pn.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 10px; font-family: inherit; text-align: left; cursor: pointer; border-color: {{ pn.border }}">
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ pn.color }}"></span>{{ pn.l }}</span>
+            <span style="font-size: 15px; font-weight: 700">{{ pn.pct }}</span>
+            <span style="font-size: 15px; color: #3B4652">{{ pn.d }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="height: 1px; background: #E3E8EF; margin: 18px 0 16px 0"></div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ pasoSel.actual.l }}</h3>
+        <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ pasoSel.actual.bg }}; color: {{ pasoSel.actual.fg }}; font-size: 15px; font-weight: 700">{{ pasoSel.actual.n }}&nbsp;de&nbsp;{{ pasoSel.total }}&nbsp;estudiantes</span>
+      </div>
+      <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+        <sc-for list="{{ pasoSel.actual.alumnos }}" as="al" hint-placeholder-count="6">
+          <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px"><span>{{ al.n }}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: {{ al.sPad }}; border-radius: 11px; background: {{ al.sBg }}; font-size: 15px; font-weight: {{ al.sW }}; color: {{ al.sFg }}">{{ al.score }}</span></li>
+        </sc-for>
+      </ul>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasPop3 }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls3 }}" aria-hidden="true" onClick="{{ cerrar3 }}" style="--sb: {{ sb }}"></div>
+  <div class="ep-wrap" style="--sb: {{ sb }}">
+    <div class="{{ dlgCls3 }}" role="dialog" aria-modal="true" aria-labelledby="ep-pop3-t" style="width: min(980px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 22px 24px 24px 24px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <span style="display: flex; flex-direction: column"><h2 id="ep-pop3-t" style="margin: 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">{{ ind.titulo }}</h2><span style="font-size: 15px; color: #5F6B78">{{ ind.fuente }}</span></span>
+        <button class="ep-x" aria-label="Cerrar" onClick="{{ cerrar3 }}" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px">
+        <div role="tablist" aria-label="Habilidad" class="alf-seg">
+          <sc-for list="{{ indSwitch }}" as="sw" hint-placeholder-count="3"><button role="tab" aria-selected="{{ sw.sel }}" onClick="{{ sw.pick }}">{{ sw.l }}</button></sc-for>
+        </div>
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: #E6F3E2; color: #2F6B2E; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg>{{ ind.metaLinea }}</span>
+      </div>
+      <p style="margin: 16px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">Cada columna es un resultado, con la cantidad de estudiantes arriba. Elige una para ver quiénes están ahí. Las marcadas con «Meta» alcanzan la meta.</p>
+      <div role="tablist" aria-label="Resultados" class="ik-hist" style="grid-template-columns: {{ ind.histCols }}">
+        <sc-for list="{{ ind.hist }}" as="hc" hint-placeholder-count="5">
+          <button role="tab" class="ik-col" aria-selected="{{ hc.sel }}" aria-label="{{ hc.aria }}" onClick="{{ hc.pick }}">
+            <span style="height: 22px; display: flex; align-items: flex-end; justify-content: center"><sc-if value="{{ hc.meta }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; color: #2F6B2E"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Meta</span></sc-if></span>
+            <span style="height: 200px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px"><span style="font-size: 16px; line-height: 20px; font-weight: 800; color: #1F2A37; text-align: center">{{ hc.n }}</span><span class="ik-colbar" style="height: {{ hc.h }}; background: {{ hc.bg }}"></span></span>
+            <span class="ik-collbl">{{ hc.l }}</span>
+            <span class="ik-colsub">{{ hc.sub }} · {{ hc.pct }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="height: 1px; background: #E3E8EF; margin: 18px 0 16px 0"></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ ind.actual.l }}</h3>
+        <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ ind.actual.bg }}; color: {{ ind.actual.fg }}; font-size: 15px; font-weight: 700">{{ ind.actual.n }}&nbsp;de&nbsp;{{ TOT }}&nbsp;estudiantes</span>
+        <sc-if value="{{ ind.actual.enMeta }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #E6F3E2; color: #2F6B2E; font-size: 15px; font-weight: 700">En la meta</span></sc-if>
+      </div>
+      <p style="margin: 6px 0 0 0; font-size: 15px; line-height: 20px; color: #3B4652">{{ ind.actual.d }}</p>
+      <sc-if value="{{ ind.actual.hay }}" hint-placeholder-val="{{ true }}">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px">
+          <sc-for list="{{ ind.actual.alumnos }}" as="al" hint-placeholder-count="8">
+            <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px"><span>{{ al.n }}</span><sc-if value="{{ al.hasV }}" hint-placeholder-val="{{ false }}"><strong style="font-weight: 700; color: #1F2A37">{{ al.v }}</strong></sc-if></li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{ ind.actual.vacio }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 12px 0 0 0; font-size: 16px; color: #5F6B78">Ningún estudiante en este nivel por ahora.</p>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasPop4 }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls4 }}" aria-hidden="true" onClick="{{ cerrar4 }}" style="--sb: {{ sb }}"></div>
+  <div class="ep-wrap" style="--sb: {{ sb }}">
+    <div class="{{ dlgCls4 }}" role="dialog" aria-modal="true" aria-labelledby="ep-pop4-t" style="width: min(980px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 22px 24px 24px 24px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <span style="display: flex; flex-direction: column"><h2 id="ep-pop4-t" style="margin: 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">{{ alf.t }}</h2><span style="font-size: 15px; color: #5F6B78">Alfaruta · línea base de marzo 2026</span></span>
+        <button class="ep-x" aria-label="Cerrar" onClick="{{ cerrar4 }}" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div role="tablist" aria-label="Niveles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 16px">
+        <sc-for list="{{ alf.niveles }}" as="an" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{ an.sel }}" class="{{ an.cls }}" onClick="{{ an.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 10px; font-family: inherit; text-align: left; cursor: pointer; opacity: {{ an.op }}">
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ an.color }}"></span>{{ an.l }}</span>
+            <span style="font-size: 15px; font-weight: 700">{{ an.pct }}&nbsp;·&nbsp;{{ an.cuenta }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="height: 1px; background: #E3E8EF; margin: 18px 0 16px 0"></div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ alf.t }}&nbsp;·&nbsp;{{ alf.actual.l }}</h3>
+        <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ alf.actual.bg }}; color: {{ alf.actual.fg }}; font-size: 15px; font-weight: 700">{{ alf.actual.n }}&nbsp;de&nbsp;{{ TOT }}&nbsp;estudiantes</span>
+      </div>
+      <sc-if value="{{ alf.actual.hay }}" hint-placeholder-val="{{ true }}">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+          <sc-for list="{{ alf.actual.alumnos }}" as="al" hint-placeholder-count="8">
+            <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px">{{ al.n }}</li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{ alf.actual.vacio }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 12px 0 0 0; font-size: 16px; color: #5F6B78">Ningún estudiante en este nivel.</p>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sbW":{"editor":null},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"onCurso":{"editor":null},"onIniciar":{"editor":null},"onToast":{"editor":null},"onMonitorear":{"editor":null},"$preview":{"width":1160,"height":4300}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._c); clearTimeout(this._c2); clearTimeout(this._c3); clearTimeout(this._c4); clearTimeout(this._c5); }
+  renderVals() {
+    const st = this.state || {};
+    const segundo = this.props.curso === '2A';
+    const cursoNombre = segundo ? '2° Básico A' : '1° Básico A';
+    const TOT = segundo ? 30 : 28;
+    const NIVELES = [
+      { k: 'nl', l: 'No lector', color: '#8995A2', txt: '#FFFFFF', seg: '#8995A2', bg: '#EEF1F4', fg: '#4B5866', d: 'Aún no reconoce las 5 vocales y 4 consonantes.' },
+      { k: 'in', l: 'Inicial', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDEEE3', fg: '#A1461F', d: 'Conoce las 5 vocales y 4 consonantes.' },
+      { k: 'ep', l: 'En proceso', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: 'Conoce 15 fonemas.' },
+      { k: 'lp', l: 'Lector primario', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Conoce el código y puede leer palabras de hasta 3 sílabas.' },
+      { k: 'co', l: 'Comprensivo', color: '#187A44', txt: '#FFFFFF', seg: '#187A44', bg: '#CFE6D4', fg: '#1F5E2B', d: 'Contesta correctamente 4 de 5 preguntas de comprensión.' }
+    ];
+    const PASOS2 = ['ABC', 'Ave', 'Barco', 'Cangrejo', 'Dinosaurio', 'Elefante', 'Flecha', 'Gato', 'Hombre', 'Isla', 'Jabón', 'Koala', 'Lámpara', 'Montaña', 'Nudo', 'Ñandú', 'Ojo', 'Pato', 'Queso', 'Rama', 'Serpiente', 'Torre', 'Unicornio', 'Vaca'];
+    const TOTALP = segundo ? PASOS2.length : 20;
+    const nomP = (p) => segundo ? PASOS2[p - 1] : String(p);
+    // Gráfico de PAF: siempre los 20 pasos de 1° básico (en 2° solo se monitorean las PAF de 1°).
+    const PTOT = 20; const pafNom = (p) => String(p);
+    const PERIODOS = segundo ? [
+      { l: 'Mayo / Semana 3 · Paso Dinosaurio (actual)', corto: 'Mayo / Semana 3 (Paso Dinosaurio)', paso: 5, esp: 6 },
+      { l: 'Mayo / Semana 2 · Paso Cangrejo', corto: 'Mayo / Semana 2 (Paso Cangrejo)', paso: 4, esp: 5 },
+      { l: 'Mayo / Semana 1 · Paso Barco', corto: 'Mayo / Semana 1 (Paso Barco)', paso: 3, esp: 4 },
+      { l: 'Abril / Semana 4 · Paso Ave', corto: 'Abril / Semana 4 (Paso Ave)', paso: 2, esp: 2 },
+      { l: 'Marzo / Semana 4 · Paso ABC', corto: 'Marzo / Semana 4 (Paso ABC)', paso: 1, esp: 1, marzo: true }
+    ] : [
+      { l: 'Mayo / Semana 3 · Paso 6 (actual)', corto: 'Mayo / Semana 3 (Paso 6)', paso: 6, esp: 5 },
+      { l: 'Mayo / Semana 2 · Cierre Libro A', corto: 'Mayo / Semana 2 (cierre Libro A)', paso: 5, esp: 5 },
+      { l: 'Mayo / Semana 1 · Paso 5', corto: 'Mayo / Semana 1 (Paso 5)', paso: 5, esp: 5 },
+      { l: 'Abril / Semana 7 · Paso 3', corto: 'Abril / Semana 7 (Paso 3)', paso: 3, esp: 3 },
+      { l: 'Marzo / Semana 3 · Vocales', corto: 'Marzo / Semana 3 (vocales)', paso: 1, esp: 1, marzo: true }
+    ];
+    const pIdx = st.pIdx || 0; const PER = PERIODOS[pIdx]; const esMarzo = !!PER.marzo;
+    const cursoAbr = {
+      nl: ['Barrantes, José Luis', 'Díaz, Tomás', 'Fuentes, Benjamín', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
+      in: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Gutiérrez, Antonia', 'Herrera, Vicente', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Núñez, Gaspar', 'Toro, Juan Manuel'],
+      ep: ['González, Isidora', 'Reyes, Cristóbal', 'Torres, Felipe'],
+      lp: ['Ortiz, Renata', 'Silva, Amanda'], co: []
+    };
+    const cursoMar = {
+      nl: cursoAbr.nl.concat(['Aguilera, David', 'Contreras, Isabella', 'Fernández, Lucas', 'Herrera, Vicente', 'Jiménez, Florencia', 'Núñez, Gaspar']).sort((a, b) => a.localeCompare(b, 'es')),
+      in: ['Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Morales, Trinidad', 'Reyes, Cristóbal', 'Toro, Juan Manuel', 'Torres, Felipe'],
+      ep: ['Ortiz, Renata', 'Silva, Amanda'], lp: [], co: []
+    };
+    const curso = segundo ? (esMarzo ? {"nl": [], "in": ["Ibarra, Vicente", "Bustos, Martín", "Navarro, Joaquín"], "ep": ["Quiroz, Gaspar", "Tapia, Felipe", "Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías"], "lp": ["Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano", "Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia"], "co": ["Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"]} : {"nl": [], "in": ["Ibarra, Vicente"], "ep": ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"], "lp": ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"], "co": ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"]}) : (esMarzo ? cursoMar : cursoAbr);
+    const LOGRO = [
+      { k: 'es', l: 'Logrado', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: '8 a 10 palabras correctas. Incluye a quienes ya leen textos.', test: (ok) => ok >= 8 },
+      { k: 'de', l: 'En desarrollo', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: '4 a 7 palabras correctas', test: (ok) => ok >= 4 && ok < 8 },
+      { k: 'ic', l: 'Requiere apoyo', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDE7E7', fg: '#C0353F', d: '0 a 3 palabras correctas', test: (ok) => ok < 4 }
+    ];
+    const PAF_ALL = {
+      'Barrantes, José Luis': [4], 'Díaz, Tomás': [3], 'Fuentes, Benjamín': [8, 5], 'Muñoz, Joaquín': [2], 'Pérez, Agustín': [5], 'Rojas, Valentina': [8, 6], 'Soto, Matías': [3], 'Vargas, Emilia': [6],
+      'Aguilera, David': [9, 7], 'Anderson, Ana': [9, 6], 'Araya, María Paz': [8, 8, 6], 'Bravo, Leonardo': [10, 8, 7], 'Castillo, Martina': [10, 9, 7], 'Contreras, Isabella': [7], 'Espinoza, Sofía': [9, 8, 6],
+      'Fernández, Lucas': [8, 6], 'Gutiérrez, Antonia': [9, 9, 5], 'Herrera, Vicente': [6], 'Jiménez, Florencia': [8, 7], 'López, Maximiliano': [10, 8, 8, 6], 'Morales, Trinidad': [9, 8, 6], 'Núñez, Gaspar': [7], 'Toro, Juan Manuel': [8, 7],
+      'González, Isidora': [10, 9, 8, 9, 7], 'Ortiz, Renata': [10, 9, 9], 'Reyes, Cristóbal': [9, 10, 8, 7], 'Silva, Amanda': [10, 9, 9, 9], 'Torres, Felipe': [9, 8, 8, 6]
+    };
+    const PAF_BASE = segundo ? {"Ibarra, Vicente": [8, 8, 7, 6, 7], "Bustos, Martín": [9, 8, 8, 9, 8], "Navarro, Joaquín": [10, 9, 8, 8, 9], "Quiroz, Gaspar": [9, 9, 8, 7, 8], "Tapia, Felipe": [10, 8, 9, 8, 8]} : PAF_ALL;
+    const PAF_CURSO = esMarzo ? {} : PAF_BASE;
+    const LIBROS = [{ l: 'Libro A', fg: '#E4032E', bg: '#FFF6F8' }, { l: 'Libro B', fg: '#1B7A3D', bg: '#F3FAF5' }, { l: 'Libro C', fg: '#000000', bg: '#F4F4F4' }, { l: 'Libro D', fg: '#284C9B', bg: '#EEF2FA' }];
+    const reparto = (vals) => {
+      const tot = vals.reduce((a, b) => a + b, 0);
+      if (!tot) return vals.map(() => 0);
+      const raw = vals.map((v) => (v / tot) * 100); const b = raw.map(Math.floor); let rest = 100 - b.reduce((a, c) => a + c, 0);
+      raw.map((x, i) => [x - Math.floor(x), i]).sort((a, c) => c[0] - a[0]).forEach(([, i]) => { if (rest > 0 && vals[i]) { b[i]++; rest--; } });
+      return b;
+    };
+    // Estudiantes que ya leen textos: dejan de evaluarse con PAF. En la visualización se suman al verde (Logrado),
+    // pero NO se registran palabras como evaluadas ni correctas.
+    const LEE_TEXTOS = esMarzo ? [] : segundo ? ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano", "Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"] : ['Ortiz, Renata', 'Silva, Amanda'];
+    const pasoData = (p) => {
+      const paf = Object.keys(PAF_CURSO).filter((n) => PAF_CURSO[n].length >= p).map((n) => ({ n, ok: PAF_CURSO[n][p - 1], textos: false }));
+      const extra = paf.length && !segundo ? LEE_TEXTOS.filter((n) => !paf.some((e) => e.n === n)).map((n) => ({ n, ok: null, textos: true })) : [];
+      const ev = paf.concat(extra);
+      const grupos = LOGRO.map((g) => ev.filter((e) => (e.textos ? g.k === 'es' : g.test(e.ok))));
+      const pcts = reparto(grupos.map((g) => g.length));
+    return { ev, grupos, pcts };
+    };
+    const INDICADORES = {
+      calidad: {
+        titulo: 'Calidad', fuente: segundo ? 'Calidad lectora observada en el Monitoreo 2 (Set de inicio: Bongo).' : 'Calidad lectora observada en el Monitoreo 2 (lectura de palabras).',
+        nota: segundo ? 'En verde, las categorías que alcanzan la meta de 2° básico (unidades cortas y fluido). Palabra a palabra queda bajo la meta.' : 'En verde, las categorías que alcanzan la meta de 1° básico (palabra a palabra, unidades cortas y fluido).',
+        niveles: [
+          { k: 'ini', l: 'Inicial', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDEEE3', fg: '#A1461F', d: 'No sabe leer o reconoce algunas letras aisladamente, sin unir sílabas.', alumnos: ['Barrantes, José Luis', 'Contreras, Isabella', 'Díaz, Tomás', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Muñoz, Joaquín', 'Núñez, Gaspar', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'] },
+          { k: 'sil', l: 'Silábico', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: 'Lee palabras sílaba a sílaba, sin respetar las palabras como unidades (La me/sa es/tá muy su/cia).', alumnos: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'Gutiérrez, Antonia', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Reyes, Cristóbal', 'Toro, Juan Manuel', 'Torres, Felipe'] },
+          { k: 'pap', l: 'Palabra a palabra', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Lee palabra por palabra sin respetar las unidades de sentido (La / mesa / está / muy / sucia).', alumnos: ['González, Isidora', 'Ortiz, Renata', 'Silva, Amanda'] },
+          { k: 'uc', l: 'Unidades cortas', color: '#2E8B4E', txt: '#FFFFFF', seg: '#2E8B4E', bg: '#D9EDD6', fg: '#2E6E33', d: 'Une algunas palabras formando pequeñas unidades (La mesa / está / muy sucia).', alumnos: [] },
+          { k: 'flu', l: 'Fluido', color: '#187A44', txt: '#FFFFFF', seg: '#187A44', bg: '#CFE6D4', fg: '#1F5E2B', d: 'Lee en forma continua (La mesa está muy sucia. El lunes la voy a limpiar).', alumnos: [] }
+        ]
+      },
+      comprension: {
+        titulo: 'Comprensión', fuente: segundo ? 'Comprensión grupal del texto Bongo (5 preguntas, Set de inicio).' : 'Comprensión oral: 5 preguntas de la Alfaruta de línea base (marzo).',
+        nota: 'Se espera que responda correctamente al menos 4 de 5 preguntas (nivel Comprensivo del Camino lector).',
+        niveles: [
+          { k: 'c01', l: '0 a 2 de 5', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDE7E7', fg: '#C0353F', d: 'Responde bien 2 preguntas o menos.', alumnos: ['Barrantes, José Luis', 'Díaz, Tomás', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Soto, Matías', 'Vargas, Emilia'] },
+          { k: 'c23', l: '3 de 5', color: '#F7BD14', txt: '#1F2A37', seg: '#F7BD14', bg: '#FCF6D2', fg: '#8A6D00', d: 'Responde bien 3 de las 5 preguntas.', alumnos: ['Aguilera, David', 'Anderson, Ana', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Jiménez, Florencia', 'Morales, Trinidad', 'Núñez, Gaspar', 'Rojas, Valentina', 'Toro, Juan Manuel', 'Torres, Felipe'] },
+          { k: 'c45', l: '4 a 5 de 5', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Responde bien 4 o 5 de las 5 preguntas.', alumnos: ['Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Ortiz, Renata', 'Reyes, Cristóbal', 'Silva, Amanda'] }
+        ]
+      }
+    };
+    const total = TOT;
+    const ALF_NIV = [
+      { k: 'nr', l: 'No realizado', color: '#A9BCD0', txt: '#FFFFFF', seg: '#A9BCD0', bg: '#E8EEF5', fg: '#3B5670' },
+      { k: 'ic', l: 'Incipiente', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDE7E7', fg: '#C0353F' },
+      { k: 'de', l: 'En desarrollo', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00' },
+      { k: 'es', l: 'Esperado', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E' }
+    ];
+    if (segundo) {
+      const cal = INDICADORES.calidad.niveles;
+      // Meta 2°: solo Unidades cortas y Fluido alcanzan la meta; Palabra a palabra queda bajo la meta.
+      Object.assign(cal[2], { color: '#F7BD14', txt: '#1F2A37', seg: '#F7BD14', bg: '#FFE3BC', fg: '#8A4A00' });
+      cal[0].alumnos = []; cal[1].alumnos = ["Ibarra, Vicente"]; cal[2].alumnos = ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"]; cal[3].alumnos = ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"]; cal[4].alumnos = ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"];
+      const com = INDICADORES.comprension.niveles; com[0].alumnos = []; com[1].alumnos = ["Ibarra, Vicente", "Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"]; com[2].alumnos = ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano", "Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"];
+    }
+    if (segundo) {
+      // Rangos de velocidad de 2° básico (documento «Categorías - Monitoreo», Alfadeca).
+      const VB = { in: 38, ep: 50, lp: 62, co: 78 };
+      const pp = (n) => (VB[['nl', 'in', 'ep', 'lp', 'co'].find((k) => (curso[k] || []).indexOf(n) >= 0)] || 0) + (n.length % 5);
+      const todos = ['nl', 'in', 'ep', 'lp', 'co'].reduce((a, k) => a.concat(curso[k] || []), []);
+      const RG = [['ml', 'Muy lenta', 0, 42, '#E0455F', '#FFFFFF', '#E0455F', '#FDE7E7', '#C0353F'], ['l', 'Lenta', 43, 53, '#F5901F', '#FFFFFF', '#F5901F', '#FDEEE3', '#A1461F'], ['mb', 'Media baja', 54, 63, '#F7BD14', '#1F2A37', '#F7BD14', '#FCF6D2', '#8A6D00'], ['ma', 'Media alta', 64, 73, '#8CC63F', '#1F2A37', '#8CC63F', '#EEF5DC', '#4F6B12'], ['r', 'Rápida', 74, 83, '#1F9A55', '#FFFFFF', '#1F9A55', '#E6F3E2', '#2F6B2E'], ['mr', 'Muy rápida', 84, 400, '#1B6B35', '#FFFFFF', '#1B6B35', '#CFE6D4', '#1F5E2B']];
+      INDICADORES.velocidad = { titulo: 'Velocidad', fuente: 'Palabras leídas por minuto en el texto Bongo (palabras del texto ÷ segundos × 60).', nota: 'Rangos de 2° básico: muy lenta hasta 42 · lenta 43 a 53 · media baja 54 a 63 · media alta 64 a 73 · rápida 74 a 83 · muy rápida 84 o más palabras por minuto.',
+        niveles: RG.map(([k, l, mi, ma, color, txt, seg, bg, fg]) => ({ k, l, color, txt, seg, bg, fg, d: (mi === 0 ? 'Hasta ' + ma : ma >= 400 ? mi + ' o más' : mi + ' a ' + ma) + ' palabras por minuto.', alumnos: todos.filter((n) => pp(n) >= mi && pp(n) <= ma), corto: mi === 0 ? 'hasta ' + ma : ma >= 400 ? mi + ' o más' : mi + '–' + ma })), valor: (n) => pp(n) + ' ppm' };
+    }
+    const ALF = {
+      grafema: { t: 'Reconocimiento del grafema', d: 'Reconoce las letras escritas y las asocia con su sonido.', datos: {
+        nr: [], ic: ['Barrantes, José Luis', 'Díaz, Tomás', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Soto, Matías', 'Vargas, Emilia'],
+        de: ['Aguilera, David', 'Anderson, Ana', 'Contreras, Isabella', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Jiménez, Florencia', 'Núñez, Gaspar', 'Rojas, Valentina'],
+        es: ['Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Morales, Trinidad', 'Ortiz, Renata', 'Reyes, Cristóbal', 'Silva, Amanda', 'Toro, Juan Manuel', 'Torres, Felipe'] } },
+      cf: { t: 'Conciencia fonológica', d: 'Identifica y manipula los sonidos de las palabras (sílabas y fonemas).', datos: {
+        nr: [], ic: ['Barrantes, José Luis', 'Díaz, Tomás', 'Herrera, Vicente', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
+        de: ['Aguilera, David', 'Anderson, Ana', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Jiménez, Florencia', 'Morales, Trinidad', 'Núñez, Gaspar', 'Toro, Juan Manuel', 'Torres, Felipe'],
+        es: ['Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Ortiz, Renata', 'Reyes, Cristóbal', 'Silva, Amanda'] } },
+      oral: { t: 'Comprensión oral', d: 'Comprende un texto escuchado y responde preguntas sobre él (5 preguntas).', datos: {
+        nr: [], ic: INDICADORES.comprension.niveles[0].alumnos, de: INDICADORES.comprension.niveles[1].alumnos, es: INDICADORES.comprension.niveles[2].alumnos } },
+      pseudo: { t: 'Lectura de pseudopalabras', d: 'Lee palabras inventadas aplicando la decodificación.', datos: null },
+      lectora: { t: 'Comprensión lectora', d: 'Comprende palabras, oraciones y textos que lee por sí mismo.', datos: null }
+    };
+    if (segundo) {
+      ALF.grafema.datos = { nr: [], ic: [], de: ['Ibarra, Vicente'], es: ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"] };
+      ALF.cf.datos = { nr: [], ic: [], de: ['Ibarra, Vicente', 'Quiroz, Gaspar'], es: ['Bustos, Martín', 'Navarro, Joaquín', 'Tapia, Felipe'] };
+      ALF.oral.datos = { nr: [], ic: [], de: ['Ibarra, Vicente', 'Bustos, Martín'], es: ['Navarro, Joaquín', 'Quiroz, Gaspar', 'Tapia, Felipe'] };
+    }
+
+    const raw = NIVELES.map((x) => (curso[x.k].length / total) * 100);
+    const base = raw.map(Math.floor);
+    let resto = 100 - base.reduce((a, b) => a + b, 0);
+    raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (resto > 0 && curso[NIVELES[i].k].length) { base[i]++; resto--; } });
+    const pctK = {}; NIVELES.forEach((x, i) => { pctK[x.k] = base[i] + '%'; });
+    const pct = (n, k) => pctK[k];
+    const selK = st.sel || 'in';
+    const wave = st.wave || 0;
+    const anim = wave % 2 ? 'epNameB' : 'epNameA';
+    const selN = NIVELES.find((x) => x.k === selK);
+    const open = (k) => { clearTimeout(this._c); this.setState({ sel: k, pop: true, popOut: false, wave: wave + 1 }); };
+    const modo = st.modo || 'clase';
+    const mkInd = (key) => {
+        const I0 = INDICADORES[key];
+        const I = esMarzo && key === 'calidad' ? Object.assign({}, I0, { fuente: 'Calidad lectora: se observa desde el Monitoreo 2.', niveles: I0.niveles.map((x) => Object.assign({}, x, { alumnos: [] })) }) : I0;
+        const pc = reparto(I.niveles.map((x) => x.alumnos.length));
+        const sk = st.ind3 && I.niveles.some((x) => x.k === st.ind3) ? st.ind3 : I.niveles[1].k;
+        const sel = I.niveles.find((x) => x.k === sk);
+        return {
+          hayMeta: key === 'calidad', metaTxt: segundo ? 'Meta de fin de año en 2° básico: lectura en unidades cortas o fluida.' : 'Meta de fin de año en 1° básico: lectura palabra a palabra o superior.', metaPct: (() => { const ok = I.niveles.filter((x) => (segundo ? ['uc', 'flu'] : ['pap', 'uc', 'flu']).indexOf(x.k) >= 0).reduce((a, x) => a + x.alumnos.length, 0); const t = I.niveles.reduce((a, x) => a + x.alumnos.length, 0); return t ? Math.round(ok / t * 100) + '%' : '—'; })(), metaSub: segundo ? 'Unidades cortas o superior' : 'Palabra a palabra o superior',
+          titulo: I.titulo, fuente: I.fuente, bajada: key === 'velocidad' ? 'Cuántas palabras lee por minuto en el texto del monitoreo.' : key === 'calidad' ? (segundo ? 'Cómo lee el texto: de inicial a fluido.' : 'Cómo lee el estudiante: de letras sueltas a palabra a palabra.') : (segundo ? 'Respuestas a 5 preguntas sobre el texto leído en el monitoreo.' : 'Respuestas a 5 preguntas sobre un texto escuchado.'), nota: I.nota, sinDatos: I.niveles.every((x) => !x.alumnos.length),
+          anim: (st.indWave || 0) % 2 ? 'epGrowB' : 'epGrow',
+          niveles: I.niveles.map((x, i) => ({ l: x.l, color: x.color, d: x.d, pct: pc[i] + '%', sel: x.k === sk ? 'true' : 'false', cls: x.k === sk ? 'ep-lvl ep-lvl-on' : 'ep-lvl', op: x.alumnos.length ? 1 : 0.6, pick: () => this.setState({ ind3: x.k, wave: wave + 1 }) })),
+          segs: I.niveles.map((x, i) => ({ x, i })).filter(({ x }) => x.alumnos.length).map(({ x, i }) => ({
+            l: x.l, n: x.alumnos.length, pct: pc[i] + '%', color: x.seg, txt: x.txt,
+            aria: I.titulo + ', ' + x.l + ': ' + pc[i] + '%, ' + x.alumnos.length + ' estudiantes. Ver quiénes',
+            open: () => { clearTimeout(this._c3); this.setState({ pop3: true, pop3Out: false, ind: key, ind3: x.k, wave: wave + 1 }); }
+          })),
+          actual: { l: sel.l, d: sel.d, n: sel.alumnos.length, bg: sel.bg, fg: sel.fg, hay: sel.alumnos.length > 0, vacio: sel.alumnos.length === 0, enMeta: (META_K[key] || []).indexOf(sel.k) >= 0, alumnos: sel.alumnos.slice().sort((a, b) => a.localeCompare(b, 'es')).map((n, j) => ({ n, v: I.valor ? I.valor(n) : '', hasV: !!I.valor, anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) },
+          metaLinea: key === 'comprension' ? 'Meta: responder bien 4 o 5 de las 5 preguntas.' : key === 'calidad' ? (segundo ? 'Meta de 2° básico: leer en unidades cortas o fluido.' : 'Meta de 1° básico: leer palabra a palabra o mejor.') : 'Meta de 2° básico: 64 palabras por minuto o más (media alta).',
+          histCols: 'repeat(' + I.niveles.length + ', minmax(0, 1fr))',
+          hist: (() => { const mx = Math.max(1, ...I.niveles.map((x) => x.alumnos.length)); return I.niveles.map((x, i) => { const n = x.alumnos.length; const meta = (META_K[key] || []).indexOf(x.k) >= 0; return {
+            l: x.l, sub: x.corto || (n === 1 ? '1 estudiante' : n + ' estudiantes'), n, pct: pc[i] + '%', h: Math.max(6, Math.round(n / mx * 170)) + 'px', bg: n ? x.seg : '#EEF1F4', fg: n ? x.txt : '#6B7684',
+            meta, noMeta: !meta, sel: x.k === sk ? 'true' : 'false', aria: x.l + ': ' + n + ' estudiantes (' + pc[i] + '%)' + (meta ? ', en la meta' : ''),
+            pick: () => this.setState({ ind3: x.k, wave: wave + 1 }) }; }); })(),
+        };
+    };
+    // ===== Indicadores de lectura: tarjeta por habilidad (% del curso en la meta) + detalle con columnas por resultado =====
+    // Meta de cada habilidad (Alfadeca): comprensión 4 o 5 de 5; calidad 2° unidades cortas o fluido / 1° palabra a palabra o más; velocidad 2° media alta o más (64 PPM).
+    // Meta del curso (por confirmar con Alfadeca): 80 % de los estudiantes en la meta. Verde ≥ 80 %, naranjo 60–79 %, rojo < 60 %.
+    const META_CURSO = 80;
+    const META_K = { comprension: ['c45'], calidad: segundo ? ['uc', 'flu'] : ['pap', 'uc', 'flu'], velocidad: ['ma', 'r', 'mr'] };
+    const FRASE = { comprension: 'responden bien 4 o 5 de 5 preguntas', calidad: segundo ? 'leen en unidades cortas o fluido' : 'leen palabra a palabra o mejor', velocidad: 'leen 64 PPM o más' };
+    const IND_LIST = segundo ? ['comprension', 'calidad', 'velocidad'] : ['comprension', 'calidad'];
+    const ICO = { comprension: ['#EEF2F9', '#004676'], calidad: ['#E6F3E2', '#2F6B2E'], velocidad: ['#FDEEE3', '#A1461F'] };
+    const kpiDe = (key) => {
+      const I0 = INDICADORES[key]; const vacioMarzo = esMarzo && key !== 'comprension';
+      const tot = vacioMarzo ? 0 : I0.niveles.reduce((a, x) => a + x.alumnos.length, 0);
+      const ok = vacioMarzo ? 0 : I0.niveles.filter((x) => META_K[key].indexOf(x.k) >= 0).reduce((a, x) => a + x.alumnos.length, 0);
+      const pc = tot ? Math.round(ok / tot * 100) : 0;
+      const est = pc >= META_CURSO ? ['#1F9A55', '#E6F3E2', '#2F6B2E', 'Sobre la meta del curso'] : pc >= 60 ? ['#F5901F', '#FFF1DC', '#8A4A00', 'Cerca de la meta del curso'] : ['#E0455F', '#FDE7E7', '#C0353F', 'Bajo la meta del curso'];
+      return { key, tot, ok, pc, est, titulo: key === 'comprension' ? 'Comprensión' : key === 'calidad' ? 'Calidad' : 'Velocidad' };
+    };
+    const abrirInd = (key) => () => { clearTimeout(this._c3); const I0 = INDICADORES[key]; const k3 = (I0.niveles.find((x) => META_K[key].indexOf(x.k) < 0 && x.alumnos.length) || I0.niveles[0]).k; this.setState({ pop3: true, pop3Out: false, ind: key, ind3: k3, wave: wave + 1 }); };
+    const R = {
+      indSub: (esMarzo ? 'Monitoreo 1 · ' : 'Monitoreo 2 · ') + 'Porcentaje del curso que alcanza la meta de ' + (segundo ? '2°' : '1°') + ' básico en cada habilidad. Toca una tarjeta para ver el detalle.',
+      indMetaNota: 'La línea marca la meta del curso: ' + META_CURSO + ' % de los estudiantes en la meta (por confirmar con Alfadeca).',
+      indKpis: IND_LIST.map((key) => { const k = kpiDe(key); return {
+        titulo: k.titulo, iCom: key === 'comprension', iCal: key === 'calidad', iVel: key === 'velocidad', icoBg: ICO[key][0], icoFg: ICO[key][1],
+        hay: k.tot > 0, vacio: k.tot === 0, vacioTxt: key === 'calidad' ? 'Se observa desde el Monitoreo 2.' : 'Aún no hay datos en este periodo.',
+        pct: k.pc + '%', fill: k.est[0], chipBg: k.est[1], chipFg: k.est[2], estado: k.est[3], goal: META_CURSO + '%',
+        frase: k.ok + ' de ' + k.tot + ' ' + FRASE[key] + '.',
+        aria: k.titulo + ': ' + k.pc + '% en la meta, ' + k.est[3].toLowerCase() + '. Ver detalle',
+        open: abrirInd(key) }; }),
+      indSwitch: IND_LIST.map((key) => ({ l: key === 'comprension' ? 'Comprensión' : key === 'calidad' ? 'Calidad' : 'Velocidad', sel: (st.ind || 'calidad') === key ? 'true' : 'false', pick: abrirInd(key) })),
+      sb: this.props.sbW || '280px',
+      iniciar: () => { if (this.props.onIniciar) this.props.onIniciar(); },
+      caminoNota: segundo ? 'En 2° básico la categoría se define con los rangos de calidad y velocidad lectora, y la comprensión.' : 'Comprensivo se alcanza más adelante en el año (Libros C y D).',
+      alfDesc: segundo ? 'Profundización opcional para los estudiantes que leen menos de 8 de las 10 palabras del Paso ABC (5 habilidades). El Camino Lector, junto con la calidad y la velocidad, es la medida principal de avance.' : 'Profundización opcional para los estudiantes con más dificultades (5 habilidades). El Camino Lector, junto con la calidad y la velocidad, es la medida principal de avance.',
+      cursos: ['1° Básico A', '2° Básico A'], cursoNombre, cursoId: segundo ? '2A' : '1A', TOT,
+      sinVelTxt: segundo ? 'Sin toma' : 'Solo en 2° básico',
+      tablaNota: segundo ? 'PAF: en 2° básico se monitorean solo las de 1° básico (check verde si las lee bien); las de 2° se practican en la app de casa. Velocidad con los rangos de 2° básico: meta media alta (64 palabras por minuto o más). Comprensión grupal del texto Bongo (5 preguntas).' : 'En 1° básico se informa calidad y comprensión; la velocidad lectora se mide desde 2° básico. Comprensión: Alfaruta de marzo.',
+      alfPendTxt: segundo ? 'En 2° básico, esta habilidad se evalúa en la Alfaruta de julio.' : 'En 1° básico, esta habilidad se evalúa en la Alfaruta de agosto.',
+      setCurso: (v) => { this.setState({ pop: false, pop2: false, pop3: false, pop4: false }); if (this.props.onCurso) this.props.onCurso(v === '2° Básico A' ? '2A' : '1A'); },
+      periodo: PER.l,
+      periodos: PERIODOS.map((x) => x.l),
+      setPeriodo: (v) => {
+        const i = Math.max(0, PERIODOS.findIndex((x) => x.l === v));
+        if (i === pIdx) return;
+        clearTimeout(this._c5);
+        this.setState({ pIdx: i, pWave: (st.pWave || 0) + 1, indWave: (st.indWave || 0) + 1, popP: i > 0, popPOut: false, pop: false, pop2: false, pop3: false, pop4: false });
+      },
+      verResultados: () => { const el = typeof document !== 'undefined' && document.getElementById('ep-resultados'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+      pasado: pIdx > 0,
+      av: (function (a, e, lib) {
+        const d = e - a; const TOTAL = 20;
+        const LIBS = [['Libro A', '#E4032E'], ['Libro B', '#1B7A3D'], ['Libro C', '#000000'], ['Libro D', '#284C9B']];
+        const seg = (i) => i < a ? { bg: '#5890C8', bd: '0', isEsp: false } : i < e ? { bg: '#FFE3BC', bd: '1.5px dashed #F5901F', isEsp: i === e - 1 } : { bg: '#EEF1F4', bd: '0', isEsp: false };
+        return { actual: a, esperado: e, total: TOTAL, libro: lib.l, libroBg: lib.bg, libroFg: lib.fg,
+          desfase: d <= 0 ? 'Al día con lo esperado' : d === 1 ? '1 paso de desfase' : d + ' pasos de desfase',
+          desColor: d <= 0 ? '#2F6B2E' : '#B35A12',
+          aria: 'Paso ' + a + ' de ' + TOTAL + '. Esperado a esta fecha: Paso ' + e,
+          libros: LIBS.map(([l, fg], k) => ({ l, fg, segs: [0, 1, 2, 3, 4].map((j) => seg(k * 5 + j)) })) };
+      })(PER.paso, PER.esp, LIBROS[0]),
+      esMarzo,
+      conFluidez: !esMarzo,
+      velOn: segundo && !esMarzo,
+      indBajada: '¿Cómo está tu clase hoy? Resultados del último monitoreo.' + (segundo ? ' En 2° básico se suma la velocidad lectora.' : ' En 1° básico se miden calidad y comprensión.'),
+      indVel: mkInd(segundo ? 'velocidad' : 'calidad'),
+      pAnim: (st.pWave || 0) % 2 ? 'epGrowC' : 'epGrow',
+      colAnim: (st.pWave || 0) % 2 ? 'epColB' : 'epCol',
+      bannerTxt: 'Los gráficos muestran el avance registrado hasta ' + PER.corto + '. ' + (esMarzo ? 'Solo incluye el Monitoreo 1 (diagnóstico); los monitoreos posteriores no se incluyen.' : 'Los registros posteriores no se incluyen.'),
+      per: {
+        corto: PER.corto, paso: PER.paso, esp: PER.esp,
+        desfase: PER.esp - PER.paso === 0 ? 'Al día' : PER.esp - PER.paso === 1 ? '1 paso de desfase' : (PER.esp - PER.paso) + ' pasos de desfase',
+        desColor: PER.esp === PER.paso ? '#2F6B2E' : '#B35A12',
+        actualiz: segundo ? (esMarzo ? 'Datos del Monitoreo 1 (Paso ABC, marzo) · 29 Mar, 2026' : 'Datos del Monitoreo 2 (Set de inicio: Bongo, aplicado en abril) · actualizado el 29 Abr, 2026') : esMarzo ? 'Datos del Monitoreo 1 (diagnóstico de marzo) · 10 Mar, 2026' : 'Datos del Monitoreo 2 (aplicado en abril) · actualizado el 30 Abr, 2026',
+        ultLbl: esMarzo ? 'Evaluación más reciente' : 'Monitoreo más reciente',
+        ult: esMarzo ? '10 Mar, 2026' : '30 Abr, 2026',
+        prox: segundo ? (esMarzo ? 'Monitoreo 1 · Próximo: Monitoreo 2 (Bongo)' : 'En curso: Monitoreo 3 (La magia de Igor y Lupín)') : esMarzo ? 'Monitoreo 1 · Próximo: Monitoreo 2 (Pasos 1 y 2)' : 'En curso: Monitoreo 3 (Pasos 3 a 5)',
+        corte: esMarzo ? 'Monitoreo 1 (marzo)' : 'Monitoreo 2',
+        fuenteCamino: segundo ? (esMarzo ? 'los resultados del Monitoreo 1 (Paso ABC)' : 'los resultados del último monitoreo') : esMarzo ? 'los resultados del Monitoreo 1 (diagnóstico de marzo)' : 'los resultados del último monitoreo',
+        pasosEval: esMarzo ? 0 : 5, ultChipL: esMarzo ? 'Primer monitoreo:' : 'Último:', ultChip: esMarzo ? 'abril 2026' : 'abril 2026',
+        tablaSub: segundo && !esMarzo ? 'Nivel de cada estudiante en el último monitoreo (Monitoreo 2 · Set de inicio: Bongo). Haz clic en un estudiante para ver su resultado.' : esMarzo ? 'Nivel de cada estudiante en el Monitoreo 1 (diagnóstico de marzo). Los resultados por paso aparecen desde el Monitoreo 2. Haz clic en un estudiante para ver su resultado.' : 'Nivel de cada estudiante en el último monitoreo (Monitoreo 2 · Pasos 1 y 2, aplicado en abril). Haz clic en un estudiante para ver su resultado.',
+        modalNota: esMarzo ? 'En esa fecha solo existía el Monitoreo 1 (diagnóstico), por eso los gráficos de pasos, calidad y fluidez aparecen vacíos. Para ver la información más reciente, vuelve a la semana actual.' : 'Las evaluaciones registradas después no se incluyen. Como el último monitoreo fue en abril, sus resultados se mantienen hasta el próximo. Para ver la información más reciente, vuelve a la semana actual.'
+      },
+      hasPopP: !!st.popP,
+      ovlClsP: st.popPOut ? 'ep-ovl ep-ovl-out' : 'ep-ovl',
+      dlgClsP: st.popPOut ? 'ep-dlg ep-dlg-out' : 'ep-dlg',
+      entendido: () => { this.setState({ popPOut: true }); clearTimeout(this._c5); this._c5 = setTimeout(() => this.setState({ popP: false, popPOut: false }), 240); },
+      volverActual: () => { clearTimeout(this._c5); this.setState({ pIdx: 0, pWave: (st.pWave || 0) + 1, indWave: (st.indWave || 0) + 1, popPOut: !!st.popP }); if (st.popP) this._c5 = setTimeout(() => this.setState({ popP: false, popPOut: false }), 240); },
+      modos: [['clase', 'En clase'], ['casa', 'En casa']].map(([k, l]) => ({ l, sel: k === modo ? 'true' : 'false', cls: k === modo ? 'alf-pill alf-pill-on' : 'alf-pill', pick: () => this.setState({ modo: k }) })),
+      enClase: modo === 'clase',
+      monPct: Math.round((segundo ? 21 : 9) / TOT * 100) + '%', monPend: TOT - (segundo ? 21 : 9), monFecha: 'Actualizado el ' + (segundo ? '29 Abr, 2026' : '30 Abr, 2026'),
+      msActual: 3, msTotal: 9, nTextos: LEE_TEXTOS.length, nPaf: (segundo ? 30 : 28) - LEE_TEXTOS.length, msMon: segundo ? 21 : 9,
+      enCasa: modo === 'casa',
+      niveles: NIVELES.map((x) => ({
+        l: x.l, color: x.color, d: x.d, pct: pct(curso[x.k].length, x.k),
+        sel: x.k === selK ? 'true' : 'false',
+        cls: x.k === selK ? 'ep-lvl ep-lvl-on' : 'ep-lvl',
+        op: curso[x.k].length ? 1 : 0.6,
+        pick: () => this.setState({ sel: x.k, wave: wave + 1 })
+      })),
+      segs: NIVELES.filter((x) => curso[x.k].length).map((x) => ({
+        l: x.l, n: curso[x.k].length, pct: pct(curso[x.k].length, x.k), color: x.seg, txt: x.txt,
+        aria: x.l + ': ' + pct(curso[x.k].length, x.k) + ', ' + curso[x.k].length + ' estudiantes. Ver quiénes',
+        open: () => open(x.k)
+      })),
+      logroLeyenda: LOGRO.map((g) => ({ l: g.l, color: g.color, border: '0' })).concat([{ l: 'Por evaluar', color: '#FFFFFF', border: '1.5px dashed #C9D3DD' }]),
+      nCols: PTOT,
+      librosFila: LIBROS,
+      columnas: Array.from({ length: PTOT }, (_, i) => {
+        const p = i + 1; const d = pasoData(p); const evaluado = d.ev.length > 0;
+        return {
+          p, pNom: pafNom(p), lbl: 'P' + p, evaluado, vacio: !evaluado, total: d.ev.length, tipCls: 'ep-tip' + (i < 2 ? ' ep-tipL' : i > PTOT - 3 ? ' ep-tipR' : ''),
+          lblColor: evaluado ? '#1F2A37' : '#6B7684',
+          ariaVacio: 'Paso ' + pafNom(p) + ': por evaluar',
+          delay: (0.3 + i * 0.06).toFixed(2) + 's',
+          segs: LOGRO.map((g, gi) => ({ g, gi })).filter(({ gi }) => d.grupos[gi].length).map(({ g, gi }) => ({
+            l: g.l, n: d.grupos[gi].length, pct: d.pcts[gi] + '%', label: d.pcts[gi] >= 10 ? d.pcts[gi] + '%' : '', color: g.seg, txt: g.txt,
+            extraTxt: (() => { const t = d.grupos[gi].filter((e) => e.textos).length; return t ? ' · ' + t + ' ya lee' + (t > 1 ? 'n' : '') + ' textos' : ''; })(),
+            aria: 'Paso ' + p + ', ' + g.l + ': ' + d.pcts[gi] + '%, ' + d.grupos[gi].length + ' de ' + d.ev.length + ' estudiantes. Ver quiénes',
+            open: () => { clearTimeout(this._c2); this.setState({ pop2: true, pop2Out: false, paso2: p, nivel2: g.k, wave: wave + 1 }); }
+          }))
+        };
+      }),
+      hasPop2: !!st.pop2,
+      ovlCls2: st.pop2Out ? 'ep-ovl ep-ovl-out' : 'ep-ovl',
+      dlgCls2: st.pop2Out ? 'ep-dlg ep-dlg-out' : 'ep-dlg',
+      cerrar2: () => { this.setState({ pop2Out: true }); clearTimeout(this._c2); this._c2 = setTimeout(() => this.setState({ pop2: false, pop2Out: false }), 240); },
+      pasoSel: (() => {
+        const p = st.paso2 || 1; const d = pasoData(p); const k = st.nivel2 || 'es'; const gi = LOGRO.findIndex((g) => g.k === k); const g = LOGRO[gi];
+        return {
+          p, pNom: pafNom(p), total: d.ev.length, lib: LIBROS[Math.min(3, Math.floor((p - 1) / 5))].l, lbg: LIBROS[Math.min(3, Math.floor((p - 1) / 5))].bg, lfg: LIBROS[Math.min(3, Math.floor((p - 1) / 5))].fg,
+          totalTxt: (() => { const t = d.ev.filter((e) => e.textos).length; const pf = d.ev.length - t; return pf + ' evaluados con palabras' + (t ? ' + ' + t + ' que ya lee' + (t > 1 ? 'n' : '') + ' textos' : ''); })(),
+          niveles: LOGRO.map((x, i) => ({ l: x.l, color: x.color, d: x.d, pct: d.pcts[i] + '%', sel: x.k === k ? 'true' : 'false', cls: x.k === k ? 'ep-lvl ep-lvl-on' : 'ep-lvl', border: x.k === k ? '#004676' : '#DCE3EA', pick: () => this.setState({ nivel2: x.k, wave: wave + 1 }) })),
+          actual: { l: g.l, n: d.grupos[gi].length, bg: g.bg, fg: g.fg, alumnos: d.grupos[gi].map((e, j) => ({ n: e.n, score: e.textos ? 'Ya lee textos' : e.ok + '/10', sBg: e.textos ? '#E6F3E2' : 'transparent', sFg: e.textos ? '#2F6B2E' : '#5F6B78', sW: e.textos ? 700 : 400, sPad: e.textos ? '0 9px' : '0', anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) }
+        };
+      })(),
+      indTabs: [['comprension', 'Comprensión'], ['calidad', 'Calidad']].map(([k, l]) => ({ l, sel: k === (st.ind || 'calidad') ? 'true' : 'false', cls: k === (st.ind || 'calidad') ? 'ep-tab ep-tab-on' : 'ep-tab', pick: () => this.setState({ ind: k, indWave: (st.indWave || 0) + 1 }) })),
+      ind: mkInd(st.ind || 'calidad'),
+      indCal: mkInd('calidad'), indCom: mkInd('comprension'),
+      es1: !segundo, es2: segundo,
+      pafTitulo: segundo ? 'Seguimiento de estudiantes evaluados con PAF' : 'PAF: niveles de logro por paso',
+      pafDesc: segundo ? 'Solo incluye a los estudiantes que todavía se evalúan con las palabras de alta frecuencia (PAF) de 1° básico, Pasos 1 a 20. No representa el desempeño de toda la clase. Selecciona una barra para ver quiénes la integran.' : 'Palabras de alta frecuencia leídas en cada paso durante los monitoreos. Selecciona una barra para ver quiénes la integran.',
+      pafNota: segundo ? 'En 2° básico la mayoría ya lee textos y se sigue con calidad, comprensión y velocidad. Se muestran los pasos de 1° básico; las PAF de 2° se practican en la app de casa. Cada paso se calcula solo con los estudiantes evaluados con PAF.' : 'El nivel Logrado incluye a estudiantes que ya avanzaron a la lectura de textos. Cada paso se calcula solo con los estudiantes que llegaron a él; las columnas punteadas aún no tienen monitoreo.',
+      hasPop3: !!st.pop3,
+      ovlCls3: st.pop3Out ? 'ep-ovl ep-ovl-out' : 'ep-ovl',
+      dlgCls3: st.pop3Out ? 'ep-dlg ep-dlg-out' : 'ep-dlg',
+      cerrar3: () => { this.setState({ pop3Out: true }); clearTimeout(this._c3); this._c3 = setTimeout(() => this.setState({ pop3: false, pop3Out: false }), 240); },
+      alfGrupos: [
+        { l: 'Habilidades precursoras', pad: '0', border: '0', keys: [['grafema', 'Reconocimiento del grafema'], ['cf', 'Conciencia fonológica'], ['oral', 'Comprensión oral']] },
+        { l: 'Habilidades lectoras', pad: '20px', border: '1px solid #DCE3EA', keys: [['pseudo', 'Lectura de pseudopalabras'], ['lectora', 'Comprensión lectora']] }
+      ].map((g) => ({ l: g.l, pad: g.pad, border: g.border, tabs: g.keys.map(([k, l]) => ({ l, sel: k === (st.alf || 'grafema') ? 'true' : 'false', cls: k === (st.alf || 'grafema') ? 'ep-chip ep-chip-on' : 'ep-chip', pick: () => this.setState({ alf: k, alfHover: null, alfWave: (st.alfWave || 0) + 1 }) })) })),
+      alf: (() => {
+        const A = ALF[st.alf || 'grafema'];
+        if (!A.datos) return { t: A.t, d: A.d, evaluada: false, pendiente: true, slices: [], filas: [], niveles: [], hasHover: false, hover: { l: '', pct: '', n: 0 }, anim: 'epAlfA', actual: { l: '', n: 0, bg: '', fg: '', hay: false, vacio: true, alumnos: [] } };
+        const counts = ALF_NIV.map((x) => A.datos[x.k].length);
+        const pc = reparto(counts);
+        const tot = counts.reduce((a, b) => a + b, 0);
+        const hv = st.alfHover;
+        const openK = (k) => { clearTimeout(this._c4); this.setState({ pop4: true, pop4Out: false, alfSel: k, wave: wave + 1 }); };
+        let ang = -Math.PI / 2;
+        const slices = [];
+        ALF_NIV.forEach((x, i) => {
+          if (!counts[i]) return;
+          const a = (counts[i] / tot) * Math.PI * 2; const a0 = ang, a1 = ang + a; ang = a1;
+          const R = 100, cx = 110, cy = 110;
+          const p0 = [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)];
+          const big = a > Math.PI ? 1 : 0;
+          const d = counts[i] === tot ? 'M ' + cx + ' ' + (cy - R) + ' A ' + R + ' ' + R + ' 0 1 1 ' + (cx - 0.01) + ' ' + (cy - R) + ' Z' : 'M ' + cx + ' ' + cy + ' L ' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + ' A ' + R + ' ' + R + ' 0 ' + big + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' Z';
+          const mid = (a0 + a1) / 2;
+          slices.push({ d, color: x.seg, txt: x.txt, stroke: hv === x.k ? '#1F2A37' : '#FFFFFF', sw: hv === x.k ? 2 : 3, tx: (cx + R * 0.62 * Math.cos(mid)).toFixed(1), ty: (cy + R * 0.62 * Math.sin(mid)).toFixed(1), label: pc[i] >= 8 ? pc[i] + '%' : '', enter: () => this.setState({ alfHover: x.k }), leave: () => this.setState({ alfHover: null }), open: () => openK(x.k) });
+        });
+        const hvI = ALF_NIV.findIndex((x) => x.k === hv);
+        const sk = st.alfSel || 'es'; const si = ALF_NIV.findIndex((x) => x.k === sk); const sx = ALF_NIV[si];
+        const cuenta = (n) => n === 1 ? '1 estudiante' : n + ' estudiantes';
+        return {
+          t: A.t, d: A.d, evaluada: true, pendiente: false,
+          anim: (st.alfWave || 0) % 2 ? 'epAlfB' : 'epAlfA',
+          slices,
+          hasHover: hvI >= 0,
+          hover: hvI >= 0 ? { l: ALF_NIV[hvI].l, pct: pc[hvI] + '%', n: counts[hvI] } : { l: '', pct: '', n: 0 },
+          filas: ALF_NIV.map((x, i) => ({ l: x.l, color: x.color, pct: pc[i] + '%', cuenta: cuenta(counts[i]), cls: hv === x.k ? 'ep-row ep-row-on' : 'ep-row', cursor: counts[i] ? 'pointer' : 'default', aria: A.t + ', ' + x.l + ': ' + pc[i] + '%, ' + cuenta(counts[i]) + (counts[i] ? '. Ver quiénes' : ''), enter: () => this.setState({ alfHover: counts[i] ? x.k : null }), leave: () => this.setState({ alfHover: null }), open: () => { if (counts[i]) openK(x.k); } })),
+          niveles: ALF_NIV.map((x, i) => ({ l: x.l, color: x.color, pct: pc[i] + '%', cuenta: cuenta(counts[i]), sel: x.k === sk ? 'true' : 'false', cls: x.k === sk ? 'ep-lvl ep-lvl-on' : 'ep-lvl', op: counts[i] ? 1 : 0.6, pick: () => this.setState({ alfSel: x.k, wave: wave + 1 }) })),
+          actual: { l: sx.l, n: counts[si], bg: sx.bg, fg: sx.fg, hay: counts[si] > 0, vacio: counts[si] === 0, alumnos: A.datos[sk].map((n, j) => ({ n, anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) }
+        };
+      })(),
+      hasPop4: !!st.pop4,
+      ovlCls4: st.pop4Out ? 'ep-ovl ep-ovl-out' : 'ep-ovl',
+      dlgCls4: st.pop4Out ? 'ep-dlg ep-dlg-out' : 'ep-dlg',
+      cerrar4: () => { this.setState({ pop4Out: true }); clearTimeout(this._c4); this._c4 = setTimeout(() => this.setState({ pop4: false, pop4Out: false }), 240); },
+      orden: st.orden || 'Necesidad de apoyo',
+      ordenes: ['Necesidad de apoyo', 'Nivel lector (mayor a menor)', 'Apellido (A-Z)', 'Apellido (Z-A)'],
+      descargarRes: () => { if (this.props.onToast) this.props.onToast('Descargando los resultados de ' + (segundo ? '2° Básico A' : '1° Básico A') + ' en Excel.'); },
+      setOrden: (v) => this.setState({ orden: v, tWave: (st.tWave || 0) + 1 }),
+      tCols: segundo ? [{ l: 'Letras', s: 'acumulado' }, { l: 'PAF', s: 'último paso de 1° básico' }, { l: 'Calidad', s: 'última toma' }, { l: 'Velocidad', s: 'palabras por minuto' }, { l: 'Comprensión', s: '0 a 5' }] : [{ l: 'Conciencia fonológica', s: 'última toma' }, { l: 'Letras', s: 'acumulado' }, { l: 'PAF', s: 'último paso' }, { l: 'Calidad', s: 'última toma' }, { l: 'Comprensión', s: '0 a 5' }],
+      tLeyenda: [['Sin información', '#F4F6F8', '1px dashed #C2C9D0'], ['Incipiente bajo', '#F9C9D2', '0'], ['Incipiente', '#FDE7E7', '0'], ['En desarrollo', '#FCF6D2', '0'], ['Esperado', '#E6F3E2', '0'], ['Esperado alto', '#C7E6CF', '0']].concat(segundo ? [] : [['Conciencia fonológica: rangos por definir', '#EEF2F9', '0']]).map(([l, bg, bd]) => ({ l, bg, bd: bd === '0' ? '1px solid rgba(31,42,55,.14)' : bd })),
+      tabla: (() => {
+        const META_VEL = 64;
+        const lvlCurso = (n) => Math.max(0, ['nl', 'in', 'ep', 'lp', 'co'].findIndex((k) => curso[k].indexOf(n) >= 0));
+        const LC = NIVELES;
+        const TXT = { l: 'Ya lee textos', bg: '#E6F3E2', fg: '#2F6B2E', color: '#1F9A55' };
+        const calK = (n) => (esMarzo ? null : INDICADORES.calidad.niveles.find((x) => x.alumnos.indexOf(n) >= 0)) || SIN;
+        const SIN = { l: 'Sin monitoreo', bg: '#FFFFFF', fg: '#6B7684', color: '#C2C9D0', bd: '1px dashed #C2C9D0' };
+        const comK = (n) => segundo ? (INDICADORES.comprension.niveles.find((x) => x.alumnos.indexOf(n) >= 0) || SIN) : ALF_NIV[1 + [ALF.oral.datos.ic, ALF.oral.datos.de, ALF.oral.datos.es].findIndex((a) => a.indexOf(n) >= 0)];
+        const NOMBRES = segundo ? ["Acevedo, Tomás", "Alarcón, Javiera", "Bustos, Martín", "Carrasco, Diego", "Cortés, Antonella", "Cáceres, Florencia", "Donoso, Ignacio", "Escobar, Catalina", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Garrido, Emilia", "Guzmán, Alonso", "Hidalgo, Constanza", "Ibarra, Vicente", "Lagos, Trinidad", "Maldonado, Benjamín", "Medina, Agustina", "Navarro, Joaquín", "Olivares, Maite", "Paredes, Lucas", "Pizarro, Amanda", "Quiroz, Gaspar", "Riquelme, Isidora", "Saavedra, Cristóbal", "Salinas, Renata", "Tapia, Felipe", "Urrutia, Sofía", "Valdés, Maximiliano", "Zúñiga, Antonia"] : Object.keys(PAF_ALL);
+        const VEL2 = { in: 38, ep: 50, lp: 62, co: 78 };
+        const rows = NOMBRES.map((n) => {
+          const arr = PAF_CURSO[n] || []; const last = arr[arr.length - 1]; const textos = LEE_TEXTOS.indexOf(n) >= 0;
+          const paf = textos ? TXT : arr.length ? LOGRO.find((g) => g.test(last)) : SIN;
+          const pcpm = segundo ? (VEL2[['nl', 'in', 'ep', 'lp', 'co'][lvlCurso(n)]] || 0) + (n.length % 5) : arr.reduce((a, b) => a + b, 0);
+          const lc = LC[lvlCurso(n)]; const cal = calK(n); const com = comK(n);
+          const h = [...n].reduce((t, ch) => t + ch.charCodeAt(0), 0); const lv = lvlCurso(n);
+          const C = { gris: { bg: '#F4F6F8', fg: '#5F6B78', bd: '1px dashed #C2C9D0' }, rosaF: { bg: '#F9C9D2', fg: '#8E1230', bd: '0' }, rosa: { bg: '#FDE7E7', fg: '#C0353F', bd: '0' }, amar: { bg: '#FCF6D2', fg: '#8A6D00', bd: '0' }, verde: { bg: '#E6F3E2', fg: '#2F6B2E', bd: '0' }, verdeF: { bg: '#C7E6CF', fg: '#1B5E2E', bd: '0' }, neutro: { bg: '#EEF2F9', fg: '#004676', bd: '0' } };
+          const NIVN = { gris: 'Sin información', rosaF: 'Incipiente bajo', rosa: 'Incipiente', amar: 'En desarrollo', verde: 'Esperado', verdeF: 'Esperado alto', neutro: 'Rangos por definir' };
+          const DOT = { gris: '#C2C9D0', rosaF: '#E0455F', rosa: '#F08A8A', amar: '#F2C230', verde: '#1F9A55', verdeF: '#0F5A34', neutro: '#5890C8' };
+          const cell = (v, c, tip, sub) => Object.assign({ v: String(v), tip, sub: sub || '', hasSub: !!sub, nivel: NIVN[c], dot: DOT[c] }, C[c]);
+          const sinDato = (tip) => cell('—', 'gris', tip);
+          // Letras (acumulativo): 0-8 rosa fuerte, 9-14 rosa, 15-26 amarillo, 27 verde (doc: 0-9 / 9-15 / 15-26 / 27).
+          const letras = segundo ? (lv <= 1 ? 22 + h % 5 : 27) : [5, 11, 18, 25, 27][lv] + (lv < 4 ? h % 3 : 0);
+          const cLetras = letras >= 27 ? 'verde' : letras >= 15 ? 'amar' : letras >= 9 ? 'rosa' : 'rosaF';
+          // PAF: color por último paso monitoreado, con su número.
+          // 2° básico (Alix, 10 dic): se monitorean solo las PAF de 1°; las de 2° quedan para la app de práctica en casa.
+          // Si las lee bien, check verde, sin conteo ni nombre de paso.
+          const cPaf = segundo ? (!arr.length && !textos ? sinDato('Sin monitoreo de PAF de 1° básico') : textos || last >= 8 ? cell('✓', 'verde', 'Lee bien las PAF de 1° básico') : cell('Por reforzar', 'amar', 'Aún no lee bien las PAF de 1° básico')) : !arr.length && !textos ? sinDato('Sin monitoreo de PAF') : textos ? cell('10', 'verde', 'Ya lee textos', '· ' + (segundo ? nomP(5) : 'P' + (arr.length || 5))) : cell(last, last >= 8 ? 'verde' : last >= 4 ? 'amar' : 'rosa', 'Palabras correctas en el último paso monitoreado', '· ' + (segundo ? nomP(arr.length) : 'P' + arr.length));
+          // Calidad por rangos, distinto en 1° y 2°.
+          const CAL1 = { ini: 'rosa', sil: 'amar', pap: 'verde', uc: 'verde', flu: 'verdeF' }, CAL2 = { ini: 'rosa', sil: 'rosa', pap: 'amar', uc: 'verde', flu: 'verdeF' };
+          const CALAB = { ini: 'NL', sil: 'Silábico', pap: 'Pal. a pal.', uc: 'U. cortas', flu: 'Fluido' };
+          const cCal = cal === SIN || !cal.k ? sinDato('Sin monitoreo de calidad') : cell(CALAB[cal.k] || cal.l, (segundo ? CAL2 : CAL1)[cal.k] || 'gris', cal.l);
+          // Comprensión 0-5 (Alix, 10 dic): 0 a 2 rojo, 3 amarillo, 4 o 5 verde. En 1° solo cuando ya lee textos.
+          const comV = com && com.k ? ({ c01: 1 + h % 2, c23: 3, c45: 4 + h % 2, ic: 2, de: 3, es: 4 + h % 2 }[com.k] || 0) : 0;
+          const cCom = (!segundo && !textos) || !comV ? sinDato(segundo ? 'Sin monitoreo de comprensión' : 'Se mide cuando ya lee textos') : cell(comV, comV >= 4 ? 'verde' : comV === 3 ? 'amar' : 'rosa', 'Preguntas correctas de 5', '/ 5');
+          // Velocidad (2°): muy lento rosa fuerte, lento rosa, medio bajo amarillo, medio alto verde, rápido y muy rápido verde fuerte.
+          const cVel = !arr.length && !textos ? sinDato('Sin monitoreo de velocidad') : cell(pcpm, pcpm <= 42 ? 'rosaF' : pcpm <= 53 ? 'rosa' : pcpm <= 63 ? 'amar' : pcpm <= 73 ? 'verde' : 'verdeF', 'Palabras por minuto', 'ppm');
+          // Conciencia fonológica (1°): última toma (3 al año). Rangos por definir con Alfadeca: se muestra en neutro.
+          const cf = 8 + lv * 3 + h % 4;
+          const cCf = lv === 0 && h % 3 === 0 ? sinDato('Sin toma de conciencia fonológica') : cell(cf, 'neutro', 'Última toma');
+          const cells = segundo ? [cell(letras, cLetras, 'Letras conocidas (acumulado)', '/ 27'), cPaf, cCal, cVel, cCom] : [cCf, cell(letras, cLetras, 'Letras conocidas (acumulado)', '/ 27'), cPaf, cCal, cCom];
+          return { n, paso: segundo ? (textos ? 5 : arr.length) : arr.length, pcpm, lvl: lv, pafRank: LOGRO.indexOf(paf), cells };
+        });
+        const ord = st.orden || 'Necesidad de apoyo';
+        if (ord === 'Apellido (A-Z)') rows.sort((a, b) => a.n.localeCompare(b.n, 'es'));
+        else if (ord === 'Apellido (Z-A)') rows.sort((a, b) => b.n.localeCompare(a.n, 'es'));
+        else if (ord === 'Nivel lector (mayor a menor)') rows.sort((a, b) => b.lvl - a.lvl || a.pafRank - b.pafRank || b.pcpm - a.pcpm);
+        else rows.sort((a, b) => a.lvl - b.lvl || b.pafRank - a.pafRank || a.pcpm - b.pcpm);
+        const an = ((st.tWave || 0) + (st.pWave || 0)) % 2 ? 'epTrB' : 'epTrA';
+        return rows.map((x, i) => Object.assign(x, {
+          anim: an, delay: (0.03 + i * 0.025).toFixed(3) + 's',
+          lib: segundo ? 'Libro ' + (Math.floor((Math.max(1, x.paso) - 1) / 6) + 1) : LIBROS[Math.min(3, Math.floor((Math.max(1, x.paso) - 1) / 5))].l, lbg: LIBROS[Math.min(3, Math.floor((Math.max(1, x.paso) - 1) / (segundo ? 6 : 5)))].bg, lfg: LIBROS[Math.min(3, Math.floor((Math.max(1, x.paso) - 1) / (segundo ? 6 : 5)))].fg,
+          pasoTxt: x.paso ? 'Paso ' + nomP(x.paso) : 'Sin monitoreo', hasVel: segundo && x.paso > 0, sinVel: !segundo || !x.paso,
+          vl: x.pcpm >= META_VEL ? 'En la meta' : 'Bajo la meta', vbg: x.pcpm >= META_VEL ? '#E6F3E2' : '#FDE7E7', vfg: x.pcpm >= META_VEL ? '#2F6B2E' : '#C0353F',
+          ariaVer: 'Ver resultado del monitoreo de ' + x.n,
+          ver: () => { clearTimeout(this._ca); this.setState({ alu: x.n, aluOut: false }); }
+        }));
+      })(),
+      hasPop: !!st.pop,
+      ovlCls: st.popOut ? 'ep-ovl ep-ovl-out' : 'ep-ovl',
+      dlgCls: st.popOut ? 'ep-dlg ep-dlg-out' : 'ep-dlg',
+      cerrar: () => { this.setState({ popOut: true }); clearTimeout(this._c); this._c = setTimeout(() => this.setState({ pop: false, popOut: false }), 240); },
+      actual: {
+        l: selN.l, n: curso[selK].length, bg: selN.bg, fg: selN.fg,
+        hay: curso[selK].length > 0, vacio: curso[selK].length === 0,
+        alumnos: curso[selK].map((n, i) => ({ n, anim, delay: (0.05 + i * 0.03).toFixed(2) + 's' }))
+      }
+    };
+    // Descargas de gráficos (PNG) y del resultado del estudiante (PDF), con la fecha de los datos.
+    const FECHA = esMarzo ? '10 Mar, 2026' : segundo ? '29 Abr, 2026' : '30 Abr, 2026';
+    const CURSO_N = segundo ? '2° Básico A' : '1° Básico A';
+    const dl = (t, fmt) => () => { if (this.props.onToast) this.props.onToast('Descargando «' + t + '» de ' + CURSO_N + ' con fecha ' + FECHA + ' (' + (fmt || 'PNG') + ').'); };
+    R.fechaDatos = FECHA;
+    R.toastFn = (m) => { if (this.props.onToast) this.props.onToast(m); };
+    R.descargarInforme = () => { if (this.props.onToast) this.props.onToast('Descargando el informe de ' + CURSO_N + ' (' + (esMarzo ? 'Monitoreo 1' : 'Monitoreo 2') + ', todas las secciones) con fecha ' + FECHA + ' (PDF).'); };
+    R.dlCamino = dl('El Camino Lector'); R.dlPaf = dl(R.pafTitulo); R.dlInd = dl('Indicadores de lectura'); R.dlAlf = dl('Alfaruta');
+    // Resultado del monitoreo de un estudiante (se abre al hacer clic en su fila).
+    const fila = st.alu ? R.tabla.find((x) => x.n === st.alu) : null;
+    R.hasAlu = !!fila;
+    R.dlAlu = dl('Resultado del último monitoreo · ' + (fila ? fila.n : ''), 'PDF');
+    R.ovlClsA = st.aluOut ? 'ep-ovl ep-ovl-out' : 'ep-ovl';
+    R.dlgClsA = st.aluOut ? 'ep-dlg ep-dlg-out' : 'ep-dlg';
+    R.cerrarAlu = () => { this.setState({ aluOut: true }); clearTimeout(this._ca); this._ca = setTimeout(() => this.setState({ alu: null, aluOut: false }), 240); };
+    R.alu = fila ? {
+      n: fila.n,
+      mon: esMarzo ? 'Monitoreo 1 · diagnóstico de marzo' : segundo ? 'Monitoreo 2 · Set de inicio: Bongo' : 'Monitoreo 2 · Pasos 1 y 2',
+      fecha: esMarzo ? 'aplicado en marzo' : 'aplicado en abril',
+      res: fila.cells.map((c, i) => Object.assign({}, c, { l: R.tCols[i].l, s: R.tCols[i].s, delay: (0.08 + i * 0.05).toFixed(2) + 's' }))
+    } : { n: '', mon: '', fecha: '', res: [] };
+    return R;
+  }
+}
+</script>
+</body>
+</html>

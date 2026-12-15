@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Modal ¡Muy bien!</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+.alf-x{transition:background-color .2s ease}
+.alf-x:hover{background:#EEF2F9}
+.alf-x:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+@keyframes alfCelebrate{0%{opacity:0;transform:translateY(18px) scale(.86) rotate(-2deg)}55%{opacity:1;transform:translateY(-6px) scale(1.04) rotate(1deg)}80%{transform:translateY(2px) scale(.99)}100%{opacity:1;transform:none}}
+@keyframes alfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes alfTitleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.alf-cel-img{animation:alfCelebrate .8s cubic-bezier(.22,1,.36,1) .12s both}
+.alf-cel-float{animation:alfFloat 3.2s ease-in-out 1s infinite}
+.alf-cel-t1{animation:alfTitleIn .5s cubic-bezier(.22,1,.36,1) .05s both}
+.alf-cel-t2{animation:alfTitleIn .5s cubic-bezier(.22,1,.36,1) .18s both}
+@media (prefers-reduced-motion:reduce){.alf-cel-img,.alf-cel-float,.alf-cel-t1,.alf-cel-t2{animation:none}}
+</style>
+</helmet>
+<div role="dialog" aria-modal="true" aria-labelledby="alf-cel-title" style="width: {{ w }}; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 22px 22px 20px 24px; display: flex; flex-direction: column; gap: 12px; font-family: 'Inter', system-ui, sans-serif; box-shadow: 0 24px 64px rgba(11,30,48,.28)">
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+    <h2 id="alf-cel-title" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">
+      <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="2">
+        <span class="{{ ln.cls }}" style="display: block">{{ ln.text }}</span>
+      </sc-for>
+    </h2>
+    <button class="alf-x" aria-label="Cerrar" onClick="{{ close }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin: 0 -6px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <sc-if value="{{ hasBody }}" hint-placeholder-val="{{ false }}">
+    <p class="alf-cel-t2" style="margin: -2px 0 0 0; white-space: pre-line; font-size: 16px; line-height: 22px; color: #5F6B78"><sc-for list="{{ body }}" as="bd" hint-placeholder-count="1"><sc-if value="{{ bd.bold }}" hint-placeholder-val="{{ false }}"><strong style="font-weight: 800; color: #3B4652">{{ bd.text }}</strong></sc-if><sc-if value="{{ bd.plain }}" hint-placeholder-val="{{ true }}"><span>{{ bd.text }}</span></sc-if></sc-for></p>
+  </sc-if>
+  <div class="alf-cel-img" style="display: flex; justify-content: center; padding: 4px 0 8px 0">
+    <img class="alf-cel-float" src="/_blob/af65ad2bea30cf36f5c73fccf866d4f0" alt="Lápices, cuaderno y libro celebrando con confeti" style="width: 100%; max-width: 360px; height: auto; display: block">
+  </div>
+  <div style="display: flex; justify-content: flex-end">
+    <dc-import name="Boton" label="{{ cta }}" variant="primary" icon="{{ ctaIcon }}" onClick="{{ next }}" hint-size="150px,46px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lines":{"editor":null,"default":["¡Muy bien!","¡Seguimos aprendiendo juntos!"]},"body":{"editor":null},"cta":{"editor":"text","default":"Continuar"},"ctaIcon":{"editor":"text","default":"checkCircle"},"wide":{"editor":"boolean","default":false},"onContinue":{"editor":null},"onClose":{"editor":null},"$preview":{"width":420,"height":390}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lines = Array.isArray(this.props.lines) ? this.props.lines : ['¡Muy bien!', '¡Seguimos aprendiendo juntos!'];
+    return {
+      w: this.props.wide ? '540px' : '420px',
+      hasBody: Array.isArray(this.props.body) && this.props.body.length > 0,
+      body: (Array.isArray(this.props.body) ? this.props.body : []).map((b) => ({ text: b.text, bold: !!b.bold, plain: !b.bold })),
+      cta: this.props.cta ?? 'Continuar',
+      ctaIcon: this.props.ctaIcon ?? 'checkCircle',
+      lines: lines.map((text, i) => ({ text, cls: i === 0 ? 'alf-cel-t1' : 'alf-cel-t2' })),
+      close: () => { if (this.props.onClose) this.props.onClose(); },
+      next: () => { if (this.props.onContinue) this.props.onContinue(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

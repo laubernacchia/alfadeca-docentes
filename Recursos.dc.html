@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Recursos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes rcRiseA{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rcRiseB{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rcFade{from{opacity:0}to{opacity:1}}
+@keyframes rcFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes rcPop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes rcPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes rcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.rc-rise{animation:rcRiseA .6s cubic-bezier(.22,1,.36,1) backwards}
+.rc-card{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .2s ease;animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.rc-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(11,58,91,.12);border-color:#DCE3EA}
+.rc-card:focus-visible,.rc-close:focus-visible,.rc-play:focus-visible,.rc-search-btn:focus-visible,.rc-lnk:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.rc-thumb{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.rc-card:hover .rc-thumb{transform:scale(1.04)}
+.rc-playhint{opacity:0;transform:scale(.8);transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1)}
+.rc-card:hover .rc-playhint{opacity:1;transform:none}
+.rc-input{border:1px solid #C9D3DD;transition:border-color .2s ease,box-shadow .2s ease}
+.rc-input:hover{border-color:#5890C8}
+.rc-input:focus-within{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.rc-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:80;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:rcFade .4s ease both}
+.rc-ovl-out{animation:rcFadeOut .28s ease both}
+.rc-vwrap{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:81;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box;pointer-events:none}
+.rc-video{pointer-events:auto;animation:rcPop .5s cubic-bezier(.32,.72,0,1) both}
+.rc-video-out{animation:rcPopOut .26s ease both}
+.rc-close{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.rc-close:hover{transform:rotate(90deg);background:#FFFFFF}
+.rc-bigplay{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.rc-bigplay:hover{transform:scale(1.08)}
+.rc-lnk{color:#004676;font-weight:700;text-decoration:underline;text-underline-offset:3px;background:transparent;border:0;cursor:pointer;font-family:inherit;padding:0}
+.rc-lnk:hover{color:#004676}
+.rc-item>*{height:100%}
+.rc-item{height:100%;animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.rc-tile{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rc-card:hover .rc-tile{transform:scale(1.05)}
+.rc-open:focus-visible,.rc-star:focus-visible,.rc-chip:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.rc-star{transition:background-color .2s ease,transform .2s ease}
+.rc-star:hover{background:#FFF6D6}
+.rc-star:active{transform:scale(.9)}
+.rc-chip{transition:background-color .2s ease,border-color .2s ease}
+.rc-chip:hover{border-color:#5890C8}
+.rc-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-seg{transition:background-color .2s ease,color .2s ease}
+.rc-seg:hover{color:#004676}
+.rc-seg:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.rc-empty-img{animation:rcFloat 4s ease-in-out .6s infinite}
+@media (max-width:860px){.rc-ovl,.rc-vwrap{left:0}}
+@media (prefers-reduced-motion:reduce){.rc-rise,.rc-card,.rc-ovl,.rc-video,.rc-empty-img{animation:none}}
+@property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+.rc-card{position:relative}
+.rc-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);border-color:#DCE3EA}
+.rc-card::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:16px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rc-card:hover::after,.rc-card:focus-visible::after{animation:alfSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.rc-card:active::after{animation:alfSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@keyframes alfSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes alfSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 22px 16px 32px 16px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <div class="rc-rise" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px">
+    <div style="flex: 1 1 360px; max-width: 520px">
+      <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Inicio</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Recursos</span></nav>
+      <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Recursos</h1>
+      <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Videos y documentos aplicables, diseñados para acompañar el trabajo docente día a día.</p>
+    </div>
+    <div style="flex: 0 1 400px; display: flex; flex-direction: column; gap: 6px">
+      <label for="rc-q" style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Buscar</label>
+      <div class="rc-input" style="height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 16px; border-radius: 999px; background: #FFFFFF; box-sizing: border-box">
+        <input id="rc-q" type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Por palabras clave..." style="flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #1F2A37">
+        <button class="rc-search-btn" aria-label="Buscar" onClick="{{ noop }}" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #1F2A37; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rc-rise" style="animation-delay: .06s">
+    <dc-import name="Tabs" tabs="{{ tabs }}" active="{{ tab }}" onChange="{{ setTab }}" hint-size="100%,52px"></dc-import>
+  </div>
+
+  <section class="rc-rise" style="animation-delay: .12s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 18px 14px 18px 14px; box-sizing: border-box">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 14px 0">
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path></svg></span>{{ titulo }} <span style="font-size: 15px; font-weight: 400; color: #5F6B78">({{ count }})</span></h2>
+      </div>
+      <div role="group" aria-label="Filtrar por formato" class="alf-seg">
+        <sc-for list="{{ formatos }}" as="f" hint-placeholder-count="3">
+          <button class="rc-seg" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: {{ f.bg }}; color: {{ f.fg }}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap">{{ f.l }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 16px">
+        <sc-for list="{{ items }}" as="r" hint-placeholder-count="6">
+          <div class="rc-item" style="animation-name: {{ r.anim }}; animation-delay: {{ r.delay }}"><dc-import name="RecursoCard" titulo="{{ r.t }}" desc="{{ r.d }}" tema="{{ r.tema }}" tipo="{{ r.tipo }}" dur="{{ r.dur }}" pags="{{ r.pags }}" img="{{ r.img }}" rec="{{ r.rec }}" recFecha="{{ r.recFecha }}" fav="{{ r.fav }}" onOpen="{{ r.open }}" onFav="{{ r.toggleFav }}" hint-size="100%,380px"></dc-import></div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
+      <div class="rc-rise" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 16px 16px 16px">
+        <img class="rc-empty-img" src="{{ emptyImg }}" alt="" style="width: 236px; height: auto; display: block">
+        <h3 style="margin: 10px 0 0 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">{{ emptyT }}</h3>
+        <p style="margin: 6px 0 0 0; max-width: 460px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ emptyD }}</p>
+        <button class="rc-lnk" onClick="{{ verTodos }}" style="margin-top: 14px; font-size: 16px; min-height: 32px">Explora todos los recursos</button>
+      </div>
+    </sc-if>
+  </section>
+</div>
+
+<sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}">
+  <div class="rc-ovl" onClick="{{ closePdf }}" style="--sb: {{ sb }}"></div>
+  <div class="rc-vwrap" style="--sb: {{ sb }}">
+    <div class="rc-video" role="dialog" aria-modal="true" aria-labelledby="rc-pdf-t" style="width: min(760px, 100%); max-height: 100%; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,.3)">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid #E3E8EF">
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <h2 id="rc-pdf-t" style="margin: 0; font-size: 19px; line-height: 25px; font-weight: 700; color: #004676">{{ pdf.t }}</h2>
+          <span style="font-size: 15px; color: #5F6B78">Documento PDF · {{ pdf.pags }} páginas</span>
+        </div>
+        <button class="rc-close" onClick="{{ closePdf }}" aria-label="Cerrar" style="flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F4F6F8; color: #1F2A37; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div style="flex: 1 1 auto; overflow: auto; background: #F4F6F8; padding: 24px; display: flex; justify-content: center">
+        <div style="width: min(460px, 100%); aspect-ratio: 210 / 297; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 6px; box-shadow: 0 8px 20px rgba(11,58,91,.08); padding: 36px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 20px; font-weight: 700; color: #004676">{{ pdf.t }}</span>
+          <span style="font-size: 15px; line-height: 20px; color: #3B4652">{{ pdf.d }}</span>
+          <span style="height: 8px; border-radius: 4px; background: #EEF1F4; margin-top: 8px"></span>
+          <span style="height: 8px; border-radius: 4px; background: #EEF1F4"></span>
+          <span style="height: 8px; width: 80%; border-radius: 4px; background: #EEF1F4"></span>
+          <span style="height: 90px; border-radius: 8px; background: #EEF2F9; margin-top: 8px"></span>
+          <span style="height: 8px; border-radius: 4px; background: #EEF1F4"></span>
+          <span style="height: 8px; width: 60%; border-radius: 4px; background: #EEF1F4"></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 20px; border-top: 1px solid #E3E8EF">
+        <span style="font-size: 15px; color: #5F6B78">Se ve dentro de la plataforma. También puedes descargarlo para imprimir.</span>
+        <dc-import name="Boton" label="Descargar PDF" variant="primary" icon="download" onClick="{{ noop }}" hint-size="180px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ hasVideo }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="VideoModal" title="{{ video.t }}" poster="{{ video.poster }}" dur="{{ video.dur }}" sbW="{{ sb }}" onClose="{{ closeVideo }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sbW":{"editor":null},"$preview":{"width":1160,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    // Categorías por confirmar con la Fundación. Etiquetas siempre en pastel.
+    const RU = 'Rutinas', LI = 'Libros', BP = 'Buenas prácticas', FA = 'Fundamentos Alfadeca';
+    const TAGC = { [RU]: ['#EEF2F9', '#004676'], [LI]: ['#E6F3E2', '#2F6B2E'], [BP]: ['#FCF6D2', '#8A6D00'], [FA]: ['#FDEEE3', '#A1461F'] };
+    const tagStyle = (l) => ({ l, bg: TAGC[l][0], fg: TAGC[l][1] });
+    // pub: fecha de publicación (lo nuevo primero). rec: fecha de la recomendación de la mentora.
+    const recursos = [
+      { t: 'Contando sílabas', d: 'Una rutina paso a paso que integra todos los sentidos.', cats: [RU, FA], tipo: 'video', img: '/_blob/f5880dc3d9983ec8eb5a6e677b8b3d7a', poster: '/_blob/7f708d4bd35005c99764c87b27696d07', dur: 150, pub: '2026-11-18', rec: '2026-11-20' },
+      { t: 'Sigue la pista', d: 'Estrategias para monitorear y registrar el progreso en el aula.', cats: [RU, BP], tipo: 'video', img: '/_blob/2f9997e3a2a4a3cf66babd7398a5778b', dur: 180, pub: '2026-09-02' },
+      { t: 'Los dictados', d: 'Actividades prácticas para desarrollar la conciencia fonológica.', cats: [RU, BP], tipo: 'video', img: '/_blob/25fa6abefbd6ddc220d7832f021a2448', dur: 210, pub: '2026-08-14', rec: '2026-10-08' },
+      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', cats: [RU, BP], tipo: 'video', img: '/_blob/6bf1aaf446859dd96252359957c74480', dur: 165, pub: '2026-10-21' },
+      { t: 'Sala de clases', d: 'Cómo organizar la sala para trabajar las rutinas de Alfadeca.', cats: [FA], tipo: 'video', img: '/_blob/dc104af90dbe87c06d2accb86a4d4678', dur: 120, pub: '2026-06-30' },
+      { t: 'Leyendo las palabras de alta frecuencia', d: 'Rutina para practicar la lectura de palabras de alta frecuencia.', cats: [RU], tipo: 'video', img: '/_blob/8e8165f6ecba630bdb51d343f5fe8d47', dur: 200, pub: '2026-07-22' },
+      { t: 'Jugar y reenfocar', d: 'Pausas activas para recuperar la atención del curso.', cats: [BP], tipo: 'video', img: '/_blob/78761bb1849e0253032a12f5d4dc37c4', dur: 140, pub: '2026-05-12' },
+      { t: 'Presentación de una letra', d: 'Pasos para presentar una letra nueva con el libro del paso.', cats: [RU, LI], tipo: 'video', img: '/_blob/6d935d17bcd01333fc36ae56b32ae7b2', dur: 190, pub: '2026-11-25', rec: '2026-11-25' },
+      { t: 'Guía de uso del Libro A', d: 'Orientaciones para trabajar los pasos del Libro A en clase y en casa.', cats: [LI, FA], tipo: 'pdf', pags: 12, pub: '2026-11-28' },
+      { t: 'Pauta de rutinas diarias', d: 'Resumen imprimible de las rutinas de lectoescritura de cada día.', cats: [RU], tipo: 'pdf', pags: 4, pub: '2026-10-05' }
+    ];
+    const fmtDate = (iso) => { const [y, m, d] = iso.split('-'); return d + ' ' + ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'][Number(m) - 1] + ', ' + y; };
+    const mmss = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    const favs = st.favs || ['Modelado de lectura', 'Sala de clases'];
+    const CATS = [BP, FA, LI, RU];
+    // Pestañas: Todos, Favoritos y Recomendados por la mentora. Una pestaña sin contenido no se muestra.
+    const TABS = [
+      { k: 'todos', l: 'Todos', list: recursos },
+      { k: 'fav', l: 'Favoritos', list: recursos.filter((r) => favs.indexOf(r.t) >= 0) },
+      { k: 'rec', l: 'Recomendados por la mentora', list: recursos.filter((r) => r.rec) }
+    ].filter((t) => t.k === 'todos' || t.list.length > 0);
+    const tabs = TABS.map((t) => t.l + ' (' + t.list.length + ')');
+    const tabKey = TABS.some((t) => t.k === st.tabKey) ? st.tabKey : 'todos';
+    const tab = TABS.findIndex((t) => t.k === tabKey);
+    const q = st.q || '';
+    const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const fmt = st.fmt || 'todos';
+    const cat = st.cat || 'todas';
+    let list = TABS[tab].list.slice();
+    // Lo nuevo primero: en Recomendados manda la fecha de la recomendación; en el resto, la de publicación.
+    list.sort((x, y) => ((tabKey === 'rec' ? y.rec : y.pub) > (tabKey === 'rec' ? x.rec : x.pub) ? 1 : -1));
+    if (fmt !== 'todos') list = list.filter((r) => r.tipo === fmt);
+    if (q.trim()) list = list.filter((r) => norm(r.t).indexOf(norm(q.trim())) >= 0);
+    const wave = st.wave || 0;
+    const anim = wave % 2 ? 'rcRiseB' : 'rcRiseA';
+    const searching = !!q.trim();
+    const v = st.video != null ? recursos[st.video] : null;
+    const pd = st.pdf != null ? recursos[st.pdf] : null;
+    return {
+      tabs,
+      tab,
+      setTab: (i) => this.setState({ tabKey: TABS[i] ? TABS[i].k : 'todos', wave: wave + 1 }),
+      q,
+      setQ: (e) => this.setState({ q: e && e.target ? e.target.value : '', wave: wave + 1 }),
+      noop: () => {},
+      titulo: searching ? 'Resultados para “' + q.trim() + '”' : (tabKey === 'todos' ? 'Todos los recursos' : tabKey === 'fav' ? 'Mis favoritos' : 'Recomendados por tu mentora'),
+      ordenTxt: tabKey === 'rec' ? 'Las recomendaciones quedan guardadas aquí. Lo más nuevo aparece primero.' : tabKey === 'fav' ? 'Marca con la estrella los recursos que quieras tener a mano. Lo más nuevo aparece primero.' : 'Lo más nuevo aparece primero.',
+      cats: [['todas', 'Todas']].concat(CATS.map((c) => [c, c])).map(([k, l]) => ({ l, on: cat === k ? 'true' : 'false', bg: cat === k ? '#004676' : '#FFFFFF', fg: cat === k ? '#FFFFFF' : '#1F2A37', bd: cat === k ? '#004676' : '#C9D3DD', pick: () => this.setState({ cat: k, wave: wave + 1 }) })),
+      formatos: [['todos', 'Todos'], ['video', 'Videos'], ['pdf', 'PDF']].map(([k, l]) => ({ l, on: fmt === k ? 'true' : 'false', bg: fmt === k ? '#FFFFFF' : 'transparent', fg: fmt === k ? '#004676' : '#5F6B78', pick: () => this.setState({ fmt: k, wave: wave + 1 }) })),
+      count: list.length,
+      hasItems: list.length > 0,
+      noItems: list.length === 0,
+      items: list.map((r, i) => ({
+        t: r.t, d: r.d, img: r.img || '',
+        isVideo: r.tipo === 'video', isPdf: r.tipo === 'pdf',
+        fmt: r.tipo === 'video' ? mmss(r.dur) + ' min' : r.pags + ' págs.',
+        rec: !!r.rec, recFecha: r.rec ? fmtDate(r.rec) : '', tema: r.cats[0], tipo: r.tipo, dur: r.dur || 0, pags: r.pags || 0, fav: favs.indexOf(r.t) >= 0,
+        favOn: favs.indexOf(r.t) >= 0 ? 'true' : 'false', starFill: favs.indexOf(r.t) >= 0 ? '#FFCD00' : 'none', starFg: favs.indexOf(r.t) >= 0 ? '#B98A00' : '#5F6B78',
+        favAria: favs.indexOf(r.t) >= 0 ? 'Quitar de favoritos: ' + r.t : 'Agregar a favoritos: ' + r.t,
+        toggleFav: (v) => this.setState({ favs: v ? favs.concat(r.t) : favs.filter((x) => x !== r.t) }),
+        aria: (r.tipo === 'video' ? 'Ver video: ' : 'Abrir PDF: ') + r.t,
+        tags: r.cats.map(tagStyle),
+        anim,
+        delay: (0.05 + i * 0.05).toFixed(2) + 's',
+        open: () => this.setState(r.tipo === 'video' ? { video: recursos.indexOf(r) } : { pdf: recursos.indexOf(r) })
+      })),
+      emptyImg: searching || tabKey !== 'rec' ? '/_blob/4d5c7ef173229bdb594d245bc6dfa482' : '/_blob/e9513d673627c6f861210f0705286538',
+      emptyT: searching ? '¡No encontramos resultados!' : (tabKey === 'rec' ? 'No recibiste recomendaciones' : 'Aún no hay recursos aquí'),
+      emptyD: searching ? 'No encontramos recursos que coincidan con tu búsqueda. Prueba con otra palabra o explora todos los recursos disponibles.'
+        : (tabKey === 'rec' ? 'Tu mentora todavía no te ha recomendado recursos. Mientras tanto, puedes explorar todos los recursos y descubrir nuevas ideas para tus clases.' : 'Pronto encontrarás recursos en esta categoría. Mientras tanto, explora todos los recursos disponibles.'),
+      verTodos: () => this.setState({ q: '', tabKey: 'todos', fmt: 'todos', cat: 'todas', wave: wave + 1 }),
+      hasPdf: !!pd, pdf: pd ? { t: pd.t, d: pd.d, pags: pd.pags } : { t: '', d: '', pags: 0 }, closePdf: () => this.setState({ pdf: null }),
+
+      sb: this.props.sbW || '280px',
+      hasVideo: !!v,
+      video: v ? { t: v.t, poster: v.poster || v.img, dur: v.dur } : { t: '', poster: '', dur: 0 },
+      closeVideo: () => this.setState({ video: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

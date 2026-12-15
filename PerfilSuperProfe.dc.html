@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Perfil Súper Profe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}.rc-eq>*{height:100%}
+</style>
+<style>
+body{margin:0}
+@keyframes spRise{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+@keyframes spFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes spDrawerIn{from{transform:translateX(104%)}to{transform:none}}
+@keyframes spDrawerOut{from{transform:none}to{transform:translateX(104%)}}
+@keyframes spPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes spPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes spGlow{0%,100%{border-color:#E3E8EF;box-shadow:0 0 0 0 rgba(124,196,154,0)}50%{border-color:#A9D9BC;box-shadow:0 0 0 3px rgba(124,196,154,.14)}}
+@keyframes spDest{0%,100%{border-color:#DCE3EA;box-shadow:0 0 0 0 rgba(124,196,154,0)}50%{border-color:#7CC49A;box-shadow:0 0 0 4px rgba(124,196,154,.18)}}
+.sp-rise.sp-dest{animation:spRise .6s cubic-bezier(.22,1,.36,1) backwards,spDest 1.8s ease-in-out .5s 3}
+.sp-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .2s ease}
+.sp-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.08);border-color:#DCE3EA}
+.sp-card:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.sp-card-arrow{position:absolute;right:10px;bottom:10px;width:22px;height:22px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.sp-card:hover .sp-card-arrow{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.sp-hl{border-color:#7CC49A !important;box-shadow:0 0 0 4px rgba(124,196,154,.18)}
+#sp-ultimo{transition:border-color .3s ease,box-shadow .3s ease}
+.sp-st{position:relative;display:flex;align-items:flex-start;gap:14px;min-height:104px;box-sizing:border-box;padding:16px 18px;background:#FFFFFF;border:1px solid #DCE3EA;border-radius:16px;font-family:inherit;color:#1F2A37;text-align:left;transition:border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+.sp-st-btn{cursor:pointer;padding-right:52px}
+.sp-st-btn:hover{border-color:#5890C8;box-shadow:0 8px 18px rgba(11,58,91,.10);transform:translateY(-2px)}
+.sp-st-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.sp-st-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.sp-st-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sp-st-l{font-size:15px;line-height:20px;color:#3B4652}
+.sp-st-b{font-size:24px;line-height:30px;font-weight:800;color:#1F2A37}
+.sp-st-sub{font-size:15px;line-height:20px}
+.sp-st-arr{position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .3s ease,background-color .2s ease,color .2s ease}
+.sp-st-btn:hover .sp-st-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.sp-stat-link{transition:border-color .3s ease}
+.sp-stat-link:hover{border-color:#7CC49A !important}
+@keyframes spChipPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes spConfeti{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),105vh,0) rotate(var(--rot))}}
+@keyframes spTab{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sp-rise{animation:spRise .6s cubic-bezier(.22,1,.36,1) backwards}
+.sp-row{animation:spTab .45s cubic-bezier(.22,1,.36,1) backwards}
+.sp-new{border:1px solid #E3E8EF;background:#FFFFFF;animation:spTab .45s cubic-bezier(.22,1,.36,1) backwards,spGlow 2.4s ease-in-out .4s 2}
+.sp-new .sp-chip{animation:spChipPop .5s cubic-bezier(.22,1,.36,1) .5s backwards}
+@keyframes spRing{from{stroke-dashoffset:var(--off)}to{stroke-dashoffset:0}}
+.sp-ring{animation:spRing 1.1s cubic-bezier(.22,1,.36,1) .3s backwards}
+@keyframes spSeg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sp-seg{transform-origin:left center;animation:spSeg .8s cubic-bezier(.22,1,.36,1) .35s backwards}
+.sp-acc{display:grid;transition:grid-template-rows .5s cubic-bezier(.32,.72,0,1),opacity .35s ease}
+.sp-toggle{transition:background-color .2s ease}
+.sp-toggle:hover{background:#E6F5EC}
+.sp-toggle:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.sp-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#4B5563;font-weight:600;transition:color .2s ease,border-color .25s ease,background-color .2s ease}
+.sp-tab:hover{color:#004676;background:#EEF2F9}
+.sp-tab-on,.sp-tab-on:hover{color:#004676;border-bottom-color:#004676;font-weight:700;background:transparent}
+.sp-lnk{color:#004676;font-weight:700;text-decoration:underline;text-underline-offset:3px;background:transparent;border:0;cursor:pointer;font-family:inherit;padding:0 12px;border-radius:999px;transition:background-color .2s ease}
+.sp-lnk:hover{background:#EEF2F9}
+.sp-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:80;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:spFade .4s ease both}
+.sp-ovl-out{animation:spFadeOut .3s ease both}
+.sp-drawer{position:fixed;top:56px;right:0;bottom:0;z-index:81;width:min(460px,100%);background:#FFFFFF;border-radius:24px 0 0 24px;box-shadow:-18px 0 48px rgba(11,30,48,.18);overflow:hidden;animation:spDrawerIn .6s cubic-bezier(.32,.72,0,1) both}
+.sp-drawer-out{animation:spDrawerOut .34s cubic-bezier(.4,0,1,1) both}
+.sp-track{display:flex;width:200%;height:100%;transition:transform .55s cubic-bezier(.32,.72,0,1)}
+.sp-pane{width:50%;height:100%;overflow-y:auto;box-sizing:border-box}
+.sp-item{transition:background-color .2s ease,padding-left .3s cubic-bezier(.22,1,.36,1)}
+.sp-item:hover{background:#EEF2F9;padding-left:14px}
+.sp-item:hover .sp-item-arrow{transform:translateX(3px);opacity:1}
+.sp-item-arrow{opacity:.5;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.sp-x{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.sp-x:hover{transform:rotate(90deg);background:#EEF2F9}
+.sp-back{transition:background-color .2s ease,transform .2s ease}
+.sp-back:hover{background:#EEF2F9;transform:translateX(-2px)}
+.sp-card{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .2s ease}
+.sp-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,58,91,.10);border-color:#DCE3EA}
+.sp-thumb{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.sp-card:hover .sp-thumb{transform:scale(1.04)}
+.sp-arrow{position:absolute;right:10px;bottom:10px;width:22px;height:22px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.sp-card:hover .sp-arrow{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.sp-cwrap{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none}
+.sp-cdlg{pointer-events:auto;animation:spPop .55s cubic-bezier(.32,.72,0,1) .2s both}
+.sp-cdlg-out{animation:spPopOut .26s ease both}
+.sp-covl{position:fixed;inset:0;z-index:89;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:spFade .4s ease both}
+.sp-confeti{position:absolute;top:-24px;opacity:0;animation-name:spConfeti;animation-timing-function:cubic-bezier(.25,.6,.45,1);animation-fill-mode:forwards}
+.sp-tab:focus-visible,.sp-lnk:focus-visible,.sp-item:focus-visible,.sp-x:focus-visible,.sp-back:focus-visible,.sp-card:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+@media (max-width:860px){.sp-ovl{left:0}}
+@media (prefers-reduced-motion:reduce){.sp-rise,.sp-row,.sp-new,.sp-drawer,.sp-ovl,.sp-cdlg,.sp-confeti{animation:none}.sp-track{transition:none}}
+@property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+.sp-card{position:relative}
+.sp-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);border-color:#DCE3EA}
+.sp-card::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:16px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.sp-card:hover::after,.sp-card:focus-visible::after{animation:alfSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.sp-card:active::after{animation:alfSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@keyframes alfSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes alfSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+.act-play{transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.act-card:hover .act-play{transform:translate(-50%,-50%) scale(1.1)}
+.act-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act-tile{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.act-card:hover .act-tile{transform:scale(1.05)}
+.alf-pill{height:36px;padding:0 14px;border:1px solid #C9D3DD;border-radius:18px;background:#FFFFFF;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.alf-pill:hover{border-color:#5890C8}
+.alf-pill-on,.alf-pill-on:hover{background:#004676;border-color:#004676;color:#FFFFFF}
+.alf-pill:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 28px; padding: 12px 6px 48px 6px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <div class="sp-rise">
+    <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Inicio</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Perfil Súper Profe</span></nav>
+    <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Perfil Súper Profe</h1>
+    <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Acompaña tu crecimiento con el apoyo de tus mentores.</p>
+  </div>
+
+  <div class="sp-rise" style="animation-delay: .06s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+      <sc-if value="{{ s.fija }}" hint-placeholder-val="{{ true }}">
+        <div class="{{ s.cls }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}">
+          <span class="sp-st-ico" aria-hidden="true" style="background: {{ s.icoBg }}; color: {{ s.icoFg }}">
+            <sc-if value="{{ s.iClock }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if>
+            <sc-if value="{{ s.iChat }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8.5 10.5l2.2 2.2 4.5-4.5"></path></svg></sc-if>
+            <sc-if value="{{ s.iCal }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"></rect><path d="M8 3.5v4M16 3.5v4M4 10h16"></path></svg></sc-if>
+          </span>
+          <span class="sp-st-txt"><span class="sp-st-l">{{ s.l }}</span><strong class="sp-st-b">{{ s.b }}{{ s.r }}</strong><span class="sp-st-sub" style="color: {{ s.subFg }}">{{ s.sub }}</span></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s.click }}" hint-placeholder-val="{{ false }}">
+        <button class="sp-st sp-st-btn" onClick="{{ s.go }}" aria-label="{{ s.aria }}">
+          <span class="sp-st-ico" aria-hidden="true" style="background: {{ s.icoBg }}; color: {{ s.icoFg }}">
+            <sc-if value="{{ s.iClock }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></sc-if>
+            <sc-if value="{{ s.iChat }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8.5 10.5l2.2 2.2 4.5-4.5"></path></svg></sc-if>
+            <sc-if value="{{ s.iCal }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"></rect><path d="M8 3.5v4M16 3.5v4M4 10h16"></path></svg></sc-if>
+          </span>
+          <span class="sp-st-txt"><span class="sp-st-l">{{ s.l }}</span><strong class="sp-st-b">{{ s.b }}{{ s.r }}</strong><span class="sp-st-sub" style="color: {{ s.subFg }}">{{ s.sub }}</span></span>
+          <span class="sp-st-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        </button>
+      </sc-if>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+    <section id="sp-ultimo" class="{{ ultCls }}" style="animation-delay: .12s; flex: 1 1 340px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 24px 24px 24px 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+        <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l3-3 2 1.5 3-2.5 4 4-6 6"></path><path d="M3 11l5 5 2-2"></path><path d="M11 18l1.5 1.5"></path></svg></span>Último acompañamiento</h2>
+        <button class="sp-lnk" onClick="{{ openLista }}" aria-label="Ver todos los monitoreos" style="display: inline-flex; align-items: center; gap: 4px; font-size: 16px; min-height: 30px">Ver todos<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      </div>
+      <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Revisa el feedback de tu mentor, basado en el último acompañamiento.</p>
+      <div style="display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; padding-bottom: 18px; border-bottom: 1px solid #EEF1F4">
+        <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">LA</span>
+        <span style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 19px">
+          <span style="font-size: 16px; font-weight: 700; color: #1F2A37">{{ ultimo.mentor }}</span>
+          <span style="font-size: 15px; color: #5F6B78">Mentor · Acompañamiento del&nbsp;{{ ultimo.fecha }}</span>
+        </span>
+      </div>
+      <div style="margin-top: 16px">
+        <dc-import name="MonitoreoDetalle" data="{{ ultimo }}" hint-size="100%,420px"></dc-import>
+      </div>
+    </section>
+
+    <section class="sp-rise" style="animation-delay: .18s; flex: 1.2 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 24px 24px 24px 24px">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"></circle><path d="M8.5 8.8 6 3h4l2 4M15.5 8.8 18 3h-4l-2 4"></path></svg></span>Perfil Súper Profe</h2>
+      <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Visualiza tu avance en las prácticas docentes promovidas por Alfadeca.</p>
+      <div role="tablist" aria-label="Prácticas" class="alf-seg" style="margin-top: 16px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+          <button role="tab" aria-selected="{{ t.sel }}" class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.l }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ isClave }}" hint-placeholder-val="{{ true }}">
+        <div class="sp-row" style="display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin-top: 20px">
+          <dc-import name="DonutResumen" items="{{ resumen.items }}" hint-size="100%,124px"></dc-import>
+          <span style="font-size: 15px; line-height: 20px; font-weight: 600; color: #5F6B78">{{ resumen.titulo }}</span>
+        </div>
+
+        <sc-if value="{{ hayNuevo }}" hint-placeholder-val="{{ false }}">
+          <div class="sp-new" style="margin-top: 12px; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px">
+            <span style="flex: 1 1 auto; font-size: 16px; line-height: 21px; color: #1F2A37">{{ nuevo }}</span>
+            <span aria-hidden="true" style="flex: 0 0 auto; display: inline-flex; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9A55"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9A55"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9A55"></span></span>
+            <span class="sp-chip" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #DDF1E4; color: #1E6A43; font-size: 15px; font-weight: 700">Nuevo logro</span>
+          </div>
+        </sc-if>
+
+        <h3 class="sp-row" style="animation-delay: .1s; margin: 18px 0 4px 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">Para seguir avanzando</h3>
+        <ul style="list-style: none; margin: 0; padding: 0">
+          <sc-for list="{{ porTrabajar }}" as="p" hint-placeholder-count="4">
+            <li class="sp-row" style="animation-delay: {{ p.delay }}; display: flex; align-items: center; gap: 12px; padding: 13px 2px; border-bottom: 1px solid #EEF1F4">
+              <span style="flex: 1 1 auto; font-size: 16px; line-height: 21px; color: #1F2A37">{{ p.t }}</span>
+              <span role="img" aria-label="{{ p.aria }}" style="flex: 0 0 auto; display: inline-flex; gap: 4px">
+                <sc-for list="{{ p.dots }}" as="dt" hint-placeholder-count="3"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ dt.bg }}; box-shadow: {{ dt.ring }}"></span></sc-for>
+              </span>
+              <span style="flex: 0 0 auto; min-width: 104px; box-sizing: border-box; display: inline-flex; justify-content: center; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 14px; font-weight: 700; white-space: nowrap">{{ p.estado }}</span>
+            </li>
+          </sc-for>
+        </ul>
+
+
+        <button class="sp-toggle" aria-expanded="{{ logExp }}" onClick="{{ toggleLog }}" style="width: 100%; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 0; border-radius: 10px; background: #F3FBF6; font-family: inherit; text-align: left; cursor: pointer">
+          <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #1E6A43"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7CC49A"></circle><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ logLabel }}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E6A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition: transform .45s cubic-bezier(.32,.72,0,1); transform: {{ logChev }}"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div class="sp-acc" style="grid-template-rows: {{ logRows }}; opacity: {{ logOp }}">
+          <div style="overflow: hidden; min-height: 0">
+            <ul style="list-style: none; margin: 0; padding: 4px 0 0 0">
+              <sc-for list="{{ logradas }}" as="p" hint-placeholder-count="6">
+                <li style="display: flex; align-items: center; gap: 12px; padding: 9px 2px 9px 12px; border-bottom: 1px solid #EEF1F4">
+                  <span style="flex: 1 1 auto; font-size: 15px; line-height: 20px; color: #3B4652">{{ p.t }}</span>
+                  <span aria-hidden="true" style="flex: 0 0 auto; display: inline-flex; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9A55"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9A55"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #1F9A55"></span></span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isAvanzadas }}" hint-placeholder-val="{{ false }}">
+        <div class="sp-row" style="margin-top: 14px; padding: 28px 16px; border: 1.5px dashed #C9D3DD; border-radius: 10px; text-align: center; color: #5F6B78; font-size: 16px">Las prácticas avanzadas se desbloquean al lograr todas las prácticas clave. [Contenido por definir]</div>
+      </sc-if>
+    </section>
+  </div>
+
+  <section class="sp-rise" style="animation-delay: .24s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 24px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 8.5v7l5.5-3.5z"></path></svg></span>Recursos recomendados</h2>
+      <button class="sp-lnk" onClick="{{ verRecursos }}" aria-label="Ver todos los recursos" style="display: inline-flex; align-items: center; gap: 4px; font-size: 16px; min-height: 30px">Ver todas<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+    <div class="rc-eq" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin-top: 18px">
+      <sc-for list="{{ actividades }}" as="ac" hint-placeholder-count="2">
+        <dc-import name="RecursoCard" titulo="{{ ac.t }}" desc="{{ ac.d }}" tema="{{ ac.cat }}" tipo="video" dur="{{ ac.dur }}" img="{{ ac.img }}" rec="{{ false }}" onOpen="{{ ac.open }}" hint-size="100%,380px"></dc-import>
+      </sc-for>
+    </div>
+  </section>
+</div>
+
+<sc-if value="{{ hasDrawer }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls }}" aria-hidden="true" onClick="{{ closeDrawer }}" style="--sb: {{ sb }}"></div>
+  <aside class="{{ drawerCls }}" role="dialog" aria-modal="true" aria-label="Monitoreos" style="font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+    <div class="sp-track" style="transform: {{ trackX }}">
+      <div class="sp-pane" aria-hidden="{{ listaHidden }}" style="padding: 24px 22px 28px 22px">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FDE7E7; color: #C0353F; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg></span>Monitoreos</h2>
+          <button class="sp-x" aria-label="Cerrar" onClick="{{ closeDrawer }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin: -4px -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Busca y revisa el feedback que te han dejado tus mentores a través del tiempo.</p>
+        <div style="position: relative; z-index: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px">
+          <dc-import name="DateField" label="Fecha desde" value="{{ desde }}" today="2026-05-20" onChange="{{ setDesde }}" hint-size="100%,76px"></dc-import>
+          <dc-import name="DateField" label="Fecha hasta" value="{{ hasta }}" today="2026-05-20" onChange="{{ setHasta }}" hint-size="100%,76px"></dc-import>
+        </div>
+        <sc-if value="{{ filtrado }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; justify-content: flex-end; margin-top: 8px"><button class="sp-lnk" onClick="{{ limpiar }}" style="font-size: 15px; min-height: 28px">Limpiar fechas</button></div>
+        </sc-if>
+        <ul style="list-style: none; margin: 18px 0 0 0; padding: 0">
+          <sc-for list="{{ lista }}" as="m" hint-placeholder-count="5">
+            <li class="sp-row" style="animation-delay: {{ m.delay }}; border-bottom: 1px solid #DCE3EA">
+              <button class="sp-item" onClick="{{ m.open }}" aria-label="{{ m.aria }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 6px; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; border-radius: 8px">
+                <span style="display: flex; flex-direction: column">
+                  <span style="font-size: 15px; color: #5F6B78">Acompañamiento ·&nbsp;{{ m.mentor }}</span>
+                  <span style="font-size: 20px; font-weight: 700; color: #004676">{{ m.fecha }}</span>
+                </span>
+                <svg class="sp-item-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004676" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+              </button>
+            </li>
+          </sc-for>
+        </ul>
+        <sc-if value="{{ vacia }}" hint-placeholder-val="{{ false }}">
+          <p class="sp-row" style="margin: 24px 0 0 0; text-align: center; font-size: 16px; color: #5F6B78">No hay monitoreos entre esas fechas.</p>
+        </sc-if>
+      </div>
+      <div class="sp-pane" aria-hidden="{{ detalleHidden }}" style="padding: 24px 22px 28px 22px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <span style="display: flex; align-items: center; gap: 6px">
+            <button class="sp-back" aria-label="Volver a la lista de monitoreos" onClick="{{ volverLista }}" style="width: 38px; height: 38px; margin-left: -8px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button>
+            <span style="display: flex; flex-direction: column"><span style="font-size: 15px; color: #5F6B78">Acompañamiento ·&nbsp;{{ sel.mentor }}</span><span style="font-size: 23px; line-height: 28px; font-weight: 500">{{ sel.fecha }}</span></span>
+          </span>
+          <button class="sp-x" aria-label="Cerrar" onClick="{{ closeDrawer }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 18px">
+            <dc-import name="MonitoreoDetalle" data="{{ sel }}" hint-size="100%,420px"></dc-import>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ hasVideo }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="VideoModal" title="{{ video.t }}" poster="{{ video.poster }}" dur="{{ video.dur }}" sbW="{{ sb }}" onClose="{{ closeVideo }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+
+<sc-if value="{{ hasLogro }}" hint-placeholder-val="{{ false }}">
+  <div class="sp-covl" aria-hidden="true" onClick="{{ cerrarLogro }}"></div>
+  <div class="sp-cwrap">
+    <div class="{{ logroCls }}" style="width: 540px; max-width: 100%">
+      <dc-import name="ModalCelebracion" wide="{{ true }}" lines="{{ logroLines }}" body="{{ logroBody }}" cta="Seguir avanzando" ctaIcon="medal" onContinue="{{ cerrarLogro }}" onClose="{{ cerrarLogro }}" hint-size="540px,560px"></dc-import>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 95; pointer-events: none; overflow: hidden">
+    <sc-for list="{{ confeti }}" as="cf" hint-placeholder-count="0">
+      <span class="sp-confeti" style="left: {{ cf.left }}; width: {{ cf.w }}; height: {{ cf.h }}; background: {{ cf.color }}; border-radius: {{ cf.r }}; animation-delay: {{ cf.delay }}; animation-duration: {{ cf.dur }}; --dx: {{ cf.dx }}; --rot: {{ cf.rot }}"></span>
+    </sc-for>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sbW":{"editor":null},"celebrar":{"editor":"boolean","default":true},"onCelebrado":{"editor":null},"onRecursos":{"editor":null},"destacar":{"editor":"boolean","default":false},"destacarN":{"editor":null},"visitaSol":{"editor":null},"onVisita":{"editor":null},"$preview":{"width":1160,"height":1100}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this.props.destacar) this._s = setTimeout(() => { const el = typeof document !== 'undefined' && document.getElementById('sp-ultimo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 380);
+  }
+  componentWillUnmount() { clearTimeout(this._d); clearTimeout(this._l); clearTimeout(this._s); }
+  renderVals() {
+    const st = this.state || {};
+    const PRACTICA_NUEVA = 'Aprendizaje y desarrollo de los/las estudiantes';
+    const practicasBase = [
+      [PRACTICA_NUEVA, 3], ['Conocimiento disciplinar, didáctico y del currículum escolar', 3], ['Planificación de la enseñanza', 3], ['Planificación de la evaluación', 3],
+      ['Ambiente respetuoso y organizado', 3], ['Desarrollo personal y social', 3], ['Estrategias de enseñanza para el logro de aprendizajes profundos', 2],
+      ['Estrategias para el desarrollo de habilidades del pensamiento', 2], ['Evaluación y retroalimentación para el aprendizaje', 1], ['Aprendizaje profesional continuo', 0]
+    ];
+    const estado = (n) => n >= 3 ? { estado: 'Logrado', bg: '#DDF1E4', fg: '#1E6A43' } : n >= 1 ? { estado: 'En proceso', bg: '#FFF4C2', fg: '#7A5A00' } : { estado: 'Pendiente', bg: '#FCE4E8', fg: '#B3283C' };
+    const logrados = practicasBase.filter(([, n]) => n >= 3).length;
+    const monitoreos = [
+      { fecha: '14 May, 2026', iso: '2026-05-14', mentor: 'Leandro Ávila', tip: 'Escribe en el aire para que las letras aparezcan en la forma correcta y redonda para los estudiantes.', fortalezas: ['Modela para apoyar la corrección de errores', 'Fomenta la participación', 'Refuerzo positivo'], metas: ['Cerrar el Libro A a fines de mayo (Paso 5)', 'Apoyar a los 7 estudiantes que aún están en los Pasos 1 y 2'], comentario: 'Los estudiantes están teniendo un gran progreso. Es bueno ver cómo fueron avanzando en todo este proceso junto a ti como docente.' },
+      { fecha: '23 Abr, 2026', iso: '2026-04-23', mentor: 'Leandro Ávila', tip: 'Señala cada palabra mientras la lees en voz alta.', fortalezas: ['Fomenta la participación', 'Modela la lectura en voz alta'], metas: ['Aplicar el Monitoreo 2 (Pasos 1 y 2)', 'Registrar cada clase el mismo día'], comentario: 'El curso avanza bien en el Paso 2. Conviene reforzar las palabras de alta frecuencia con quienes van más lento.' },
+      { fecha: '9 Abr, 2026', iso: '2026-04-09', mentor: 'Leandro Ávila', tip: 'Mantén el libro abierto en la página del día para que todos sigan la lectura.', fortalezas: ['Organiza los tiempos de la clase', 'Fomenta la participación'], metas: ['Incluir un momento de juego con la letra del día', 'Cerrar la clase preguntando qué aprendieron'], comentario: 'Buen comienzo del Libro A. El curso responde bien a la rutina; ahora el foco es el cierre de cada clase.' },
+      { fecha: '12 Mar, 2026', iso: '2026-03-12', mentor: 'Leandro Ávila', tip: 'Usa gestos para acompañar el sonido de cada vocal.', fortalezas: ['Ambiente respetuoso en la sala', 'Refuerzo positivo'], metas: ['Aplicar el monitoreo de línea base (vocales)', 'Planificar los días del Paso 1'], comentario: 'Primer acompañamiento del año. Acordamos aplicar la línea base de vocales a todo el curso.' },
+      { fecha: '20 Nov, 2025', iso: '2025-11-20', mentor: 'Leandro Ávila', tip: 'Celebra los avances individuales frente al curso.', fortalezas: ['Fomenta la participación', 'Modela la lectura en voz alta'], metas: ['Preparar el cierre de año con el Decatest'], comentario: 'Gran trabajo este año. El curso llegó con buena base al cierre.' },
+      { fecha: '23 Oct, 2025', iso: '2025-10-23', mentor: 'Leandro Ávila', tip: 'Repite la consigna de la actividad antes de comenzar.', fortalezas: ['Refuerzo positivo'], metas: ['Conocer la plataforma Alfadeca', 'Revisar las rutinas del Libro A'], comentario: 'Bienvenida al programa. Revisamos juntas las rutinas principales.' }
+    ];
+    const desde = st.desde || '';
+    const hasta = st.hasta || '';
+    const filtrada = monitoreos.filter((m) => (!desde || m.iso >= desde) && (!hasta || m.iso <= hasta));
+    const drawer = !!st.drawer;
+    const sel = st.sel != null ? monitoreos[st.sel] : null;
+    const shown = st.lastSel != null ? monitoreos[st.lastSel] : null;
+    const tab = st.tab || 'clave';
+    const celebrando = this.props.celebrar !== false && !st.logroCerrado;
+    const confeti = this._conf || (this._conf = Array.from({ length: 90 }, (_, k) => {
+      const colors = ['#E0455F', '#004676', '#5890C8', '#F7BD14', '#F5901F', '#EEF2F9'];
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const strip = Math.random() < 0.6;
+      return { left: rnd(0, 100).toFixed(1) + '%', w: (strip ? rnd(6, 9) : rnd(7, 10)).toFixed(0) + 'px', h: (strip ? rnd(12, 18) : rnd(7, 10)).toFixed(0) + 'px', r: strip ? '2px' : '50%', color: colors[k % colors.length], delay: (0.3 + rnd(0, 0.8)).toFixed(2) + 's', dur: rnd(2.4, 3.8).toFixed(2) + 's', dx: rnd(-120, 120).toFixed(0) + 'px', rot: rnd(-720, 720).toFixed(0) + 'deg' };
+    }));
+    const recursos = [
+      { t: 'Gimnasia de dedos', d: 'Ejercicios simples, prácticos y entretenidos para preparar las manos de los estudiantes.', img: '/_blob/176fe6419de2ab1261a818b64fa8dd22', dur: 130 },
+      { t: 'Toma correcta del lápiz', d: 'Orientaciones prácticas para enseñar y reforzar el correcto agarre del lápiz.', img: '/_blob/c24fb1091ae91f5fa80d2694b17236b8', dur: 110 },
+      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', img: '/_blob/6bf1aaf446859dd96252359957c74480', dur: 165 }
+    ];
+    const v = st.video != null ? recursos[st.video] : null;
+    const resaltar = !!st.logroCerrado;
+    return {
+      sb: this.props.sbW || '280px',
+      stats: [
+        { l: 'Tiempo en Alfadeca', b: '7 meses', r: '', sub: 'Desde el 20 Oct, 2025', ico: 'clock' },
+        { l: 'Último acompañamiento', b: monitoreos[0].fecha, r: '', sub: 'Feedback de ' + monitoreos[0].mentor, ico: 'chat' },
+        { l: 'Próximo acompañamiento', b: '28 May, 2026', r: '', ico: 'cal', sub: this.props.visitaSol ? 'Cambio de fecha solicitado' : 'Jueves · 10:00 con Leandro Ávila', subFg: this.props.visitaSol ? '#8A6D00' : '#5F6B78', aria: 'Próximo acompañamiento, 28 May, 2026. Ver detalle o solicitar cambio de fecha', go: () => { if (this.props.onVisita) this.props.onVisita(); } }
+      ].map((d) => Object.assign({ subFg: '#5F6B78' }, d, {
+        fija: !d.go, click: !!d.go,
+        iClock: d.ico === 'clock', iChat: d.ico === 'chat', iCal: d.ico === 'cal',
+        icoBg: d.ico === 'clock' ? '#EEEAF8' : d.ico === 'chat' ? '#E6F3E2' : '#EEF2F9', icoFg: d.ico === 'clock' ? '#5B3FA0' : d.ico === 'chat' ? '#2F6B2E' : '#004676',
+        cls: 'sp-st' + (d.l === 'Último acompañamiento' ? ' sp-stat-link' : ''),
+        enter: () => { if (d.l === 'Último acompañamiento') this.setState({ hlMon: true }); },
+        leave: () => { if (d.l === 'Último acompañamiento') this.setState({ hlMon: false }); }
+      })),
+      ultCls: (this.props.destacar ? 'sp-rise sp-dest' : 'sp-rise') + (st.hlMon ? ' sp-hl' : ''),
+      ultimo: monitoreos[0],
+      tabs: [['clave', 'Prácticas clave · 1 a 10'], ['avanzadas', 'Prácticas avanzadas · 11 a 20']].map(([k, l]) => ({ l, sel: k === tab ? 'true' : 'false', cls: k === tab ? 'alf-pill alf-pill-on' : 'alf-pill', pick: () => this.setState({ tab: k }) })),
+      isClave: tab === 'clave',
+      isAvanzadas: tab === 'avanzadas',
+      resumen: {
+        logradas: logrados,
+        proceso: practicasBase.filter(([, n]) => n >= 1 && n < 3).length,
+        pendientes: practicasBase.filter(([, n]) => n === 0).length,
+        titulo: logrados >= 10 ? '¡Completaste el nivel de Prácticas clave!' : 'Te faltan ' + (10 - logrados) + ' prácticas para completar el nivel de Prácticas clave',
+        items: (() => { const P = practicasBase.filter(([, n]) => n >= 1 && n < 3).length, N = practicasBase.filter(([, n]) => n === 0).length; return [{ n: logrados, l: logrados === 1 ? 'lograda' : 'logradas', c: '#1F9A55' }, { n: P, l: 'en proceso', c: '#F7BD14' }, { n: N, l: N === 1 ? 'pendiente' : 'pendientes', c: '#E0455F' }]; })()
+      },
+      ring: { dash: (2 * Math.PI * 34 * logrados / 10).toFixed(1) + ' ' + (2 * Math.PI * 34).toFixed(1), full: (2 * Math.PI * 34 * logrados / 10).toFixed(1) },
+      porTrabajar: practicasBase.filter(([, n]) => n < 3).sort((a, b) => b[1] - a[1]).map(([t, n], i) => Object.assign({
+        t, delay: (0.14 + i * 0.05).toFixed(2) + 's',
+        aria: n + ' de 3 niveles logrados',
+        dots: [0, 1, 2].map((k) => ({ bg: k < n ? '#F0CF6B' : '#FFFFFF', ring: k < n ? 'none' : 'inset 0 0 0 1.5px #C9D3DD' }))
+      }, estado(n))),
+      hayNuevo: resaltar,
+      nuevo: PRACTICA_NUEVA,
+      logradas: practicasBase.filter(([t, n]) => n >= 3 && !(resaltar && t === PRACTICA_NUEVA)).map(([t]) => ({ t })),
+      logLabel: (st.logOpen ? 'Ocultar ' : 'Ver ') + (resaltar ? (logrados - 1) + ' prácticas logradas anteriormente' : logrados + ' prácticas logradas'),
+      logExp: st.logOpen ? 'true' : 'false',
+      logRows: st.logOpen ? '1fr' : '0fr',
+      logOp: st.logOpen ? 1 : 0,
+      logChev: st.logOpen ? 'rotate(180deg)' : 'none',
+      toggleLog: () => this.setState({ logOpen: !st.logOpen }),
+      actividades: recursos.map((r, i) => ({ t: r.t, d: r.d, img: r.img, dur: r.dur, durTxt: Math.floor(r.dur / 60) + ':' + String(r.dur % 60).padStart(2, '0'), cat: ['Motricidad fina', 'Escritura', 'Lectoescritura'][i] || 'Recurso', aria: 'Ver recurso: ' + r.t, open: () => this.setState({ video: i }) })),
+      verRecursos: () => { if (this.props.onRecursos) this.props.onRecursos(); },
+      hasVideo: !!v,
+      video: v ? { t: v.t, poster: v.img, dur: v.dur } : { t: '', poster: '', dur: 0 },
+      closeVideo: () => this.setState({ video: null }),
+
+      hasDrawer: drawer,
+      ovlCls: st.drawerOut ? 'sp-ovl sp-ovl-out' : 'sp-ovl',
+      drawerCls: st.drawerOut ? 'sp-drawer sp-drawer-out' : 'sp-drawer',
+      trackX: sel ? 'translateX(-50%)' : 'translateX(0)',
+      listaHidden: sel ? 'true' : 'false',
+      detalleHidden: sel ? 'false' : 'true',
+      openLista: () => { clearTimeout(this._d); this.setState({ drawer: true, drawerOut: false, sel: null }); },
+      closeDrawer: () => { this.setState({ drawerOut: true }); clearTimeout(this._d); this._d = setTimeout(() => this.setState({ drawer: false, drawerOut: false, sel: null, lastSel: null }), 340); },
+      volverLista: () => this.setState({ sel: null }),
+      desde, hasta,
+      setDesde: (x) => this.setState({ desde: x }),
+      setHasta: (x) => this.setState({ hasta: x }),
+      filtrado: !!(desde || hasta),
+      limpiar: () => this.setState({ desde: '', hasta: '' }),
+      vacia: filtrada.length === 0,
+      lista: filtrada.map((m, i) => ({ fecha: m.fecha, mentor: m.mentor, aria: 'Ver monitoreo del ' + m.fecha, delay: (0.25 + i * 0.06).toFixed(2) + 's', open: () => this.setState({ sel: monitoreos.indexOf(m), lastSel: monitoreos.indexOf(m) }) })),
+      hasSel: !!shown,
+      sel: shown || { fecha: '', mentor: '', tip: '', fortalezas: [], metas: [], comentario: '' },
+
+      hasLogro: celebrando,
+      logroCls: st.logroOut ? 'sp-cdlg sp-cdlg-out' : 'sp-cdlg',
+      logroLines: ['¡Felicitaciones!', '¡Sumaste un nuevo logro!'],
+      logroBody: [{ text: 'Alcanzaste una nueva habilidad:\n' }, { text: PRACTICA_NUEVA + '.', bold: true }, { text: '\n¡Tu compromiso con el aprendizaje y la enseñanza merece celebrarse!' }],
+      confeti,
+      cerrarLogro: () => {
+        this.setState({ logroOut: true });
+        clearTimeout(this._l);
+        this._l = setTimeout(() => { this.setState({ logroCerrado: true, logroOut: false }); if (this.props.onCelebrado) this.props.onCelebrado(); }, 260);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+.sb-nav{--ease:cubic-bezier(.32,.72,0,1)}
+.sb-item{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:44px;padding:0 10px 0 6px;border-radius:12px;text-decoration:none;color:#3B4652;font-size:16px;font-weight:500;transition:color .25s ease}
+.sb-item:hover{color:#004676}
+.sb-item:focus-visible,.sb-toggle:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.sb-tile{flex:0 0 auto;width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#004676;background:transparent;transition:background-color .3s ease,color .3s ease,transform .35s var(--ease)}
+.sb-item:hover .sb-tile{background:#EEF2F9}
+.sb-item:active .sb-tile{transform:scale(.92)}
+.sb-on,.sb-on:hover{color:#004676;font-weight:700}
+.sb-on .sb-tile,.sb-on:hover .sb-tile{background:#004676;color:#FFFFFF}
+.sb-item .ic-f{display:none}
+.sb-on .ic-o{display:none}
+.sb-on .ic-f{display:block;animation:sbIcon .45s var(--ease)}
+@keyframes sbIcon{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.sb-sub{display:flex;align-items:center;gap:10px;height:40px;margin:4px 0 2px 22px;padding:0 12px 0 14px;border-left:2px solid rgba(0,70,118,.2);border-radius:0 10px 10px 0;color:#3B4652;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.sb-sub:hover{background:#EEF2F9;color:#004676}
+.sb-sub:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.sb-sub-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+.sb-sub-on,.sb-sub-on:hover{color:#004676;font-weight:700;background:#EEF2F9}
+.sb-blue .sb-sub{color:#DCE7F2;border-left-color:rgba(255,255,255,.3)}
+.sb-blue .sb-sub:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
+.sb-blue .sb-sub-on,.sb-blue .sb-sub-on:hover{background:rgba(255,255,255,.16);color:#FFFFFF}
+.sb-label{white-space:nowrap;transition:opacity .3s ease .12s,transform .45s var(--ease) .05s}
+.sb-col .sb-label{opacity:0;transform:translateX(-8px);transition:opacity .15s ease,transform .25s ease;pointer-events:none}
+.sb-ind{position:absolute;left:0;right:0;height:44px;border-radius:12px;background:#EEF2F9;transition:top .5s var(--ease),opacity .25s ease,width .5s var(--ease);pointer-events:none}
+.sb-col .sb-ind{right:auto;width:44px}
+.sb-ind-off{opacity:0}
+.sb-logo{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding-left:6px;transition:opacity .35s ease,transform .5s var(--ease)}
+.sb-col .sb-logo-l{opacity:0;transform:translateX(-10px)}
+.sb-logo-s{opacity:0;transform:scale(.8)}
+.sb-col .sb-logo-s{opacity:1;transform:none}
+.sb-toggle{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#5F6B78;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s ease,color .2s ease}
+.sb-toggle:hover{background:#EEF2F9;color:#004676}
+.sb-foot{transition:opacity .3s ease}
+.sb-col .sb-foot{opacity:0}
+.sb-blue .sb-item{color:#FFFFFF}
+.sb-blue .sb-item:hover{color:#FFFFFF}
+.sb-blue .sb-tile{color:#FFFFFF}
+.sb-blue .sb-item:hover .sb-tile{background:rgba(255,255,255,.16)}
+.sb-blue .sb-ind{background:rgba(255,255,255,.16)}
+.sb-blue .sb-on,.sb-blue .sb-on:hover{color:#FFFFFF}
+.sb-blue .sb-on .sb-tile,.sb-blue .sb-on:hover .sb-tile{background:#FFFFFF;color:#004676}
+.sb-blue .sb-toggle{color:#DCE7F2}
+.sb-blue .sb-toggle:hover{background:rgba(255,255,255,.16);color:#FFFFFF}
+.sb-blue .sb-item:focus-visible,.sb-blue .sb-toggle:focus-visible,.sb-blue .sb-try:focus-visible{outline-color:#FFCD00}
+.sb-blue .sb-logo img,.sb-blue .sb-foot img{filter:brightness(0) invert(1)}
+.sb-try{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;border:1px dashed currentColor;border-radius:10px;background:transparent;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#5F6B78}
+.sb-blue .sb-try{color:#DCE7F2}
+.sb-try:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.sb-col .sb-try,.sb-col .sb-try-grp{display:none}
+.sb-try-grp{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px dashed #C9D3DD;border-radius:8px}
+.sb-blue .sb-try-grp{border-color:rgba(255,255,255,.45)}
+.sb-try-l{font-size:15px;font-weight:700;color:#5F6B78}
+.sb-blue .sb-try-l{color:#DCE7F2}
+.sb-fnt{height:28px;padding:0 9px;border:1px solid currentColor;border-radius:6px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.sb-fnt:focus-visible{outline:2px solid #FFCD00;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sb-ind,.sb-label,.sb-logo,.sb-tile{transition:none}.sb-on .ic-f{animation:none}}
+</style>
+</helmet>
+<nav aria-label="Menú principal" class="{{ navCls }}" style="position: relative; height: 100vh; min-height: 560px; box-sizing: border-box; display: flex; flex-direction: column; padding: 16px 20px 18px 20px; background: {{ navBg }}; font-family: 'Inter', system-ui, sans-serif; color: #004676; overflow: hidden">
+  <div style="position: relative; height: 76px; display: flex; align-items: center; justify-content: flex-end">
+    <span class="sb-logo sb-logo-l" aria-hidden="{{ expHidden }}"><img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 196px; height: auto; display: block"></span>
+    <span class="sb-logo sb-logo-s" aria-hidden="{{ colHidden }}"><img src="/_blob/bd1621cbe975e03c89f37f5609fc433c" alt="" style="height: 46px; width: auto; display: block"></span>
+  </div>
+  <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
+    <button class="sb-toggle" aria-label="Contraer menú" aria-expanded="true" onClick="{{ toggle }}" style="margin: 8px 0 0 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5v15"></path><path d="M15.5 10l-2 2 2 2"></path></svg></button>
+  </sc-if>
+  <sc-if value="{{ collapsedOn }}" hint-placeholder-val="{{ false }}">
+    <button class="sb-toggle" aria-label="Expandir menú" aria-expanded="false" onClick="{{ toggle }}" style="margin: 8px 0 0 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5v15"></path><path d="M13.5 10l2 2-2 2"></path></svg></button>
+  </sc-if>
+
+  <ul style="position: relative; list-style: none; margin: 18px 0 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+    <li aria-hidden="true" class="{{ indCls }}" style="top: {{ indTop }}"></li>
+    <sc-for list="{{ items }}" as="item" hint-placeholder-count="5">
+      <li>
+        <a href="#" class="{{ item.cls }}" aria-current="{{ item.current }}" aria-label="{{ item.label }}" title="{{ item.tip }}" onClick="{{ item.pick }}">
+          <span class="sb-tile" aria-hidden="true">
+            <sc-if value="{{ item.isHome }}" hint-placeholder-val="{{ false }}"><svg class="ic-o" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5h-6v5.5H5.5A1.5 1.5 0 0 1 4 19z"></path></svg><svg class="ic-f" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M11.1 3.3a1.4 1.4 0 0 1 1.8 0l7.6 5.9c.3.3.5.7.5 1.1V19a2 2 0 0 1-2 2H15.5v-5.2c0-.5-.4-.8-.8-.8H9.3c-.4 0-.8.3-.8.8V21H5a2 2 0 0 1-2-2v-8.7c0-.4.2-.8.5-1.1z"></path></svg></sc-if>
+            <sc-if value="{{ item.isBook }}" hint-placeholder-val="{{ false }}"><svg class="ic-o" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg><svg class="ic-f" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2.2 5.2c0-.4.3-.7.7-.7h5.6a4.2 4.2 0 0 1 2.7 1v15.1a3.4 3.4 0 0 0-1.8-.5H2.9a.7.7 0 0 1-.7-.7z"></path><path d="M21.8 5.2c0-.4-.3-.7-.7-.7h-5.6a4.2 4.2 0 0 0-2.7 1v15.1a3.4 3.4 0 0 1 1.8-.5h6.5a.7.7 0 0 0 .7-.7z"></path></svg></sc-if>
+            <sc-if value="{{ item.isChart }}" hint-placeholder-val="{{ false }}"><svg class="ic-o" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="4" height="8" rx="1.2"></rect><rect x="10" y="8" width="4" height="12" rx="1.2"></rect><rect x="16" y="4" width="4" height="16" rx="1.2"></rect></svg><svg class="ic-f" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="11.5" width="5" height="9" rx="1.5"></rect><rect x="9.5" y="7.5" width="5" height="13" rx="1.5"></rect><rect x="15.5" y="3.5" width="5" height="17" rx="1.5"></rect></svg></sc-if>
+            <sc-if value="{{ item.isUser }}" hint-placeholder-val="{{ false }}"><svg class="ic-o" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.2 7.5 21l4.5-2.5 4.5 2.5-1.5-7.8"></path></svg><svg class="ic-f" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="5.8"></circle><path d="M8.6 14.2 7 21.6a.6.6 0 0 0 .9.6l4.1-2.3 4.1 2.3a.6.6 0 0 0 .9-.6l-1.6-7.4A7.3 7.3 0 0 1 12 15a7.3 7.3 0 0 1-3.4-.8z"></path></svg></sc-if>
+            <sc-if value="{{ item.isBookmark }}" hint-placeholder-val="{{ false }}"><svg class="ic-o" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15.5l-7-4-7 4V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg><svg class="ic-f" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 2.8h11A2.2 2.2 0 0 1 19.7 5v15.5a.8.8 0 0 1-1.2.7L12 17.5l-6.5 3.7a.8.8 0 0 1-1.2-.7V5a2.2 2.2 0 0 1 2.2-2.2z"></path></svg></sc-if>
+          </span>
+          <span class="sb-label">{{ item.label }}</span>
+        </a>
+        <sc-if value="{{ item.hasSub }}" hint-placeholder-val="{{ false }}">
+          <a href="#" class="{{ item.subCls }}" aria-current="{{ item.subCurrent }}" onClick="{{ item.subPick }}"><span class="sb-sub-dot" aria-hidden="true"></span>Iniciar monitoreo</a>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ul>
+
+  <div style="flex: 1 1 auto"></div>
+
+  <ul style="position: relative; list-style: none; margin: 0; padding: 0">
+    <li aria-hidden="true" class="{{ indCls2 }}" style="top: 0"></li>
+    <li>
+      <a href="#" class="{{ about.cls }}" aria-current="{{ about.current }}" aria-label="Acerca de Alfadeca" title="{{ about.tip }}" onClick="{{ about.pick }}">
+        <span class="sb-tile" aria-hidden="true"><svg class="ic-o" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5M12 7.8v.01"></path></svg><svg class="ic-f" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 1 0 18.4 9.2 9.2 0 0 1 0-18.4zM11 10.5h2v6.5h-2zM11 6.8h2v2h-2z"></path></svg></span>
+        <span class="sb-label">Acerca de Alfadeca</span>
+      </a>
+    </li>
+  </ul>
+  <div style="height: 1px; background: {{ divBg }}; margin: 14px 0 14px 0"></div>
+  <div class="sb-foot" style="padding: 0 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><img src="/_blob/8a760ed83a596095c0ded927a5f24c32" alt="Fundación Rassmuss" style="width: 128px; height: auto; display: block; align-self: center"></div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["inicio","avance","evaluaciones","perfil","recursos","acerca"],"default":"evaluaciones"},"collapsed":{"editor":"boolean","default":false},"azul":{"editor":"boolean","default":true},"onAzul":{"editor":null},"onToggle":{"editor":null},"onNavigate":{"editor":null},"$preview":{"width":280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const active = this.props.active || 'evaluaciones';
+    const controlled = !!this.props.onToggle;
+    const azul = this.props.onAzul ? !!this.props.azul : (st.azul ?? !!this.props.azul);
+    const collapsed = controlled ? !!this.props.collapsed : (st.collapsed ?? !!this.props.collapsed);
+    const defs = [
+      { id: 'inicio', label: 'Inicio', icon: 'home' },
+      { id: 'avance', label: 'Avance de Pasos', icon: 'book' },
+      { id: 'evaluaciones', label: 'Evaluaciones y Progreso', icon: 'chart' },
+      { id: 'perfil', label: 'Perfil Súper Profe', icon: 'user' },
+      { id: 'recursos', label: 'Recursos', icon: 'bookmark' }
+    ];
+    const idx = defs.findIndex((d) => d.id === active);
+    const go = (id) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onNavigate) this.props.onNavigate(id); };
+    return {
+      navCls: 'sb-nav' + (collapsed ? ' sb-col' : '') + (azul ? ' sb-blue' : ''),
+      navBg: azul ? '#004676' : '#FFFFFF', divBg: azul ? 'rgba(255,255,255,.2)' : '#EEF1F4',
+      otroMenu: azul ? 'blanco' : 'azul',
+      cambiarMenu: () => { if (this.props.onAzul) this.props.onAzul(!azul); else this.setState({ azul: !azul }); },
+      expanded: !collapsed,
+      collapsedOn: collapsed,
+      expHidden: collapsed ? 'true' : 'false',
+      colHidden: collapsed ? 'false' : 'true',
+      toggle: () => { if (controlled) this.props.onToggle(!collapsed); else this.setState({ collapsed: !collapsed }); },
+      indCls: 'sb-ind' + (idx < 0 ? ' sb-ind-off' : ''),
+      indTop: (Math.max(0, idx) * 50) + 'px',
+      indCls2: 'sb-ind' + (active === 'acerca' ? '' : ' sb-ind-off'),
+      items: defs.map((d) => ({
+        label: d.label,
+        tip: collapsed ? d.label : '',
+        cls: 'sb-item' + (d.id === active ? ' sb-on' : ''),
+        current: d.id === active ? 'page' : 'false',
+        isHome: d.icon === 'home', isBook: d.icon === 'book', isChart: d.icon === 'chart', isUser: d.icon === 'user', isBookmark: d.icon === 'bookmark',
+        pick: go(d.id),
+        hasSub: d.id === 'evaluaciones' && active === 'evaluaciones' && !collapsed,
+        subCls: 'sb-sub' + (this.props.sub === 'monitoreo' ? ' sb-sub-on' : ''), subCurrent: this.props.sub === 'monitoreo' ? 'page' : 'false',
+        subPick: go('monitoreo')
+      })),
+      about: { cls: 'sb-item' + (active === 'acerca' ? ' sb-on' : ''), current: active === 'acerca' ? 'page' : 'false', tip: collapsed ? 'Acerca de Alfadeca' : '', pick: go('acerca') }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Avance de Pasos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}.rc-eq>*{height:100%}
+</style>
+<style>
+body{margin:0}
+@keyframes apRiseA{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes apRiseB{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes apFade{from{opacity:0}to{opacity:1}}
+@keyframes apFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes apPop{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes apPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes apLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes apNode{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes apToast{from{opacity:0;transform:translate(-50%,20px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes apPulse{0%{box-shadow:0 0 0 0 rgba(79,179,230,.55)}100%{box-shadow:0 0 0 12px rgba(79,179,230,0)}}
+@keyframes apSpark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(15deg)}}
+.ap-rise{animation:apRiseA .6s cubic-bezier(.22,1,.36,1) backwards}
+.ap-line{transform-origin:left center;animation:apLine .6s cubic-bezier(.22,1,.36,1) backwards}
+.ap-node{animation:apNode .5s cubic-bezier(.22,1,.36,1) backwards;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.ap-day{transition:background-color .2s ease}
+.ap-day:hover{background:#EEF2F9}
+.ap-day:hover .ap-node{transform:scale(1.1)}
+.ap-today{animation:apNode .5s cubic-bezier(.22,1,.36,1) backwards,apPulse 1.8s ease-out 1s infinite}
+.ap-card{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .2s ease}
+.ap-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,58,91,.10);border-color:#DCE3EA}
+.ap-thumb{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ap-card:hover .ap-thumb{transform:scale(1.04)}
+.ap-arrow{position:absolute;right:10px;bottom:10px;width:22px;height:22px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.ap-card:hover .ap-arrow{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.ap-pill{border:1px solid #C9D3DD;background:#FFFFFF;color:#1F2A37;transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.ap-pill:hover{border-color:#5890C8}
+.ap-pill-on,.ap-pill-on:hover{background:#004676;border-color:#004676;color:#FFFFFF;box-shadow:0 4px 12px rgba(11,58,91,.25)}
+.ap-page{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.ap-page:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,58,91,.10)}
+.ap-page:hover .ap-zoomhint{opacity:1;transform:none}
+.ap-zoomhint{opacity:0;transform:scale(.85);transition:opacity .25s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.ap-ta{border:1px solid #C9D3DD;transition:border-color .2s ease,box-shadow .2s ease}
+.ap-ta:hover{border-color:#5890C8}
+.ap-ta:focus{outline:none;border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.ap-ta::placeholder{color:#8A94A1;font-style:italic}
+.ap-lnk{color:#004676;font-weight:700;background:transparent;border:0;cursor:pointer;font-family:inherit;padding:0 12px;border-radius:999px;transition:background-color .2s ease}
+.ap-lnk:hover{background:#EEF2F9}
+.ap-crumb{color:#004676;background:transparent;border:0;padding:0;font-family:inherit;cursor:pointer;font-weight:600}
+.ap-crumb:hover{text-decoration:underline}
+.ap-day:focus-visible,.ap-card:focus-visible,.ap-pill:focus-visible,.ap-page:focus-visible,.ap-lnk:focus-visible,.ap-crumb:focus-visible,.ap-zbtn:focus-visible,.ap-x:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.pv-page{width:100%;max-width:900px;aspect-ratio:8.5/11;margin:0 auto;background:#FFFFFF;box-shadow:0 10px 30px rgba(11,30,48,.18);container-type:inline-size;box-sizing:border-box;padding:4.2cqw 4.6cqw;display:flex;flex-direction:column;font-family:'Inter',system-ui,sans-serif;color:#1F2A37;overflow:hidden}
+.pv-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:2cqw;border-bottom:.25cqw solid #004676}
+.pv-t{margin:3cqw 0 0 0;font-size:5cqw;line-height:1.2;font-weight:800;color:#004676}
+.pv-st{margin:1cqw 0 0 0;font-size:2.7cqw;line-height:1.35;color:#3B4652}
+.pv-sec{margin:3.4cqw 0 1.4cqw 0;font-size:2.4cqw;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5F6B78}
+.pv-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.pv-box{border-radius:1.4cqw;padding:2cqw 2.2cqw;font-size:2.5cqw;line-height:1.4}
+.pv-box b{display:block;margin-bottom:.8cqw;font-size:2.6cqw}
+.pv-mom{border-radius:1.4cqw;overflow:hidden;margin-top:1.4cqw;border:.15cqw solid #E3E8EF}
+.pv-mom-h{padding:1.3cqw 2.2cqw;font-size:2.8cqw;font-weight:800}
+.pv-mom dl{margin:0;padding:1.6cqw 2.2cqw;display:grid;grid-template-columns:19cqw minmax(0,1fr);gap:1cqw 2.4cqw;font-size:2.5cqw;line-height:1.4}
+.pv-mom dt{margin:0;font-weight:700;color:#5F6B78}.pv-mom dd{margin:0}
+.pv-foot{margin-top:auto;padding-top:1.6cqw;border-top:.15cqw solid #E3E8EF;display:flex;justify-content:space-between;gap:2cqw;font-size:2.2cqw;color:#5F6B78}
+.pv-scroll{flex:1 1 auto;overflow-y:auto;background:#E4E8ED;padding:16px;border-radius:16px}
+.ap-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:80;background:rgba(15,23,42,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:apFade .35s ease both}
+.ap-ovl-out{animation:apFadeOut .26s ease both}
+.ap-wrap{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:81;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none}
+.ap-dlg{pointer-events:auto;animation:apPop .5s cubic-bezier(.32,.72,0,1) both}
+.ap-dlg-out{animation:apPopOut .24s ease both}
+.ap-x{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.ap-x:hover{transform:rotate(90deg);background:#EEF2F9}
+.ap-zbtn{transition:background-color .2s ease}
+.ap-zbtn:hover{background:#EEF2F9}
+@keyframes apConfeti{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),105vh,0) rotate(var(--rot))}}
+.ap-confeti{position:absolute;top:-24px;opacity:0;animation-name:apConfeti;animation-timing-function:cubic-bezier(.25,.6,.45,1);animation-fill-mode:forwards}
+.ap-toast{animation:apToast .45s cubic-bezier(.32,.72,0,1) both}
+.ap-spark{animation:apSpark 1.4s ease-in-out .3s 2}
+@media (max-width:860px){.ap-ovl,.ap-wrap{left:0}}
+@media (prefers-reduced-motion:reduce){.ap-confeti{display:none}.ap-rise,.ap-line,.ap-node,.ap-today,.ap-ovl,.ap-dlg,.ap-toast,.ap-spark{animation:none}}
+@property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+.ap-card{position:relative}
+.ap-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);border-color:#DCE3EA}
+.ap-card::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:16px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ap-card:hover::after,.ap-card:focus-visible::after{animation:alfSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.ap-card:active::after{animation:alfSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@keyframes alfSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes alfSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+.av-span{grid-column:span 2}
+@media (max-width:700px){.av-span{grid-column:auto}}
+.act-play{transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.act-card:hover .act-play{transform:translate(-50%,-50%) scale(1.1)}
+.act-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ap-panel{padding:18px 20px;border:1px solid #DCE3EA;border-radius:14px;background:#FFFFFF}
+.ap-dlink{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:15px;font-weight:700;color:#004676;text-decoration:underline;text-underline-offset:3px}
+.ap-day:hover .ap-dlink{color:#003457}
+.act-tile{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.act-card:hover .act-tile{transform:scale(1.05)}
+.ap-dli *{white-space:normal !important;text-align:center}
+@media (max-width:480px){.ap-dli .ap-day{padding-left:0 !important;padding-right:0 !important}}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ap-soon2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:stretch}
+.ap-soon2>*{height:100%}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #1F2A37; padding: 12px 6px 40px 6px">
+
+  <sc-if value="{{ isResumen }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div class="ap-rise" style="position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div>
+          <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Avance de Pasos</span></nav>
+          <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Avance de Pasos</h1>
+          <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Revisa qué corresponde trabajar hoy y registra el avance del curso.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <div style="width: 180px"><dc-import name="Select" label="Curso" value="{{ curso }}" options="{{ cursos }}" onChange="{{ setCurso }}" hint-size="100%,76px"></dc-import></div>
+          <div style="width: 270px"><dc-import name="Select" label="Periodo" value="{{ periodo }}" options="{{ periodos }}" onChange="{{ setPeriodo }}" hint-size="100%,76px"></dc-import></div>
+        </div>
+      </div>
+
+
+      <section class="ap-rise" style="animation-delay: .06s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 16px 22px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 24px">
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Progreso y planificación</span>
+            <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ pasoNom }}</strong><span style="font-size: 16px; color: #5F6B78">{{ pasoDe }}</span></span>
+            <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; line-height: 20px">
+              <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ ritmo.bg }}; color: {{ ritmo.fg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ ritmo.dot }}"></span>{{ ritmo.l }}</span>
+              <span style="color: #3B4652">Esperado a esta fecha: <strong style="font-weight: 700; color: #1F2A37">Paso&nbsp;{{ espNom }}</strong></span><sc-if value="{{ alertaMentora }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FFF1DC; color: #8A4A00; font-size: 15px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg>Se avisó a tu mentora del desfase</span></sc-if>
+            </div>
+            <div style="margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; line-height: 20px">
+              <span style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-weight: 700; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg>Semana 3 · 18 al 21 May, 2026</span>
+              <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-weight: 700; white-space: nowrap">{{ libro.l }}</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: flex-end; gap: 10px">
+            <sc-if value="{{ hoyPendiente }}" hint-placeholder-val="{{ true }}">
+              <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+                <dc-import name="Boton" label="Registrar clase de hoy" variant="primary" icon="checkCircle" onClick="{{ askRegistrar }}" hint-size="220px,46px"></dc-import>
+                <span style="max-width: 260px; text-align: right; font-size: 15px; line-height: 20px; color: #3B4652">Marca el Día&nbsp;{{ diaHoy }} como enseñado y libera su contenido en la app de casa.</span>
+              </span>
+            </sc-if>
+            <sc-if value="{{ hoyHecho }}" hint-placeholder-val="{{ false }}">
+              <span class="ap-rise" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 23px; background: #DDF1E4; color: #1E6A43; font-size: 16px; font-weight: 700">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                Clase de hoy registrada
+              </span>
+            </sc-if>
+
+          </div>
+        </div>
+        <div class="ap-panel" style="margin-top: 24px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
+          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Planificación del Paso&nbsp;{{ pasoNom }}</strong><span style="max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Elige un día para ver o preparar su clase.</span></span></span>
+          <dc-import name="Boton" label="Planifica tu clase" variant="primary" icon="pencil" onClick="{{ planificarHoy }}" hint-size="200px,46px"></dc-import>
+        </div>
+        <ol aria-label="Días del paso" style="margin: 14px auto 0 auto; padding: 0; list-style: none; max-width: 760px; display: flex">
+          <sc-for list="{{ dias }}" as="d" hint-placeholder-count="4">
+            <li class="ap-dli" style="flex: 1 1 0; min-width: 0; position: relative">
+              <sc-if value="{{ d.notFirst }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 52px; right: 50%; width: 100%; height: 3px; background: #DCE1E6; overflow: hidden"><span class="ap-line" style="animation-delay: {{ d.lineDelay }}; display: block; height: 100%; background: {{ d.line }}"></span></span></sc-if>
+              <button class="ap-day" onClick="{{ d.open }}" aria-label="{{ d.aria }}" style="position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 4px 10px 4px; border: 0; border-radius: 14px; background: transparent; font-family: inherit; cursor: pointer">
+                <span style="height: 24px; display: flex; align-items: center"><sc-if value="{{ d.isHoy }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 700">Clase de hoy</span></sc-if></span>
+                <span class="{{ d.nodeCls }}" style="animation-delay: {{ d.delay }}; width: 34px; height: 34px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{ d.bg }}; color: #FFFFFF; border: 3px solid {{ d.border }}">
+                  <sc-if value="{{ d.isDone }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                  <sc-if value="{{ d.isHoy }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 5 3 3H7l3-3z"></path><path d="M12 12v8"></path></svg></sc-if>
+                  <sc-if value="{{ d.isPend }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: #C7CDD3"></span></sc-if>
+                </span>
+                <span style="font-size: 16px; font-weight: 700; color: #1F2A37">Día&nbsp;{{ d.n }}</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 600; color: {{ d.tagFg }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{ d.tagDot }}"></span>{{ d.tag }}</span>
+                <span class="ap-dlink">{{ d.cta }}</span>
+              </button>
+            </li>
+          </sc-for>
+        </ol>
+        </div>
+        <div class="ap-panel" style="margin-top: 16px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 4px">
+          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Avance del año</strong><span style="max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">¿Tu curso va más adelantado que lo registrado? Actualiza el paso en el que están.</span></span></span>
+          <dc-import name="Boton" label="Actualizar avance de pasos" variant="primary" icon="pencil" onClick="{{ openUp }}" hint-size="270px,46px"></dc-import>
+        </div>
+        <dc-import name="PaceTracker" curso="{{ cursoId }}" actual="{{ pasoActual }}" esperado="{{ pasoEsperado }}" embebido="{{ embebido }}" monitoreos="{{ marcas }}" monActual="{{ monActual }}" hint-size="100%,200px"></dc-import>
+        </div>
+      </section>
+
+
+      <section class="ap-rise" style="animation-delay: .18s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 8.5v7l5.5-3.5z"></path></svg></span>Recursos recomendados</h2>
+          <button class="ap-lnk" onClick="{{ verRecursos }}" style="font-size: 16px; min-height: 32px; text-decoration: underline; text-underline-offset: 3px">Ver todos los recursos</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin-top: 16px" class="rc-eq">
+          <sc-for list="{{ actividades }}" as="ac" hint-placeholder-count="2">
+            <dc-import name="RecursoCard" titulo="{{ ac.t }}" desc="{{ ac.d }}" tema="{{ ac.cat }}" tipo="video" dur="{{ ac.dur }}" img="{{ ac.img }}" rec="{{ false }}" onOpen="{{ ac.open }}" hint-size="100%,380px"></dc-import>
+          </sc-for>
+        </div>
+      </section>
+
+      <div class="ap-rise ap-soon2" style="animation-delay: .24s">
+        <dc-import name="BannerCTA" emoji="🤝" iconBg="#EEF2F9" title="Grupos de apoyo" text="Crea grupos de apoyo y trabaja las habilidades que tus estudiantes necesitan reforzar." badge="Próximamente" hint-size="100%,96px"></dc-import>
+        <dc-import name="BannerCTA" emoji="🎯" iconBg="#EEF2F9" title="Priorización" text="Define qué estudiantes apoyar primero según sus resultados y su avance." badge="Próximamente" hint-size="100%,96px"></dc-import>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDia }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div class="ap-rise">
+          <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0">
+            <span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><button class="ap-crumb" onClick="{{ volver }}" style="font-size: 14px">Avance de Pasos</button><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Planificación</span>
+          </nav>
+        <div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 14px">
+          <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Planificación Paso&nbsp;{{ pasoNom }}</h1>
+          <sc-if value="{{ guardada }}" hint-placeholder-val="{{ true }}"><dc-import name="Boton" label="Descargar planificación" variant="primary" icon="download" onClick="{{ descargarPlan }}" hint-size="240px,46px"></dc-import></sc-if>
+        </div>
+      </div>
+
+      <div class="ap-rise" style="animation-delay: .05s; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px">
+      <div role="tablist" aria-label="Días del paso" class="alf-seg">
+        <sc-for list="{{ pills }}" as="pl" hint-placeholder-count="4">
+          <button role="tab" aria-selected="{{ pl.sel }}" class="{{ pl.cls }}" onClick="{{ pl.pick }}" style="display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border-radius: 16px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">
+            <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ pl.dot }}; box-shadow: {{ pl.dotRing }}"></span>{{ pl.l }}
+          </button>
+        </sc-for>
+      </div>
+          <dc-import name="Boton" label="Volver a Avance de Pasos" variant="text" icon="arrowLeft" onClick="{{ volver }}" hint-size="260px,46px"></dc-import>
+      </div>
+      <p class="ap-rise" style="animation-delay: .07s; margin: -4px 0 0 0; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; color: #3B4652"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>{{ dia.fecha }}</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+        <section class="ap-rise" style="animation-name: {{ diaAnim }}; animation-delay: .1s; flex: 1 1 280px; max-width: 420px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 18px 18px 20px 18px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span>Páginas del libro</h2>
+            <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-size: 15px; font-weight: 700">{{ libro.l }}</span>
+          </div>
+          <p style="margin: 4px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">{{ pagsTxt }}</p>
+          <div style="margin-top: 12px"><dc-import name="Boton" label="Ver guía completa" variant="outline" icon="search" onClick="{{ descargarGuia }}" hint-size="200px,46px"></dc-import></div>
+          <ul aria-label="Páginas de esta clase" style="list-style: none; margin: 16px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px">
+          <sc-for list="{{ paginas }}" as="pg" hint-placeholder-count="3">
+            <li style="display: flex; flex-direction: column; gap: 6px">
+              <button class="ap-page" onClick="{{ pg.open }}" aria-label="{{ pg.aria }}" style="position: relative; width: 100%; aspect-ratio: 600 / 767; display: block; border: 1px solid #DCE3EA; border-radius: 8px; background: #FFFFFF; font-family: inherit; text-align: left; cursor: zoom-in; padding: 0; overflow: hidden">
+                <sc-if value="{{ pg.real }}" hint-placeholder-val="{{ true }}">
+                  <span aria-hidden="true" style="position: absolute; inset: 0; display: block; background-image: {{ pg.bg }}; background-size: 300% 400%; background-position: {{ pg.pos }}; background-repeat: no-repeat; pointer-events: none"></span>
+                </sc-if>
+                <sc-if value="{{ pg.mock }}" hint-placeholder-val="{{ false }}">
+                  <span aria-hidden="true" style="position: absolute; inset: 0; display: block; overflow: hidden; pointer-events: none"><dc-import name="PaginaLibro" n="{{ pg.n }}" paso="{{ pasoNom }}" libro="{{ libro.l }}" banda="{{ libro.fg }}" letra="{{ letraLibro }}" hint-size="100%,140px"></dc-import></span>
+                </sc-if>
+                <span class="ap-zoomhint" aria-hidden="true" style="position: absolute; right: 6px; bottom: 6px; width: 28px; height: 28px; border-radius: 50%; background: #004676; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"></path></svg>
+                </span>
+              </button>
+              <span style="font-size: 15px; line-height: 20px; font-weight: 600; color: #3B4652; text-align: center">{{ pg.t }}</span>
+            </li>
+          </sc-for>
+          </ul>
+        </section>
+
+        <section class="ap-rise" style="animation-name: {{ diaAnim }}; animation-delay: .16s; flex: 2 1 420px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 18px 18px 20px 18px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+            <span style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-width: 0"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"></path></svg></span>Planificación de la clase</h2><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ estado.bg }}; color: {{ estado.fg }}; font-size: 15px; font-weight: 700">{{ estado.l }}</span></span>
+            <sc-if value="{{ guardada }}" hint-placeholder-val="{{ true }}"><dc-import name="Boton" label="Editar" variant="outline" icon="pencil" onClick="{{ editar }}" hint-size="110px,46px"></dc-import></sc-if>
+          </div>
+          <p style="margin: 4px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">{{ estado.d }}</p>
+          <sc-if value="{{ dia.registrada }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #DDF1E4; color: #1E4D33; font-size: 15px; line-height: 20px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7B4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+              <span>Esta clase ya se registró como realizada. Puedes seguir ajustando su planificación si lo necesitas.</span>
+            </div>
+          </sc-if>
+          <div style="margin-top: 16px">
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #3B4652"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Lo que define el programa para hoy</span>
+            <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+              <sc-for list="{{ info }}" as="in" hint-placeholder-count="3">
+                <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 12px; background: {{ in.tint }}">
+                  <span style="display: flex; align-items: flex-start; gap: 10px">
+                  <span aria-hidden="true" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px; background: #FFFFFF; color: {{ in.fg }}; display: flex; align-items: center; justify-content: center">
+                    <sc-if value="{{ in.iTarget }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1"></circle></svg></sc-if>
+                    <sc-if value="{{ in.iOA }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h6a2 2 0 0 1 2 2V20a1.6 1.6 0 0 0-1.6-1.6H4z"></path><path d="M20 5.5h-6a2 2 0 0 0-2 2V20a1.6 1.6 0 0 1 1.6-1.6H20z"></path><path d="M15.5 9.5l1.2 1.2 2.3-2.4"></path></svg></sc-if>
+                    <sc-if value="{{ in.iPag }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></sc-if>
+                  </span>
+                    <span style="min-width: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: {{ in.fg }}">{{ in.k }}</span>
+                  </span>
+                  <span style="font-size: 16px; line-height: 21px; color: #1F2A37">{{ in.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{ editando }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 18px">
+              <sc-for list="{{ grupos }}" as="gr" hint-placeholder-count="3">
+                <div>
+                  <div style="border-radius: 12px; overflow: hidden; border: 1px solid {{ gr.bg }}; background: {{ gr.tint }}">
+                  <p style="margin: 0; padding: 8px 14px; background: {{ gr.bg }}; font-size: 16px; font-weight: 800; color: {{ gr.fg }}">{{ gr.t }}</p>
+                  <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px 14px">
+                    <sc-for list="{{ gr.items }}" as="mo" hint-placeholder-count="2">
+                      <div>
+                        <label for="{{ mo.id }}" style="display: block; margin-bottom: 6px; font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">{{ mo.l }}</label>
+                        <div style="position: relative">
+                          <textarea id="{{ mo.id }}" class="ap-ta" maxlength="65" value="{{ mo.v }}" onChange="{{ mo.set }}" placeholder="{{ mo.ph }}" rows="2" style="display: block; width: 100%; box-sizing: border-box; height: 58px; padding: 9px 14px 18px 14px; border-radius: 14px; font-family: inherit; font-size: 16px; line-height: 21px; color: #1F2A37; resize: none; background: #FFFFFF"></textarea>
+                          <span aria-hidden="true" style="position: absolute; right: 12px; bottom: 6px; font-size: 15px; color: #6B7684">{{ mo.count }}/65</span>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 18px">
+              <sc-if value="{{ puedeCancelar }}" hint-placeholder-val="{{ false }}">
+                <dc-import name="Boton" label="Cancelar" variant="text" icon="none" onClick="{{ cancelarEdicion }}" hint-size="110px,46px"></dc-import>
+              </sc-if>
+              <dc-import name="Boton" label="Guardar planificación" variant="primary" icon="check" onClick="{{ guardarPlan }}" hint-size="220px,46px"></dc-import>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ guardada }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px">
+              <sc-for list="{{ grupos }}" as="gr" hint-placeholder-count="3">
+                <div style="border-radius: 12px; overflow: hidden; border: 1px solid {{ gr.bg }}; background: {{ gr.tint }}">
+                  <p style="margin: 0; padding: 8px 14px; background: {{ gr.bg }}; font-size: 16px; font-weight: 800; color: {{ gr.fg }}">{{ gr.t }}</p>
+                  <dl style="margin: 0; padding: 12px 14px; display: grid; grid-template-columns: minmax(80px, 110px) minmax(0, 1fr); gap: 8px 14px">
+                    <sc-for list="{{ gr.items }}" as="mo" hint-placeholder-count="2">
+                      <dt style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: #5F6B78">{{ mo.l }}</dt>
+                      <dd style="margin: 0; font-size: 16px; line-height: 20px; color: {{ mo.color }}; font-style: {{ mo.style }}">{{ mo.shown }}</dd>
+                    </sc-for>
+                  </dl>
+                </div>
+              </sc-for>
+            </div>
+            <div style="height: 1px; background: #E3E8EF; margin: 18px 0 12px 0"></div>
+            <p style="margin: 0 0 10px 0; font-size: 15px; color: #5F6B78">Guardada el&nbsp;{{ dia.guardadaEl }}</p>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+<sc-if value="{{ hasVideo }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="VideoModal" title="{{ video.t }}" poster="{{ video.poster }}" dur="{{ video.dur }}" sbW="{{ sb }}" onClose="{{ closeVideo }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+
+<sc-if value="{{ hasPv }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ pvOvl }}" aria-hidden="true" onClick="{{ closePv }}" style="--sb: {{ sb }}"></div>
+  <div class="ap-wrap" style="--sb: {{ sb }}">
+    <div class="{{ pvDlg }}" role="dialog" aria-modal="true" aria-labelledby="ap-pv-t" style="width: min(1000px, 100%); max-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF; border-radius: 28px; padding: 24px 28px; box-shadow: 0 30px 80px rgba(11,30,48,.28)">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+        <div><h2 id="ap-pv-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Vista previa de la descarga</h2><p style="margin: 4px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">Tamaño carta (21,6 × 27,9 cm) · Word editable (.docx)</p></div>
+        <button class="ap-x" aria-label="Cerrar" onClick="{{ closePv }}" style="flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div class="pv-scroll">
+        <article class="pv-page" aria-label="Planificación en tamaño carta">
+          <div class="pv-head">
+            <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 17cqw; height: auto; display: block">
+            <span style="font-size: 1.7cqw; color: #5F6B78; text-align: right">{{ cursoNombre }} · San Agustín de Atacama<br>Docente: María Sepúlveda</span>
+          </div>
+          <h1 class="pv-t">Planificación · Paso&nbsp;{{ pasoNom }} · Día&nbsp;{{ dia.n }}</h1>
+          <p class="pv-st">{{ dia.fecha }}</p>
+          <p class="pv-sec">Lo que define el programa para hoy</p>
+          <div class="pv-info">
+            <sc-for list="{{ info }}" as="pi" hint-placeholder-count="3"><div class="pv-box" style="background: {{ pi.tint }}"><b style="color: {{ pi.fg }}">{{ pi.k }}</b>{{ pi.v }}</div></sc-for>
+          </div>
+          <p class="pv-sec">Momentos de la clase</p>
+          <sc-for list="{{ grupos }}" as="pg" hint-placeholder-count="3">
+            <div class="pv-mom" style="background: {{ pg.tint }}">
+              <div class="pv-mom-h" style="background: {{ pg.bg }}; color: {{ pg.fg }}">{{ pg.t }}</div>
+              <dl><sc-for list="{{ pg.items }}" as="pm" hint-placeholder-count="2"><dt>{{ pm.l }}</dt><dd style="color: {{ pm.color }}; font-style: {{ pm.style }}">{{ pm.shown }}</dd></sc-for></dl>
+            </div>
+          </sc-for>
+          <div class="pv-foot"><span>Guardada el {{ dia.guardadaEl }}</span><span>Página 1 de 1</span></div>
+        </article>
+      </div>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap">
+        <dc-import name="Boton" label="Cerrar" variant="text" icon="x" onClick="{{ closePv }}" hint-size="120px,46px"></dc-import>
+        <dc-import name="Boton" label="Descargar Word" variant="primary" icon="download" onClick="{{ bajarPdf }}" hint-size="200px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasZoom }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ zOvl }}" aria-hidden="true" onClick="{{ closeZoom }}" style="--sb: {{ sb }}"></div>
+  <div class="ap-wrap" style="--sb: {{ sb }}">
+    <div class="{{ zDlg }}" role="dialog" aria-modal="true" aria-label="{{ zoomTitle }}" style="width: min(680px, 100%); max-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 28px; box-shadow: 0 30px 80px rgba(11,30,48,.3); font-family: 'Inter', system-ui, sans-serif; overflow: hidden">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 12px 20px; border-bottom: 1px solid #E3E8EF">
+        <span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 20px; font-weight: 600; color: #004676">{{ zoomTitle }}</span><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-size: 15px; font-weight: 700">{{ libro.l }}</span></span>
+        <span style="display: flex; align-items: center; gap: 4px">
+          <button class="ap-zbtn" aria-label="Alejar" onClick="{{ zoomOut }}" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #004676; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></button>
+          <span style="min-width: 46px; text-align: center; font-size: 15px; font-weight: 700; color: #3B4652; font-variant-numeric: tabular-nums">{{ zoomPct }}</span>
+          <button class="ap-zbtn" aria-label="Acercar" onClick="{{ zoomIn }}" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #004676; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"></path></svg></button>
+          <button class="ap-x" aria-label="Cerrar" onClick="{{ closeZoom }}" style="margin-left: 6px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; color: #004676; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </span>
+      </div>
+      <div style="flex: 1 1 auto; overflow: auto; background: #E9ECEF; padding: 24px; display: flex; justify-content: center; align-items: flex-start; max-height: 70vh">
+        <div style="position: relative; width: 420px; aspect-ratio: 600 / 767; background: #FFFFFF; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.12); transform: scale({{ zoom }}); transform-origin: top center; transition: transform .45s cubic-bezier(.32,.72,0,1); overflow: hidden"><sc-if value="{{ zPg.real }}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="{{ zoomTitle }}" style="position: absolute; inset: 0; display: block; background-image: {{ zPg.bg }}; background-size: 300% 400%; background-position: {{ zPg.pos }}; background-repeat: no-repeat"></span></sc-if><sc-if value="{{ zPg.mock }}" hint-placeholder-val="{{ false }}"><dc-import name="PaginaLibro" n="{{ zoomN }}" paso="{{ pasoNom }}" libro="{{ libro.l }}" banda="{{ libro.fg }}" letra="{{ letraLibro }}" hint-size="420px,544px"></dc-import></sc-if></div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasUp }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ upOvl }}" aria-hidden="true" onClick="{{ closeUp }}" style="--sb: {{ sb }}"></div>
+  <div class="ap-wrap" style="--sb: {{ sb }}">
+    <div class="{{ upDlg }}" role="dialog" aria-modal="true" aria-labelledby="ap-up-t" style="width: 620px; max-width: 100%; max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 24px 26px 24px 26px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+        <h2 id="ap-up-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Actualizar avance de pasos</h2>
+        <button class="ap-x" aria-label="Cerrar" onClick="{{ closeUp }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin: -6px -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <p style="margin: 6px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">Si tu curso ha avanzado y todavía no lo has registrado en la plataforma, puedes actualizar su progreso aquí.</p>
+      <div style="position: relative; z-index: 5; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px">
+        <dc-import name="Select" label="Último paso registrado" value="{{ upDesdeLbl }}" options="{{ upDesdeOpts }}" readonly="{{ siempre }}" hint-size="100%,76px"></dc-import>
+        <dc-import name="Select" label="¿Hasta qué paso completó tu curso?" value="{{ upHastaLbl }}" options="{{ upOpts }}" placeholder="Selecciona un paso" onChange="{{ setUpHasta }}" hint-size="100%,76px"></dc-import>
+      </div>
+      <div style="margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: #EEF2F9; font-size: 16px; line-height: 20px; color: #1F2A37">
+        <strong style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #004676"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg>Ten en cuenta</strong>
+        <ul style="margin: 8px 0 0 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 4px">
+          <li>{{ upTxt }}</li>
+          <li>Las planificaciones que no hayas registrado quedarán vacías. No es necesario completarlas.</li>
+          <li>Se habilitarán los contenidos de esos pasos en la app de práctica en casa de tus estudiantes.</li>
+        </ul>
+        <p style="margin: 10px 0 0 0; font-size: 15px; line-height: 20px; color: #3B4652">La práctica en casa es un acompañamiento al aprendizaje, no una tarea obligatoria para las familias.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 22px">
+        <dc-import name="Boton" label="Cancelar" variant="ghost" icon="none" onClick="{{ closeUp }}" hint-size="120px,46px"></dc-import>
+        <dc-import name="Boton" label="Actualizar avance" variant="primary" icon="check" onClick="{{ confirmUp }}" hint-size="200px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ cOvl }}" aria-hidden="true" onClick="{{ cancelRegistrar }}" style="--sb: {{ sb }}"></div>
+  <div class="ap-wrap" style="--sb: {{ sb }}">
+    <div class="{{ cDlg }}" style="width: 640px; max-width: 100%">
+      <dc-import name="Modal" title="¿Marcar este paso como enseñado?" body="{{ confirmBody }}" confirmLabel="Sí, marcar como enseñado" cancelLabel="Cancelar" onConfirm="{{ confirmRegistrar }}" onCancel="{{ cancelRegistrar }}" hint-size="640px,300px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasConfeti }}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 95; pointer-events: none; overflow: hidden">
+    <sc-for list="{{ confeti }}" as="cf" hint-placeholder-count="0">
+      <span class="ap-confeti" style="left: {{ cf.left }}; width: {{ cf.w }}; height: {{ cf.h }}; background: {{ cf.color }}; border-radius: {{ cf.r }}; animation-delay: {{ cf.delay }}; animation-duration: {{ cf.dur }}; --dx: {{ cf.dx }}; --rot: {{ cf.rot }}"></span>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" class="ap-toast" style="position: fixed; left: 50%; bottom: 28px; z-index: 90; display: flex; align-items: center; gap: 14px; width: min(480px, calc(100% - 48px)); box-sizing: border-box; padding: 14px 20px; border-radius: 6px; background: #004676; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; box-shadow: 0 14px 36px rgba(11,58,91,.35)">
+    <svg class="ap-spark" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true" style="flex: 0 0 auto"><path d="M10 2.5l1.6 4.9L16.5 9l-4.9 1.6L10 15.5l-1.6-4.9L3.5 9l4.9-1.6z"></path><path d="M18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"></path></svg>
+    <span style="display: flex; flex-direction: column; font-size: 16px; line-height: 21px"><span style="font-weight: 700">{{ toast.a }}</span><span>{{ toast.b }}</span></span>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sbW":{"editor":null},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"onCurso":{"editor":null},"onToast":{"editor":null},"onRecursos":{"editor":null},"$preview":{"width":1160,"height":1000}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._z); clearTimeout(this._c); clearTimeout(this._cf); clearTimeout(this._u); }
+  lanzarConfeti() {
+    const colors = ['#E0455F', '#004676', '#5890C8', '#F7BD14', '#F5901F', '#EEF2F9'];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const piezas = Array.from({ length: 100 }, (_, k) => {
+      const strip = Math.random() < 0.6;
+      return {
+        left: rnd(0, 100).toFixed(1) + '%',
+        w: (strip ? rnd(6, 9) : rnd(7, 10)).toFixed(0) + 'px',
+        h: (strip ? rnd(12, 18) : rnd(7, 10)).toFixed(0) + 'px',
+        r: strip ? '2px' : '50%',
+        color: colors[k % colors.length],
+        delay: rnd(0, 0.8).toFixed(2) + 's',
+        dur: rnd(2.4, 3.8).toFixed(2) + 's',
+        dx: rnd(-120, 120).toFixed(0) + 'px',
+        rot: rnd(-720, 720).toFixed(0) + 'deg'
+      };
+    });
+    clearTimeout(this._cf);
+    this.setState({ confeti: piezas });
+    this._cf = setTimeout(() => this.setState({ confeti: null }), 4800);
+  }
+  toastMe(a, b) { clearTimeout(this._t); this.setState({ toast: { a, b } }); this._t = setTimeout(() => this.setState({ toast: null }), 3800); }
+  renderVals() {
+    const st = this.state || {};
+    const LIBROS = { A: { l: 'Libro A', fg: '#E4032E', bg: '#FFF6F8' }, B: { l: 'Libro B', fg: '#1B7A3D', bg: '#F3FAF5' }, C: { l: 'Libro C', fg: '#000000', bg: '#F4F4F4' }, D: { l: 'Libro D', fg: '#284C9B', bg: '#EEF2FA' } };
+    const segundo = this.props.curso === '2A';
+    const cursoNombre = segundo ? '2° Básico A' : '1° Básico A';
+    // Pasos reales (Planificación anual 1° y 2° 2027).
+    const PASOS2 = ['ABC', 'Ave', 'Barco', 'Cangrejo', 'Dinosaurio', 'Elefante', 'Flecha', 'Gato', 'Hombre', 'Isla', 'Jabón', 'Koala', 'Lámpara', 'Montaña', 'Nudo', 'Ñandú', 'Ojo', 'Pato', 'Queso', 'Rama', 'Serpiente', 'Torre', 'Unicornio', 'Vaca'];
+    const LET1 = { 1: 's y l', 2: 'm y p', 3: 'd y t', 4: 'n y f', 5: 'h y b', 6: 'c y r', 7: 'q y v', 8: 'g, ñ y j', 9: 'll, x, y y z', 10: 'k, ch y w' };
+    const TOTALP = segundo ? PASOS2.length : 20; const POR_LIBRO = segundo ? 6 : 5;
+    const nomP = (p) => segundo ? PASOS2[p - 1] : String(p);
+    const pasoActual = st.pasoAct || (segundo ? 5 : 6), pasoEsperado = segundo ? 6 : 5, diaHoy = st.pasoAct ? 1 : (segundo ? 2 : 3);
+    const fechas = ['18 May, 2026', '19 May, 2026', '20 May, 2026', '21 May, 2026'];
+    const registradas = Object.assign(st.pasoAct ? { 1: false, 2: false, 3: false, 4: false } : segundo ? { 1: true, 2: false, 3: false, 4: false } : { 1: true, 2: true, 3: false, 4: false }, st.reg || {});
+    const planesBase = {
+      1: { activar: 'Repasar las letras s, l, m, p con un juego', introducir: 'Presentar la letra d con el libro', explicar1: 'Sonido de la d en palabras conocidas', jugar: 'Buscar objetos que empiecen con d', explicar2: 'Escribir juntos da, de, di, do, du', concluir: '', el: '18 may, 19:05' },
+      2: { activar: 'Recordar la letra d de ayer', introducir: 'Presentar la letra t en el libro', explicar1: 'Sonido de la t con las vocales', jugar: 'Bingo de sílabas ta, te, ti, to, tu', explicar2: 'Leer juntos palabras con t', concluir: 'Compartir una palabra nueva con t', el: '19 may, 18:40' }
+    };
+    planesBase[1] = { activar: 'Repasar h y b con un juego de sonidos', introducir: 'Presentar la letra c (ca, co, cu) en el libro', explicar1: 'Sonido de la c en palabras conocidas', jugar: 'Buscar objetos que empiecen con c', explicar2: 'Escribir juntos ca, co, cu', concluir: '', el: '18 may, 19:05' };
+    planesBase[2] = { activar: 'Recordar la letra c de ayer', introducir: 'Presentar la letra r en el libro', explicar1: 'Sonido de la r con las vocales', jugar: 'Bingo de sílabas ra, re, ri, ro, ru', explicar2: 'Leer juntos palabras con r', concluir: 'Compartir una palabra nueva con r', el: '19 may, 18:40' };
+    planesBase[3] = { activar: 'Repasar c y r con palmas por sílaba', introducir: 'Mostrar las sílabas ca, co, ra, re en el libro', explicar1: 'Unir sílabas para formar palabras', jugar: 'Carrera de palabras con tarjetas', explicar2: 'Leer juntos las palabras del libro', concluir: 'Cada niño lee una palabra que formó', el: '19 may, 20:15' };
+    const planes = Object.assign({}, st.pasoAct || segundo ? {} : planesBase, st.planes || {});
+    const view = st.view || 'resumen';
+    const dN = st.dia || diaHoy;
+    // Páginas reales de los libros 1° 2027: cada Paso tiene 4 clases de 3 páginas (Guía Docente 2027). Una lámina por Paso: filas = clase, columnas = página.
+    const SPR1 = ['/_blob/8d39accf68c1d58430a0d8fcf2502d65', '/_blob/4338e868e979edc285db988a6d317bd7', '/_blob/23f768d2009db198bbb7547c3145c7fc', '/_blob/a732b5cdde8a56e34dd018c83ab6196e', '/_blob/33e5509eadb782da44f834c8d857b256', '/_blob/6f5d3cc1c6d25dcd2d57fad4a3140c11', '/_blob/caf37ac9a3b76cc82ea55949d788de6b', '/_blob/942c7c6184a5eaef70b105a9610b9290', '/_blob/13ef1793633b42cfc5c30f57215a8262', '/_blob/81a4b7e14d659edd20bb8ae1a8d80714', '/_blob/f967041eabdbe568b22a8d77d8c263c6', '/_blob/c228c7efad2f37e92544ea447d8b59e1', '/_blob/24bb3649aeca9430cdcb9e7f701a38c9', '/_blob/a5911d2470bef3fb119270c6b717c37b', '/_blob/86f3016ed5e67d6b524c48d8b4e84aab', '/_blob/38b5d3867f9d596bc1dd28321668e1b1', '/_blob/263bf7bf0a647694fe3e5136e9c9b17c', '/_blob/2b44bd7d971fc07b12f579eb17735512', '/_blob/3dccc9b3c047d68b2fc6d2e3506a6404', '/_blob/b6aac5b94cd79b79a5021a995a9e88d1'];
+    const INI_A = { 1: 21, 2: 35, 3: 49, 4: 63, 5: 77 };
+    const pIni = segundo ? 0 : (pasoActual <= 5 ? INI_A[pasoActual] : 1 + 14 * ((pasoActual - 1) % 5));
+    const pagsDia = segundo
+      ? [36 + dN * 2, 37 + dN * 2].map((n) => ({ n, t: 'Página ' + n, real: false, mock: true, bg: '', pos: '' }))
+      : [0, 1, 2].map((j) => { const n = pIni + 3 * (dN - 1) + j; return { n, t: 'Página ' + n, real: true, mock: false, bg: "url('" + SPR1[pasoActual - 1] + "')", pos: (j * 50) + '% ' + ((dN - 1) * 100 / 3).toFixed(3) + '%' }; });
+    const objetivos = segundo ? {
+      1: 'Leer en voz alta un texto breve con buena entonación.',
+      2: 'Comprender un texto leído y responder preguntas sobre él.',
+      3: 'Leer palabras nuevas del paso y usarlas en oraciones.',
+      4: 'Releer el texto del paso con fluidez.'
+    } : {
+      1: 'Reconocer el sonido de la letra c (ca, co, cu) y unirlo con las vocales.',
+      2: 'Reconocer el sonido de la letra r y unirlo con las vocales.',
+      3: 'Leer sílabas y palabras simples con c y r.',
+      4: 'Leer las PAF del Paso 6: como, cada, con, cuando, contra, era, sobre, entre, pero, forma.'
+    };
+    const momentos = [
+      { g: 'Inicio', bg: '#F6D8D3', fg: '#8A2B22', items: [['activar', 'Activar', 'Ej.: Recordar la letra trabajada ayer con un juego de sonidos.'], ['introducir', 'Introducir', 'Ej.: Presentar la letra del día y abrir el libro en la página indicada.']] },
+      { g: 'Desarrollo', bg: '#D8E6D5', fg: '#2F5A2E', items: [['explicar1', 'Explicar', 'Ej.: Leer en voz alta palabras que empiecen con la letra.'], ['jugar', 'Jugar', 'Ej.: Formar la letra con plastilina o con el cuerpo.'], ['explicar2', 'Explicar', 'Ej.: Escribir entre todos una oración con una palabra nueva.']] },
+      { g: 'Cierre', bg: '#DCDAEA', fg: '#413B70', items: [['concluir', 'Concluir', 'Ej.: Preguntar qué palabras nuevas aprendieron hoy.']] }
+    ];
+    const plan = planes[dN];
+    const editing = !plan || st.editDia === dN;
+    const draft = Object.assign({}, plan || {}, (st.drafts || {})[dN] || {});
+    const LIBI = Math.min(3, Math.floor((pasoActual - 1) / POR_LIBRO));
+    const libro = Object.assign({}, LIBROS['ABCD'[LIBI]], segundo ? { l: 'Libro ' + (LIBI + 1) } : {});
+    const wave = st.wave || 0;
+    const setDraft = (k) => (e) => {
+      const v = e && e.target ? e.target.value.slice(0, 65) : '';
+      const all = Object.assign({}, (this.state && this.state.drafts) || {});
+      all[dN] = Object.assign({}, all[dN] || {}, { [k]: v });
+      this.setState({ drafts: all });
+    };
+    const openDia = (n) => { this.setState({ view: 'dia', dia: n, editDia: null, wave: wave + 1 }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} };
+    const recursos = [
+      { t: 'Gimnasia de dedos', d: 'Ejercicios simples, prácticos y entretenidos para preparar las manos de los estudiantes.', img: '/_blob/176fe6419de2ab1261a818b64fa8dd22', dur: 130 },
+      { t: 'Toma correcta del lápiz', d: 'Orientaciones prácticas para enseñar y reforzar el correcto agarre del lápiz.', img: '/_blob/c24fb1091ae91f5fa80d2694b17236b8', dur: 110 },
+      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', img: '/_blob/6bf1aaf446859dd96252359957c74480', dur: 165 }
+    ];
+    const v = st.video != null ? recursos[st.video] : null;
+    const zoom = st.zoomLvl || 1;
+    return {
+      sb: this.props.sbW || '280px',
+      isResumen: view === 'resumen',
+      isDia: view === 'dia',
+      libro,
+      alertaMentora: pasoEsperado > pasoActual, pasoActual, pasoEsperado, diaHoy, pasoNom: nomP(pasoActual), espNom: nomP(pasoEsperado), totalP: TOTALP,
+      pasoDe: segundo ? '(' + pasoActual + ' de ' + TOTALP + ' pasos del año)' : 'de 20 pasos del año', hayLetras: !segundo && !!LET1[pasoActual],
+      letrasVal: segundo ? '' : (LET1[pasoActual] ? LET1[pasoActual] : ''),
+      letrasPaso: segundo ? '' : (LET1[pasoActual] ? 'Letras ' + LET1[pasoActual] : ''),
+      av: (function (a, e, lib) {
+        const d = e - a; const TOTAL = 20;
+        const LIBS = [['Libro A', '#E4032E'], ['Libro B', '#1B7A3D'], ['Libro C', '#000000'], ['Libro D', '#284C9B']];
+        const seg = (i) => i < a ? { bg: '#5890C8', bd: '0', isEsp: false } : i < e ? { bg: '#FFE3BC', bd: '1.5px dashed #F5901F', isEsp: i === e - 1 } : { bg: '#EEF1F4', bd: '0', isEsp: false };
+        return { actual: a, esperado: e, total: TOTAL, libro: lib.l, libroBg: lib.bg, libroFg: lib.fg,
+          desfase: d <= 0 ? 'Al día con lo esperado' : d === 1 ? '1 paso de desfase' : d + ' pasos de desfase',
+          desColor: d <= 0 ? '#2F6B2E' : '#B35A12',
+          aria: 'Paso ' + a + ' de ' + TOTAL + '. Esperado a esta fecha: Paso ' + e,
+          libros: LIBS.map(([l, fg], k) => ({ l, fg, segs: [0, 1, 2, 3, 4].map((j) => seg(k * 5 + j)) })) };
+      })(pasoActual, pasoEsperado, libro),
+      desfase: (pasoEsperado - pasoActual) + ' paso de desfase',
+      embebido: true,
+      ritmo: (() => { const d = pasoEsperado - pasoActual; if (d === 0) return { l: 'Al día', bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' }; if (d < 0) return { l: -d === 1 ? '1 paso por delante' : -d + ' pasos por delante', bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' }; return { l: d === 1 ? '1 paso de desfase' : d + ' pasos de desfase', bg: '#FFF1DC', fg: '#8A4A00', dot: '#F5901F' }; })(),
+      curso: cursoNombre, cursoNombre, cursoId: segundo ? '2A' : '1A', marcas: true, monActual: 3,
+      cursos: ['1° Básico A', '2° Básico A'],
+      setCurso: (x) => { const id = x === '2° Básico A' ? '2A' : '1A'; this.setState({ pasoAct: null, reg: {}, planes: {}, dia: null, view: 'resumen', up: false }); if (this.props.onCurso) this.props.onCurso(id); },
+      periodo: 'Mayo / Semana 3 (actual)',
+      periodos: ['Mayo / Semana 3 (actual)', 'Mayo / Semana 2', 'Mayo / Semana 1', 'Abril / Semana 4'],
+      setPeriodo: (x) => { if (x.indexOf('actual') < 0) this.toastMe('Semanas anteriores', 'El historial por semana todavía no está en el prototipo.'); },
+      hasUp: !!st.up,
+      upOvl: st.upOut ? 'ap-ovl ap-ovl-out' : 'ap-ovl',
+      upDlg: st.upOut ? 'ap-dlg ap-dlg-out' : 'ap-dlg',
+      siempre: true,
+      upDesdeLbl: 'Paso ' + nomP(pasoActual),
+      upDesdeOpts: ['Paso ' + nomP(pasoActual)],
+      upOpts: Array.from({ length: TOTALP - pasoActual + 1 }, (_, i) => 'Paso ' + nomP(pasoActual + i)),
+      upHastaLbl: st.upHasta ? 'Paso ' + nomP(st.upHasta) : '',
+      setUpHasta: (v) => { const nm = String(v).replace('Paso ', ''); const ix = segundo ? PASOS2.indexOf(nm) + 1 : Number(nm); this.setState({ upHasta: ix }); },
+      upTxt: !st.upHasta ? 'Elige hasta qué paso llegó tu curso para ver qué se marcará como completado.' : st.upHasta === pasoActual ? 'Se marcará como completado el Paso ' + nomP(pasoActual) + '.' : 'Se marcarán como completados los pasos ' + nomP(pasoActual) + ' al ' + nomP(st.upHasta) + '.',
+      openUp: () => { clearTimeout(this._u); this.setState({ up: true, upOut: false, upHasta: null }); },
+      closeUp: () => { this.setState({ upOut: true }); clearTimeout(this._u); this._u = setTimeout(() => this.setState({ up: false, upOut: false }), 240); },
+      confirmUp: () => {
+        const h = st.upHasta;
+        if (!h) { this.toastMe('Elige un paso', 'Indica hasta qué paso completó tu curso.'); return; }
+        const nuevo = Math.min(TOTALP, h + 1);
+        this.setState({ upOut: true, pasoAct: nuevo, reg: {}, planes: {}, dia: null, view: 'resumen' });
+        clearTimeout(this._u); this._u = setTimeout(() => this.setState({ up: false, upOut: false }), 240);
+        this.toastMe('Avance actualizado', 'Tu curso ahora está en el Paso ' + nomP(nuevo) + '. Se habilitaron los contenidos en la app de tus estudiantes.');
+      },
+      nRegistradas: [1, 2, 3, 4].filter((n) => registradas[n]).length,
+      hoyPendiente: !registradas[diaHoy],
+      hoyHecho: !!registradas[diaHoy],
+      dias: [1, 2, 3, 4].map((n, i) => {
+        const done = !!registradas[n];
+        const hoy = n === diaHoy && !done;
+        const planificado = !!planes[n];
+        return {
+          n, notFirst: i > 0,
+          isDone: done, isHoy: hoy, isPend: !done && !hoy,
+          nodeCls: hoy ? 'ap-node ap-today' : 'ap-node',
+          bg: done ? '#1F9A55' : hoy ? '#5890C8' : '#E3E6EA',
+          border: done ? '#CDEBD8' : hoy ? '#EEF2F9' : '#F1F3F5',
+          line: registradas[n - 1] && (done || hoy) ? '#1F9A55' : '#DCE1E6',
+          tag: done ? 'Realizada' : planificado ? 'Planificada' : 'Sin planificar',
+          tagFg: done ? '#2F6B2E' : planificado ? '#004676' : '#6B7684',
+          tagDot: done ? '#2F6B2E' : planificado ? '#5890C8' : '#C2C9D0',
+          delay: (0.2 + i * 0.12).toFixed(2) + 's',
+          lineDelay: (0.14 + i * 0.12).toFixed(2) + 's',
+          aria: 'Día ' + n + ': ' + (done ? 'clase registrada' : hoy ? 'clase de hoy' : 'pendiente') + (planificado ? ', planificada' : ', sin planificar') + '. Ver detalle',
+          cta: planificado || done ? 'Ver planificación' : 'Planificar',
+          open: () => openDia(n)
+        };
+      }),
+      planificarHoy: () => openDia(diaHoy),
+      actividades: recursos.map((r, i) => ({
+        t: r.t, d: r.d, img: r.img, dur: r.dur, durTxt: Math.floor(r.dur / 60) + ':' + String(r.dur % 60).padStart(2, '0'), cat: ['Motricidad fina', 'Escritura', 'Lectoescritura'][i] || 'Recurso', aria: 'Ver recurso: ' + r.t,
+        tags: [{ l: 'Buenas prácticas', bg: '#EEF2F9', fg: '#004676' }, { l: 'Lectoescritura', bg: '#E2F1EA', fg: '#1E6A43' }],
+        open: () => this.setState({ video: i })
+      })),
+      verRecursos: () => { if (this.props.onRecursos) this.props.onRecursos(); },
+      hasVideo: !!v,
+      video: v ? { t: v.t, poster: v.img, dur: v.dur } : { t: '', poster: '', dur: 0 },
+      closeVideo: () => this.setState({ video: null }),
+
+      hasConfirm: !!st.confirm,
+      cOvl: st.confirmOut ? 'ap-ovl ap-ovl-out' : 'ap-ovl',
+      cDlg: st.confirmOut ? 'ap-dlg ap-dlg-out' : 'ap-dlg',
+      confirmBody: [{ text: '¿Completaste el ' }, { text: 'Día ' + diaHoy + ' del Paso ' + nomP(pasoActual), bold: true }, { text: ' con tu curso ' }, { text: cursoNombre, bold: true }, { text: '? Al confirmarlo, se habilitarán sus contenidos para que tus estudiantes puedan practicarlos.' }],
+      askRegistrar: () => { clearTimeout(this._c); this.setState({ confirm: true, confirmOut: false }); },
+      cancelRegistrar: () => { this.setState({ confirmOut: true }); clearTimeout(this._c); this._c = setTimeout(() => this.setState({ confirm: false, confirmOut: false }), 240); },
+      confirmRegistrar: () => {
+        this.setState({ confirmOut: true, reg: Object.assign({}, st.reg || {}, { [diaHoy]: true }) });
+        clearTimeout(this._c);
+        this._c = setTimeout(() => this.setState({ confirm: false, confirmOut: false }), 240);
+        this.toastMe('¡Felicitaciones!', 'Se habilitó el contenido para tus alumnos.');
+        this.lanzarConfeti();
+      },
+
+      volver: () => this.setState({ view: 'resumen', editDia: null }),
+      descargarGuia: () => this.toastMe('Guía completa', 'Abriendo el ' + (segundo ? 'Libro 1' : 'Libro B') + ' completo en una pestaña nueva.'),
+      dia: { n: dN, fecha: fechas[dN - 1], registrada: !!registradas[dN], guardadaEl: plan ? plan.el : '' },
+      diaAnim: wave % 2 ? 'apRiseB' : 'apRiseA',
+      pills: [1, 2, 3, 4].map((n) => ({
+        l: 'Día ' + n,
+        sel: n === dN ? 'true' : 'false',
+        cls: n === dN ? 'ap-pill ap-pill-on' : 'ap-pill',
+        dot: planes[n] ? '#1F9A55' : n === diaHoy ? '#5890C8' : '#C7CDD3',
+        dotRing: n === dN ? '0 0 0 2px #FFFFFF' : 'none',
+        pick: () => this.setState({ dia: n, editDia: null, wave: wave + 1 })
+      })),
+      paginas: pagsDia.map((pg) => Object.assign({}, pg, { aria: 'Ampliar ' + pg.t, open: () => { clearTimeout(this._z); this.setState({ zoomPage: pg.t, zoomOut: false, zoomLvl: 1 }); } })),
+      pagsTxt: 'Esta clase trabaja ' + pagsDia.length + ' páginas del libro. Toca una página para ampliarla.',
+      estado: editing
+        ? { l: 'Editando', bg: '#EEF2F9', fg: '#004676', d: 'Escribe una idea breve para cada momento. Es opcional.' }
+        : { l: 'Guardada', bg: '#DDF1E4', fg: '#1E6A43', d: 'Escribe una idea breve para cada momento. Es opcional.' },
+      info: [{ k: 'Objetivo de la clase', v: objetivos[dN] }, { k: 'Objetivo de aprendizaje (OA)', v: segundo ? 'OA 1 · Leer en voz alta de manera fluida variados textos apropiados a su edad.' : 'OA 3 · Leer palabras aisladas y en contexto, aplicando la correspondencia letra-sonido.' }, { k: 'Páginas del libro', v: libro.l + ' · páginas ' + pagsDia.map((x) => x.n).join(', ').replace(/, (\d+)$/, ' y $1') }].map((x, i) => Object.assign(x, [{ iTarget: true, iOA: false, iPag: false, tint: '#EEF2F9', fg: '#004676' }, { iTarget: false, iOA: true, iPag: false, tint: '#F2F7F1', fg: '#2F6B2E' }, { iTarget: false, iOA: false, iPag: true, tint: '#FDF6E7', fg: '#8A5A00' }][i] || {})),
+      editando: editing,
+      guardada: !editing,
+      puedeCancelar: !!plan && editing,
+      grupos: momentos.map((m) => ({
+        t: m.g, bg: m.bg, fg: m.fg, dot: m.fg, tint: { Inicio: '#FDF3F1', Desarrollo: '#F2F7F1', Cierre: '#F3F2F8' }[m.g] || '#FFFFFF',
+        items: m.items.map(([k, l, ph]) => {
+          const val = draft[k] || '';
+          return {
+            id: 'ap-' + dN + '-' + k, l, ph, v: val, count: val.length, set: setDraft(k),
+            shown: val || 'Sin completar',
+            color: val ? '#1F2A37' : '#6B7684',
+            style: val ? 'normal' : 'italic',
+            align: val ? 'flex-start' : 'center',
+            justify: val ? 'flex-start' : 'center',
+            border: val ? '1px solid transparent' : '1.5px dashed #B9C2CC'
+          };
+        })
+      })),
+      guardarPlan: () => {
+        const p = Object.assign({}, (this.state && this.state.planes) || {});
+        p[dN] = Object.assign({}, draft, { el: '20 may, ' + (planes[dN] ? '20:10' : '19:30') });
+        const dr = Object.assign({}, (this.state && this.state.drafts) || {}); delete dr[dN];
+        this.setState({ planes: p, drafts: dr, editDia: null, wave: wave + 1 });
+        this.toastMe('Planificación guardada', 'Día ' + dN + ' del Paso ' + nomP(pasoActual) + ' quedó planificado.');
+      },
+      cancelarEdicion: () => { const dr = Object.assign({}, (this.state && this.state.drafts) || {}); delete dr[dN]; this.setState({ editDia: null, drafts: dr }); },
+      editar: () => this.setState({ editDia: dN }),
+      descargarPlan: () => { clearTimeout(this._pv); this.setState({ pv: true, pvOut: false }); },
+      hasPv: !!st.pv, pvOvl: st.pvOut ? 'ap-ovl ap-ovl-out' : 'ap-ovl', pvDlg: st.pvOut ? 'ap-dlg ap-dlg-out' : 'ap-dlg',
+      closePv: () => { this.setState({ pvOut: true }); clearTimeout(this._pv); this._pv = setTimeout(() => this.setState({ pv: false, pvOut: false }), 240); },
+      bajarPdf: () => { this.setState({ pvOut: true }); clearTimeout(this._pv); this._pv = setTimeout(() => this.setState({ pv: false, pvOut: false }), 240); this.toastMe('Planificación descargada', 'Paso ' + nomP(pasoActual) + ' · Día ' + dN + ' en Word (.docx) tamaño carta, editable.'); },
+
+      hasZoom: !!st.zoomPage,
+      zoomN: Number(String(st.zoomPage || '').replace(/\D/g, '')) || 40,
+      zPg: pagsDia.find((x) => x.t === st.zoomPage) || { real: false, mock: true, bg: '', pos: '' },
+      letraLibro: segundo ? 'd' : 'r',
+      zoomTitle: (st.zoomPage || '') + ' · Paso ' + nomP(pasoActual) + ' · Día ' + dN,
+      zOvl: st.zoomOut ? 'ap-ovl ap-ovl-out' : 'ap-ovl',
+      zDlg: st.zoomOut ? 'ap-dlg ap-dlg-out' : 'ap-dlg',
+      zoom,
+      zoomPct: Math.round(zoom * 100) + '%',
+      zoomIn: () => this.setState({ zoomLvl: Math.min(2.5, +(zoom + 0.25).toFixed(2)) }),
+      zoomOut: () => this.setState({ zoomLvl: Math.max(0.75, +(zoom - 0.25).toFixed(2)) }),
+      closeZoom: () => { this.setState({ zoomOut: true }); clearTimeout(this._z); this._z = setTimeout(() => this.setState({ zoomPage: null, zoomOut: false }), 240); },
+
+      hasConfeti: !!st.confeti,
+      confeti: st.confeti || [],
+      hasToast: !!st.toast,
+      toast: st.toast || { a: '', b: '' }
+    };
+  }
+}
+</script>
+</body>
+</html>

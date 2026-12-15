@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Card de recurso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+.rcd-open:focus-visible,.rcd-star:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.rcd-tile{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rc-card:hover .rcd-tile{transform:scale(1.04)}
+.rcd-play{transform:translate(-50%,-50%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.rc-card:hover .rcd-play{transform:translate(-50%,-50%) scale(1.08)}
+.rc-card{transition:box-shadow .25s ease,border-color .2s ease}
+.rc-card:hover{border-color:#5890C8;box-shadow:0 8px 20px rgba(11,58,91,.10)}
+.rcd-cta-arr{transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.rc-card:hover .rcd-cta-arr{transform:translateX(2px);background:#004676 !important;color:#FFFFFF !important}
+.alf-ctx{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#004676;white-space:nowrap;text-underline-offset:3px}
+.alf-ctx-arr{width:24px;height:24px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center}
+.rc-card:hover .alf-ctx{text-decoration:underline}
+.rcd-star{transition:background-color .2s ease,transform .2s ease}
+.rcd-star:hover{background:#FFF6D6 !important}
+.rcd-star:active{transform:scale(.9)}
+</style>
+</helmet>
+<div class="rc-card" style="position: relative; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; border: 1px solid #CFD9E4; border-radius: 16px; overflow: hidden; background: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <button class="rcd-open" onClick="{{ open }}" aria-label="{{ aria }}" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: stretch; padding: 0; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
+    <span aria-hidden="true" style="position: relative; display: block; aspect-ratio: 16 / 9.8; overflow: hidden; background: #F6F1E4">
+      <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ true }}"><img class="rcd-tile" src="{{ img }}" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span class="rcd-play" style="position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; border-radius: 50%; background: rgba(0,70,118,.92); box-shadow: 0 6px 16px rgba(11,30,48,.25); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></span></sc-if>
+      <sc-if value="{{ isPdf }}" hint-placeholder-val="{{ false }}"><span class="rcd-tile" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #FDF3F3"><span style="position: relative; width: 70px; height: 90px; border-radius: 7px; background: #FFFFFF; border: 1px solid #DCE3EA; box-shadow: 0 6px 16px rgba(11,58,91,.12); display: flex; flex-direction: column; gap: 7px; padding: 16px 11px; box-sizing: border-box"><span style="height: 4px; border-radius: 2px; background: #DCE3EA"></span><span style="height: 4px; border-radius: 2px; background: #DCE3EA"></span><span style="height: 4px; width: 70%; border-radius: 2px; background: #DCE3EA"></span><span style="position: absolute; left: -10px; bottom: 12px; height: 20px; padding: 0 7px; border-radius: 5px; background: #E0455F; color: #FFFFFF; font-size: 12px; font-weight: 800; line-height: 20px">PDF</span></span></span></sc-if>
+      <span style="position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 8px; background: rgba(31,42,55,.85); color: #FFFFFF; font-size: 15px; line-height: 20px; font-weight: 700">{{ dura }}</span>
+    </span>
+    <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px 16px">
+      <sc-if value="{{ rec }}" hint-placeholder-val="{{ false }}"><span title="{{ recTip }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: #FFE3BC; color: #8A4A00; font-size: 15px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Recomendado por tu mentora</span></sc-if>
+      <span style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">{{ titulo }}</span>
+      <span style="font-size: 16px; line-height: 21px; color: #3B4652">{{ desc }}</span>
+      <span class="alf-ctx" style="margin-top: auto; padding-top: 10px; align-self: flex-end; font-size: 16px">{{ cta }}<span class="alf-ctx-arr rcd-cta-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+    </span>
+  </button>
+  <button class="rcd-star" onClick="{{ toggleFav }}" aria-pressed="{{ favOn }}" aria-label="{{ favAria }}" title="{{ favAria }}" style="position: absolute; right: 10px; top: 10px; width: 38px; height: 38px; border: 0; border-radius: 10px; background: rgba(255,255,255,.95); box-shadow: 0 2px 8px rgba(11,30,48,.16); color: {{ starFg }}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="{{ starFill }}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"titulo":{"editor":"text","default":"Contando sílabas"},"desc":{"editor":"text","default":"Una rutina paso a paso que integra todos los sentidos."},"tema":{"editor":"text","default":"Lectoescritura"},"tipo":{"editor":"enum","options":["video","pdf"],"default":"video"},"dur":{"editor":"int","default":150},"pags":{"editor":"int","default":4},"img":{"editor":"text","default":"/_blob/f5880dc3d9983ec8eb5a6e677b8b3d7a"},"rec":{"editor":"boolean","default":false},"recFecha":{"editor":"text","default":""},"fav":{"editor":"boolean","default":false},"onOpen":{"editor":null},"onFav":{"editor":null},"$preview":{"width":340,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const tipo = this.props.tipo || 'video';
+    const dur = Number(this.props.dur ?? 150);
+    const titulo = this.props.titulo ?? 'Recurso';
+    // Favorito: si la pantalla lo controla (onFav) manda su valor; si no, la card guarda su propio estado.
+    const fav = this.props.onFav ? !!this.props.fav : (st.fav ?? !!this.props.fav);
+    const isVideo = tipo === 'video';
+    return {
+      isVideo, isPdf: !isVideo,
+      img: this.props.img || '',
+      tema: this.props.tema || 'Recurso',
+      fmt: isVideo ? 'Video' : 'PDF', fmtBg: isVideo ? '#EEF2F9' : '#FDE7E7', fmtFg: isVideo ? '#004676' : '#C0353F',
+      dura: isVideo ? Math.floor(dur / 60) + ':' + String(dur % 60).padStart(2, '0') : Number(this.props.pags ?? 4) + ' págs.',
+      titulo,
+      desc: this.props.desc || '',
+      cta: isVideo ? 'Ver video' : 'Abrir PDF',
+      aria: (isVideo ? 'Ver video: ' : 'Abrir PDF: ') + titulo,
+      rec: !!this.props.rec,
+      recTip: this.props.recFecha ? 'Recomendado por tu mentora el ' + this.props.recFecha : 'Recomendado por tu mentora',
+      open: () => { if (this.props.onOpen) this.props.onOpen(); },
+      favOn: fav ? 'true' : 'false',
+      starFill: fav ? '#FFCD00' : 'none',
+      starFg: fav ? '#B98A00' : '#5F6B78',
+      favAria: fav ? 'Quitar de favoritos: ' + titulo : 'Agregar a favoritos: ' + titulo,
+      toggleFav: () => { if (this.props.onFav) this.props.onFav(!fav); else this.setState({ fav: !fav }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

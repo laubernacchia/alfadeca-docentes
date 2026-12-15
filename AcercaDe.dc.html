@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Acerca de Alfadeca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text,h1,h2,h3,p,span,strong,blockquote,figcaption,li,article,section{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes acRise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes acFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes acGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.85;transform:scale(1.08)}}
+@keyframes acMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes acLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ac-rise{animation:acRise .8s cubic-bezier(.22,1,.36,1) backwards}
+.ac-tile{animation:acFloat 6s ease-in-out infinite}
+.ac-glow{animation:acGlow 7s ease-in-out infinite}
+.ac-card{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .25s ease}
+.ac-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,58,91,.10);border-color:#5890C8}
+.ac-btn{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease,box-shadow .3s ease}
+.ac-btn:hover{transform:translateY(-1px)}
+.ac-btn-p:hover{background:#FFFFFF;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.ac-btn-s:hover{background:rgba(255,255,255,.14)}
+.ac-btn:focus-visible,.ac-link:focus-visible{outline:2px solid #5890C8;outline-offset:3px}
+.ac-btn .ac-arr{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.ac-btn:hover .ac-arr{transform:translateX(3px)}
+.ac-track{display:flex;width:max-content;animation:acMarquee 38s linear infinite}
+.ac-marquee:hover .ac-track{animation-play-state:paused}
+.ac-logo{filter:grayscale(1);opacity:.62;transition:filter .3s ease,opacity .3s ease}
+.ac-logo:hover{filter:none;opacity:1}
+.ac-tl-line{transform-origin:left center;animation:acLine 1.4s cubic-bezier(.22,1,.36,1) .5s backwards}
+.ac-link{color:#004676;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ac-link:hover{color:#004676}
+@media (prefers-reduced-motion:reduce){.ac-rise,.ac-tile,.ac-glow,.ac-track,.ac-tl-line{animation:none}}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 4px 6px 48px 6px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+
+  <section class="ac-rise" style="position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #DCE3EA; background: #004676; color: #FFFFFF; padding: 56px 52px 52px 52px; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 28px 28px">
+    <span class="ac-glow" aria-hidden="true" style="position: absolute; right: -120px; top: -140px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(79,179,230,.55), rgba(79,179,230,0) 65%)"></span>
+    <span class="ac-glow" aria-hidden="true" style="position: absolute; left: 32%; bottom: -260px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(209,45,62,.35), rgba(209,45,62,0) 65%); animation-delay: -3s"></span>
+    <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+      <div style="flex: 1 1 460px; min-width: 0">
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 14px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font-size: 15px; font-weight: 600">
+          <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #7FD3A0"></span>Acerca de Alfadeca
+        </span>
+        <h1 style="margin: 20px 0 0 0; font-size: 46px; line-height: 52px; font-weight: 700; max-width: 640px; color: #FFFFFF">Que cada niño y niña lea comprendiendo al terminar 2° básico.</h1>
+        <p style="margin: 18px 0 0 0; max-width: 560px; font-size: 20px; line-height: 26px; color: rgba(255,255,255,.82)">Alfadeca es el programa de lectoescritura de Fundación Rassmuss para 1° y 2° básico. Un método multisensorial, basado en la neurociencia, que acompaña a docentes y estudiantes paso a paso.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
+          <button class="ac-btn ac-btn-p" onClick="{{ verMetodo }}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #F4F8FC; color: #004676; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Conoce la metodología<svg class="ac-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+          <button class="ac-btn ac-btn-s" onClick="{{ irRecursos }}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border: 1.5px solid rgba(255,255,255,.5); border-radius: 24px; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Explorar recursos</button>
+        </div>
+      </div>
+      <div aria-hidden="true" style="flex: 0 1 360px; height: 300px; position: relative; min-width: 280px">
+        <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="6">
+          <img class="ac-tile" src="{{ t.src }}" alt="" style="position: absolute; left: {{ t.x }}; top: {{ t.y }}; --r: {{ t.r }}; animation-delay: {{ t.d }}; height: {{ t.h }}; width: auto; filter: drop-shadow(0 16px 24px rgba(0,0,0,.28))">
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section class="ac-rise" aria-label="Alfadeca en cifras" style="animation-delay: .08s; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+    <sc-for list="{{ cifras }}" as="c" hint-placeholder-count="4">
+      <div style="padding: 22px 22px 20px 22px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+        <span style="display: block; font-size: 40px; line-height: 44px; font-weight: 800; color: #004676; font-variant-numeric: tabular-nums">{{ c.v }}</span>
+        <span style="display: block; margin-top: 6px; font-size: 16px; line-height: 20px; color: #3B4652">{{ c.l }}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section id="ac-metodo" class="ac-rise" style="animation-delay: .14s; padding: 8px 0 0 0">
+    <span style="font-size: 15px; font-weight: 700; color: #004676">La metodología</span>
+    <h2 style="margin: 6px 0 0 0; font-size: 32px; line-height: 38px; font-weight: 700; color: #004676; max-width: 640px">Aprender a leer con el cuerpo, la vista y el oído.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 22px">
+      <sc-for list="{{ pilares }}" as="p" hint-placeholder-count="4">
+        <article class="ac-card" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+          <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: {{ p.bg }}; color: {{ p.fg }}; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">{{ p.ico }}</span>
+          <h3 style="margin: 6px 0 0 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">{{ p.t }}</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 21px; color: #5F6B78">{{ p.d }}</p>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="ac-rise" style="animation-delay: .2s; padding: 28px 30px 30px 30px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div>
+        <span style="font-size: 15px; font-weight: 700; color: #004676">La ruta</span>
+        <h2 style="margin: 6px 0 0 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #004676">Cuatro libros, un mismo camino lector.</h2>
+      </div>
+      <span style="font-size: 16px; color: #5F6B78">Monitoreo mensual · Alfaruta en marzo, agosto y noviembre</span>
+    </div>
+    <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px">
+      <span class="ac-tl-line" aria-hidden="true" style="position: absolute; left: 8px; right: 8px; top: 9px; height: 2px; background: linear-gradient(90deg, #E4032E, #1B7A3D, #000000, #284C9B)"></span>
+      <sc-for list="{{ libros }}" as="b" hint-placeholder-count="4">
+        <div style="position: relative; display: flex; flex-direction: column; gap: 10px">
+          <span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; border: 4px solid {{ b.fg }}; box-sizing: border-box"></span>
+          <span style="display: inline-flex; align-self: flex-start; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ b.bg }}; color: {{ b.fg }}; font-size: 15px; font-weight: 700">{{ b.l }}</span>
+          <strong style="font-size: 16px; font-weight: 700; color: #1F2A37">{{ b.curso }}</strong>
+          <span style="font-size: 15px; line-height: 20px; color: #3B4652">{{ b.d }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="ac-rise" style="animation-delay: .26s; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px">
+    <div style="padding: 28px 30px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+      <span style="font-size: 15px; font-weight: 700; color: #004676">Nuestra historia</span>
+      <h2 style="margin: 6px 0 18px 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #004676">De cinco salas a todo Atacama.</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <sc-for list="{{ historia }}" as="h" hint-placeholder-count="5">
+          <li style="display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid #EEF1F4">
+            <strong style="font-size: 20px; font-weight: 800; color: #004676; font-variant-numeric: tabular-nums">{{ h.a }}</strong>
+            <span style="font-size: 16px; line-height: 21px; color: #3B4652">{{ h.t }}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+    <figure style="margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; padding: 30px 32px; background: #FDF3F4; border: 1px solid #DCE3EA; border-radius: 16px">
+      <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 32V19C0 8 6 1.5 16 0l1.5 4.5C11 6.5 8.5 10 8.5 15H16v17zm22 0V19c0-11 6-17.5 16-19l1.5 4.5C33 6.5 30.5 10 30.5 15H38v17z" fill="#E84C64"></path></svg>
+      <blockquote style="margin: 0; font-size: 24px; line-height: 33px; font-weight: 600; color: #1F2A37">Nuestro sueño es ofrecer y facilitar la mayor igualdad posible utilizando la educación como un trampolín.</blockquote>
+      <figcaption style="display: flex; align-items: center; gap: 12px">
+        <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #004676; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">AA</span>
+        <span style="display: flex; flex-direction: column"><strong style="font-size: 16px; font-weight: 700">Alix Anson</strong><span style="font-size: 15px; color: #5F6B78">Creadora del programa Alfadeca</span></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="ac-rise" style="animation-delay: .32s; padding: 8px 0 0 0">
+    <span style="font-size: 15px; font-weight: 700; color: #004676">Más allá del aula</span>
+    <h2 style="margin: 6px 0 0 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #004676">Programas que complementan Alfadeca</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 18px">
+      <sc-for list="{{ programas }}" as="g" hint-placeholder-count="4">
+        <article class="ac-card" style="display: flex; flex-direction: column; gap: 8px; padding: 22px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+          <span style="display: inline-flex; align-self: flex-start; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ g.bg }}; color: {{ g.fg }}; font-size: 15px; font-weight: 700">{{ g.tag }}</span>
+          <h3 style="margin: 4px 0 0 0; font-size: 20px; font-weight: 700; color: #1F2A37">{{ g.t }}</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 20px; color: #5F6B78">{{ g.d }}</p>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="ac-rise" style="animation-delay: .38s; padding: 28px 0 26px 0; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+    <div style="padding: 0 30px; text-align: center">
+      <span style="font-size: 15px; font-weight: 700; color: #004676">Alianzas</span>
+      <h2 style="margin: 6px 0 0 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #004676">Quienes hacen posible Alfadeca</h2>
+      <p style="margin: 8px auto 0 auto; max-width: 560px; font-size: 16px; line-height: 21px; color: #5F6B78">Empresas, universidades y servicios locales de educación que creen en la alfabetización temprana como motor de oportunidades.</p>
+    </div>
+    <div class="ac-marquee" role="list" aria-label="Organizaciones que apoyan Alfadeca" style="margin-top: 26px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)">
+      <div class="ac-track">
+        <sc-for list="{{ logos }}" as="lg" hint-placeholder-count="10">
+          <span class="ac-logo" role="listitem" aria-hidden="{{ lg.dup }}" style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; height: 72px; margin: 0 10px; padding: 0 26px; border: 1px solid #DCE3EA; border-radius: 16px; background: #FFFFFF; color: {{ lg.c }}">
+            <sc-if value="{{ lg.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ lg.img }}" alt="{{ lg.n }}" style="height: 34px; width: auto; display: block"></sc-if>
+            <sc-if value="{{ lg.noImg }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: {{ lg.rad }}; background: {{ lg.c }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800">{{ lg.ini }}</span>
+            <span style="display: flex; flex-direction: column; line-height: 1.05"><strong style="font-size: 20px; font-weight: 800; letter-spacing: {{ lg.ls }}">{{ lg.n }}</strong><span style="font-size: 15px; font-weight: 600; color: #6B7684">{{ lg.s }}</span></span></sc-if>
+          </span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div class="ac-rise" style="animation-delay: .44s"><dc-import name="BannerCTA" emoji="🤓" iconBg="#EEF2F9" title="¿Tienes dudas sobre el programa?" text="Revisa las preguntas frecuentes o conversa con tu mentor o mentora." ctaLabel="Ir a ayuda" onClick="{{ irAyuda }}" hint-size="100%,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onAyuda":{"editor":null},"onRecursos":{"editor":null},"$preview":{"width":1160,"height":2600}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const t0 = Date.now();
+    const step = () => { const k = Math.min(1, (Date.now() - t0) / 1400); this.setState({ k }); if (k < 1) this._t = setTimeout(step, 30); };
+    this._t = setTimeout(step, 300);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const k = st.k === undefined ? 1 : 1 - Math.pow(1 - st.k, 3);
+    const n = (v) => Math.round(v * k);
+    const logos = [
+      { n: 'Fundación Rassmuss', s: 'Impulsa el programa', ini: 'FR', c: '#004676', rad: '50%', ls: '-0.2px', img: '/_blob/8a760ed83a596095c0ded927a5f24c32' },
+      { n: 'Grupo CAP', s: 'Aliado estratégico', ini: 'C', c: '#00558C', rad: '6px', ls: '0.4px' },
+      { n: 'Aguas CAP', s: 'Comunidades · Caldera', ini: 'A', c: '#0A6F9C', rad: '50%', ls: '0' },
+      { n: 'CMP', s: 'Compañía Minera del Pacífico', ini: 'M', c: '#A4501A', rad: '6px', ls: '1px' },
+      { n: 'Pucobre', s: 'Minería · Atacama', ini: 'P', c: '#B5432B', rad: '50%', ls: '0' },
+      { n: 'SCM Carola', s: 'Minería · Atacama', ini: 'SC', c: '#2E6E33', rad: '6px', ls: '0.2px' },
+      { n: 'Lundin Mining', s: 'Candelaria', ini: 'L', c: '#1F2A37', rad: '50%', ls: '0' },
+      { n: 'Cemin', s: 'Holding minero', ini: 'Ce', c: '#6E4BA3', rad: '6px', ls: '0.4px' },
+      { n: 'CEDETi UC', s: 'Pontificia Universidad Católica', ini: 'UC', c: '#1B4F9C', rad: '50%', ls: '0' },
+      { n: 'Punkrobot', s: 'Animación de Alfadeca TV', ini: 'Pr', c: '#004676', rad: '6px', ls: '0' }
+    ];
+    return {
+      verMetodo: () => { const el = typeof document !== 'undefined' && document.getElementById('ac-metodo'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+      irRecursos: () => { if (this.props.onRecursos) this.props.onRecursos(); },
+      irAyuda: () => { if (this.props.onAyuda) this.props.onAyuda(); },
+      tiles: [
+        { src: '/_blob/2d6d60d11a04e8bdb716b2c8d9d2860a', x: '2%', y: '4%', r: '-6deg', d: '0s', h: '150px' },
+        { src: '/_blob/d23b0f1595990b3dc72085039fc1c242', x: '44%', y: '0%', r: '5deg', d: '-1.5s', h: '140px' },
+        { src: '/_blob/b139e1b2c3bb341f37b2536400ab3850', x: '14%', y: '50%', r: '4deg', d: '-3s', h: '140px' },
+        { src: '/_blob/f7e36b431ef9f6fa4ebd71140b61deab', x: '62%', y: '46%', r: '-5deg', d: '-4.2s', h: '150px' }
+      ],
+      cifras: [
+        { v: String(2018), l: 'Año en que comenzó, en cinco salas de Cerro Navia' },
+        { v: n(51), l: 'Escuelas en la Región de Atacama' },
+        { v: '+' + n(2000).toLocaleString('es-CL'), l: 'Estudiantes en Atacama este año' },
+        { v: n(86) + '%', l: 'Terminó leyendo en 2° básico (2023)' }
+      ],
+      pilares: [
+        { ico: '✋', bg: '#FDE7E7', fg: '#C0353F', t: 'Multisensorial', d: 'Integra memoria visual, auditiva y movimiento para que cada letra se aprenda con todo el cuerpo.' },
+        { ico: 'Aa', bg: '#EEF2F9', fg: '#004676', t: 'Alfabeto y código de colores', d: 'Un alfabeto propio y colores que distinguen vocales y consonantes para facilitar la silabificación.' },
+        { ico: '10', bg: '#FCF6D2', fg: '#8A6D00', t: 'Palabras de alta frecuencia', d: 'Cada semana se enseñan de forma explícita 10 palabras de alta frecuencia, paso a paso.' },
+        { ico: '★', bg: '#E6F3E2', fg: '#2F6B2E', t: 'Docentes acompañados', d: 'Formación, mentorías y monitoreo mensual para tomar decisiones con datos de cada estudiante.' }
+      ],
+      libros: [
+        { l: 'Libro A', fg: '#E4032E', bg: '#FFF6F8', curso: 'No lector → Inicial', d: 'Vocales y primeras consonantes con el código de colores.' },
+        { l: 'Libro B', fg: '#1B7A3D', bg: '#F3FAF5', curso: 'En proceso', d: 'Más consonantes y sílabas: hasta 15 fonemas.' },
+        { l: 'Libro C', fg: '#000000', bg: '#F4F4F4', curso: 'Lector primario', d: 'Conoce el código y lee palabras de hasta 3 sílabas.' },
+        { l: 'Libro D', fg: '#284C9B', bg: '#EEF2FA', curso: 'Comprensivo', d: 'Lee y responde preguntas de comprensión con autonomía.' }
+      ],
+      historia: [
+        { a: '2018', t: 'Alfadeca comienza en cinco salas de clases de Cerro Navia, Santiago.' },
+        { a: '2020', t: 'Nace Alfadeca TV junto a Punkrobot Studios y se emite en TV Educa Chile.' },
+        { a: '2021', t: 'El programa llega a Atacama, con dos escuelas.' },
+        { a: '2023', t: 'El 86% de los estudiantes Alfadeca terminó leyendo en 2° básico.' },
+        { a: '2026', t: 'Más de 2.000 estudiantes en 51 escuelas de Atacama.' }
+      ],
+      programas: [
+        { tag: 'Inclusión', bg: '#F5E6F0', fg: '#8E1F6E', t: 'Trampolín Alfadeca', d: 'Estrategias multisensoriales para estudiantes con necesidades educativas especiales.' },
+        { tag: '2° básico', bg: '#EEF2FA', fg: '#284C9B', t: 'Salto', d: 'Apoyo para estudiantes de 2° básico con rezago lector.' },
+        { tag: 'Transición', bg: '#F3FAF5', fg: '#1B7A3D', t: 'Puente', d: 'Une kínder y 1° básico para empezar el camino lector con ventaja.' },
+        { tag: 'En casa', bg: '#FFF6F8', fg: '#E4032E', t: 'Alfadeca TV', d: 'Capítulos animados para seguir aprendiendo a leer y escribir en familia.' }
+      ],
+      logos: logos.concat(logos).map((x, i) => Object.assign({}, x, { dup: i >= logos.length ? 'true' : 'false', hasImg: !!x.img, noImg: !x.img, img: x.img || '' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Ficha de letra</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>@font-face{font-family:'Sassoon Infant Line';src:url('/_blob/5b10a31138ad1baab223da7ed847ab44') format('truetype');font-weight:400;font-style:normal;font-display:swap}</style>
+<style>@font-face{font-family:'Sassoon Joined ENG';src:url('/_blob/491bbd0de95dc4765cc83ea069560dcc') format('opentype');font-weight:400;font-style:normal;font-display:swap}</style>
+<style>
+body{margin:0}
+.alf-tile{border:1px solid #C9D3DD;background:#FFFFFF;color:#1F2A37;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
+.alf-tile:hover{border-color:#5890C8;box-shadow:0 4px 12px rgba(11,58,91,.08);transform:translateY(-1px)}
+.alf-tile:active{transform:scale(.97)}
+.alf-tile:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-tile-on,.alf-tile-on:hover{background:#DCF2E3;border-color:#3A9B5C;color:#17633A}
+@keyframes alfPop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+.alf-pop{animation:alfPop .28s cubic-bezier(.22,1,.36,1) both}
+</style>
+</helmet>
+<button class="{{ cls }}" aria-pressed="{{ pressed }}" aria-label="{{ aria }}" onClick="{{ toggle }}" style="position: relative; width: {{ w }}; min-height: {{ h }}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: {{ r }}; font-family: 'Inter', system-ui, sans-serif; font-size: {{ fs }}; font-weight: {{ fw }}; cursor: pointer">
+  <sc-if value="{{ plano }}" hint-placeholder-val="{{ false }}"><span>{{ label }}</span></sc-if>
+  <sc-if value="{{ lectura }}" hint-placeholder-val="{{ true }}">
+    <span aria-hidden="true" style="font-family: {{ ff }}; font-weight: 400; font-size: {{ fsL }}; line-height: {{ lh }}; padding: {{ pad }}; letter-spacing: 0; text-align: center; font-feature-settings: 'calt' 1, 'liga' 1">
+      <sc-for list="{{ chars }}" as="ch" hint-placeholder-count="2"><span style="color: {{ ch.color }}">{{ ch.c }}</span></sc-for>
+    </span>
+  </sc-if>
+  <sc-if value="{{ on }}" hint-placeholder-val="{{ false }}">
+    <span class="alf-pop" aria-hidden="true" style="position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%; background: #3A9B5C; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </span>
+  </sc-if>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"a"},"selected":{"editor":"boolean","default":false},"size":{"editor":"enum","options":["md","lg","wide"],"default":"md"},"ligada":{"editor":"boolean","default":false},"plano":{"editor":"boolean","default":false},"onToggle":{"editor":null},"$preview":{"width":148,"height":62}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const controlled = !!this.props.onToggle;
+    const on = controlled ? !!this.props.selected : (st.on ?? !!this.props.selected);
+    const label = this.props.label ?? 'a';
+    const lg = this.props.size === 'lg';
+    const wide = this.props.size === 'wide';
+    const plano = !!this.props.plano;
+    const lig = !!this.props.ligada;
+    return {
+      plano,
+      lectura: !plano,
+      ff: lig ? "'Sassoon Joined ENG', cursive" : "'Sassoon Infant Line', cursive",
+      fsL: lg ? (lig ? '44px' : '40px') : wide ? (lig ? '30px' : '26px') : (lig ? '24px' : '22px'),
+      lh: wide ? '1.25' : '1',
+      pad: wide ? '6px 12px 8px 12px' : '0 0 6px 0',
+      chars: label.split('').map((c) => ({ c, color: 'aeiouáéíóúü'.indexOf(c.toLowerCase()) >= 0 ? '#D12D3E' : '#1D3C8F' })),
+      w: wide ? '230px' : lg ? '150px' : '148px',
+      h: wide ? '72px' : lg ? '92px' : '62px',
+      r: wide ? '10px' : lg ? '8px' : '6px',
+      fs: wide ? '18px' : lg ? '42px' : '20px',
+      fw: wide ? 600 : lg ? 600 : 700,
+      label,
+      on,
+      pressed: on ? 'true' : 'false',
+      aria: label + (on ? ': leída correctamente' : ': sin marcar'),
+      cls: on ? 'alf-tile alf-tile-on' : 'alf-tile',
+      toggle: () => {
+        if (controlled) this.props.onToggle(!on);
+        else this.setState({ on: !on });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

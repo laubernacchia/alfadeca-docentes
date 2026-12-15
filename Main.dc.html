@@ -1,0 +1,1957 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Flujo de monitoreo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}.rc-eq>*{height:100%}
+</style>
+<style>@font-face{font-family:'Sassoon Infant Line';src:url('/_blob/5b10a31138ad1baab223da7ed847ab44') format('truetype');font-weight:400;font-style:normal;font-display:swap}</style>
+<style>
+body{margin:0;background:#EEF2F9}
+a{color:#004676}
+@keyframes alfRise{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes alfFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes alfFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes alfDrawerIn{from{transform:translateX(104%)}to{transform:none}}
+@keyframes alfDrawerOut{from{transform:none}to{transform:translateX(104%)}}
+@keyframes alfDialogIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes alfDialogOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes alfTileA{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes alfTileB{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes alfToastIn{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes alfConfeti{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),105vh,0) rotate(var(--rot))}}
+@keyframes alfPopIn{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes alfCelebrate{0%{opacity:0;transform:translateY(18px) scale(.88)}55%{opacity:1;transform:translateY(-6px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes alfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.alf-rise{animation:alfRise .6s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes alfRiseB{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.alf-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:50;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:alfFadeIn .4s ease both}
+.alf-ovl-out{animation:alfFadeOut .3s ease both}
+.alf-drawer{position:fixed;top:56px;right:0;bottom:0;z-index:51;width:min(500px,100%);box-sizing:border-box;background:#FFFFFF;border-radius:24px 0 0 24px;box-shadow:-18px 0 48px rgba(11,30,48,.18);overflow-y:auto;animation:alfDrawerIn .6s cubic-bezier(.32,.72,0,1) both}
+.alf-drawer-out{animation:alfDrawerOut .34s cubic-bezier(.4,0,1,1) both}
+.alf-modal-wrap{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:51;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none}
+.alf-modal{pointer-events:auto;animation:alfDialogIn .5s cubic-bezier(.32,.72,0,1) both}
+.alf-modal-out{animation:alfDialogOut .26s ease both}
+.alf-tile-in{animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.alf-toast{animation:alfToastIn .4s cubic-bezier(.32,.72,0,1) both}
+.alf-confeti{position:absolute;top:-24px;opacity:0;animation-name:alfConfeti;animation-timing-function:cubic-bezier(.25,.6,.45,1);animation-fill-mode:forwards}
+.alf-pop-in{animation:alfPopIn .5s cubic-bezier(.22,1,.36,1) .25s backwards}
+.alf-cel-img{animation:alfCelebrate .8s cubic-bezier(.22,1,.36,1) .15s backwards}
+.alf-cel-float{animation:alfFloat 3.2s ease-in-out 1s infinite}
+.alf-help a{color:#004676;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.alf-help a:hover{color:#004676}
+.alf-x{transition:background-color .2s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.alf-x:hover{background:#EEF2F9;transform:rotate(90deg)}
+.alf-x:focus-visible,.alf-sec:focus-visible,.alf-acc:focus-visible,.alf-seg-btn:focus-visible,.alf-all:focus-visible,.alf-date-in:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-sec{transition:background-color .2s ease}
+.alf-sec:hover{background:#EEF2F9}
+.alf-opt{transition:background-color .15s ease}
+.alf-opt:hover{background:#EEF2F9}
+.alf-date{border:1px solid #C9D3DD;transition:border-color .2s ease,box-shadow .2s ease}
+.alf-date:hover{border-color:#5890C8}
+.alf-date:focus-within{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
+.alf-acc{transition:background-color .2s ease}
+.alf-acc:hover{background:#EEF2F9}
+.alf-acc-body{display:grid;transition:grid-template-rows .45s cubic-bezier(.32,.72,0,1),opacity .35s ease}
+.alf-seg-btn{transition:color .3s ease}
+.tx-wrap{display:flex;flex-direction:column;gap:16px;width:100%;max-width:830px;align-self:center;padding:24px 0 28px 0}
+.tx-card{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border:1px solid #DCE3EA;border-radius:16px;background:#FFFFFF}
+.tx-texto{flex-direction:row;align-items:flex-start;gap:14px;background:#F8FAFD}
+.tx-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center}
+.tx-head{display:flex;flex-direction:column;gap:4px}
+.tx-h{margin:0;font-size:20px;line-height:26px;font-weight:700;color:#1F2A37}
+.tx-sub{font-size:15px;line-height:20px;color:#5F6B78}
+.tx-crono{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding:14px 18px;border-radius:14px;background:#F4F6F8}
+.tx-time{font-size:40px;line-height:48px;font-weight:800;color:#004676;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.tx-card .alf-seg{align-self:flex-start}
+.tx-res{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.alf-all{transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.alf-all:hover{background:#EEF2F9;border-color:#C9D6E3}
+.alf-all:active{transform:scale(.98)}
+.alf-chip{transition:transform .2s ease}
+@keyframes alfWave{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-8deg)}45%{transform:rotate(14deg)}60%{transform:rotate(-4deg)}75%{transform:rotate(8deg)}}
+.alf-wave{display:inline-block;transform-origin:70% 75%;animation:alfWave 1.1s ease-in-out .5s 3}
+@media (prefers-reduced-motion:reduce){.alf-wave{animation:none}}
+@keyframes alfMascot{0%{opacity:0;transform:translateY(14px) rotate(-6deg)}60%{opacity:1;transform:translateY(-3px) rotate(2deg)}100%{opacity:1;transform:none}}
+.alf-mascot{animation:alfMascot .9s cubic-bezier(.22,1,.36,1) .35s backwards}
+@media (max-width:720px){.alf-mascot{display:none}}
+.alf-qa{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background-color .25s ease,border-color .25s ease}
+.alf-qa:hover,.alf-qa:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);background:#FFFFFF !important;border-color:#DCE3EA !important}
+@property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+.alf-qa::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:16px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.alf-qa:hover::after,.alf-qa:focus-visible::after{animation:alfQaSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.alf-qa:active::after{animation:alfQaSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@keyframes alfQaSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes alfQaSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+.alf-qa-go{background:transparent;color:#004676;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.alf-qa:hover .alf-qa-go,.alf-qa:focus-visible .alf-qa-go{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.alf-qa:active{transform:translateY(-1px) scale(.99)}
+.alf-nt-cta{color:#004676}
+.alf-nt-ctal{background-image:linear-gradient(currentColor,currentColor);background-size:0% 1.5px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:2px;transition:background-size .35s cubic-bezier(.22,1,.36,1)}
+.alf-nt-cta:hover .alf-nt-ctal{background-size:100% 1.5px}
+.alf-nt-arr{width:24px;height:24px;border-radius:50%;background:#EEF2F9;color:#004676;display:inline-flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .25s ease,color .25s ease}
+.alf-nt-cta:hover .alf-nt-arr{transform:translateX(4px);background:#004676;color:#FFFFFF}
+.alf-nt-cta:active .alf-nt-arr{transform:translateX(6px) scale(.92)}
+.alf-nt-body:hover .alf-nt-desc{color:#3B4652}
+.alf-nt-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s ease}
+.alf-ntg:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-nt-cta:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-qa:focus-visible,.alf-lnk:focus-visible,.alf-kebab:focus-visible,.alf-nt-body:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-lnk{color:#004676;font-weight:700;text-decoration:underline;text-underline-offset:3px;background:transparent;border:0;cursor:pointer;font-family:inherit;padding:0;transition:color .2s ease}
+.alf-lnk:hover{color:#004676}
+.alf-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.alf-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.08)}
+.alf-card-btn:hover{border-color:#DCE3EA}
+.alf-thumb{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.alf-card-btn:hover .alf-thumb{transform:scale(1.04)}
+.alf-card-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-card-arrow{position:absolute;right:10px;bottom:10px;width:22px;height:22px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.alf-card-btn:hover .alf-card-arrow{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.alf-qa-soon::after{display:none}
+.alf-qa-soon,.alf-qa-soon:hover,.alf-qa-soon:active{transform:none;box-shadow:none;background:#F6F7F9 !important;border:1.5px dashed #B8C2CD !important;cursor:not-allowed}
+.alf-soon-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;margin-bottom:0;border-radius:14px;background:#FFE3BC;color:#8A4A00;font-size:15px;font-weight:700}
+.alf-qa-soon .alf-soon-tag{position:absolute;top:-14px;right:12px;box-shadow:0 0 0 3px #FFFFFF}
+@keyframes alfTrack{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.alf-track{transform-origin:left center;animation:alfTrack .5s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes alfNode{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.alf-node{animation:alfNode .45s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes alfOutDlg{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.alf-logout{pointer-events:auto;animation:alfOutDlg .45s cubic-bezier(.32,.72,0,1) both}
+.alf-logout-out{animation:alfDialogOut .24s ease both}
+@keyframes alfBye{from{opacity:0}to{opacity:1}}
+.alf-bye{animation:alfBye .6s ease both}
+.alf-nt{animation:alfRise .5s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes alfNtOut{to{opacity:0;transform:translateX(40px)}}
+.alf-nt-out{animation:alfNtOut .3s cubic-bezier(.4,0,1,1) forwards}
+.alf-nt-body{transition:background-color .2s ease}
+.alf-kebab{transition:background-color .2s ease}
+.alf-kebab:hover{background:rgba(11,58,91,.08)}
+@media (max-width:860px){.alf-ovl,.alf-modal-wrap{left:0}}
+@media (prefers-reduced-motion:reduce){.alf-confeti{display:none}.alf-rise,.alf-ovl,.alf-drawer,.alf-modal,.alf-tile-in,.alf-toast,.alf-cel-img,.alf-cel-float{animation:none}}
+@property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+.alf-card-btn{position:relative}
+.alf-card-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);border-color:#DCE3EA}
+.alf-card-btn::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:16px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.alf-card-btn:hover::after,.alf-card-btn:focus-visible::after{animation:alfSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.alf-card-btn:active::after{animation:alfSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@keyframes alfSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes alfSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+.av-span{grid-column:span 2}
+@media (max-width:700px){.av-span{grid-column:auto}}
+.act-play{transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.act-card:hover .act-play{transform:translate(-50%,-50%) scale(1.1)}
+.act-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.act-tile{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.act-card:hover .act-tile{transform:scale(1.05)}
+.pt-scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
+.pt-flag{transform:translateX(-50%)}
+@keyframes ptNode{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.pt-n{animation:ptNode .45s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes ptPulse{0%{box-shadow:0 0 0 0 rgba(232,116,42,.45)}100%{box-shadow:0 0 0 10px rgba(232,116,42,0)}}
+.pt-esp{animation:ptNode .45s cubic-bezier(.22,1,.36,1) backwards,ptPulse 1.8s ease-out 1s 3}
+.mc-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.mc-pair{display:contents}
+@media (max-width:1280px){.mc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mc-grid>.mc-card:first-child{grid-column:1 / -1}}
+@media (max-width:760px){.mc-grid{grid-template-columns:minmax(0,1fr)}}
+.mc-seg{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:14px 16px 14px 16px;min-height:96px;box-sizing:border-box}
+.mc-lbl{font-size:20px;line-height:26px;font-weight:700;color:#1F2A37}
+.mc-val{font-size:23px;line-height:30px;font-weight:700;color:#1F2A37}
+.mc-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:15px;line-height:20px;color:#5F6B78}
+.mc-div{flex:0 0 1px;align-self:stretch;margin:12px 0;background:#E3E8EF}
+.mc-btn{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:14px 44px 14px 16px;min-height:84px;border:1px solid #DCE3EA;border-radius:16px;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;transition:background-color .2s ease}
+.mc-btn{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background-color .25s ease}
+.mc-btn:hover{background:#FFFFFF;transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);border-color:#DCE3EA}
+.mc-btn::after{content:"";position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:16px;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.mc-btn:hover::after,.mc-btn:focus-visible::after{animation:alfSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.mc-btn:active::after{animation:alfSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.mc-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.mc-toggle{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;margin-left:-12px;border:0;border-radius:10px;background:transparent;color:#004676;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .2s ease}
+.mc-toggle:hover{background:#EEF2F9}
+.mc-toggle:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.mc-lista{display:inline-flex;align-items:center;gap:4px;align-self:stretch;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#004676;font-family:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer;transition:background-color .2s ease}
+.mc-lista:hover{background:#EEF2F9}
+.mc-lista:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.mc-arr{position:absolute;right:10px;bottom:10px;width:22px;height:22px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+.mc-btn:hover .mc-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+@media (max-width:640px){.mc-card{flex-direction:column}.mc-div{margin:0 12px;flex:0 0 1px;height:1px;align-self:auto}}
+.mc-stack{display:flex;flex-direction:column;gap:20px}
+.mc-row2{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media (max-width:1100px){.mc-row2{grid-template-columns:minmax(0,1fr)}}
+.mc-row2>.mc-mini{height:auto}
+@media (max-width:1180px){.mc-row2{grid-template-columns:minmax(0,1fr)}}
+.epm{container-type:inline-size}
+@container (max-width:620px){.epm-top .alf-cta{width:100%}.epm-grid{grid-template-columns:minmax(0,1fr)}.epm-res-col{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid #E3E8EF}}
+.epm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.epm{display:flex;flex-direction:column;gap:16px;padding:20px 24px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF}
+.epm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 28px;align-items:stretch}
+.epm-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.epm-res-col{padding-left:28px;border-left:1px solid #E3E8EF;gap:8px}
+.epm-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.epm-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#FDE7E7;color:#C0353F;display:flex;align-items:center;justify-content:center}
+.epm-tit{font-size:20px;line-height:26px;font-weight:700;color:#1F2A37}
+.epm-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:#FDE7E7;color:#A0283A;font-size:15px;font-weight:700}
+.epm-kpi{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#1F2A37;margin-top:4px}
+.epm-kpi strong{font-size:32px;line-height:36px;font-weight:800}
+.epm-kpi-de{font-size:20px;font-weight:700}
+.epm-kpi-u{font-size:16px;font-weight:600;color:#3B4652}
+.epm-bar{display:block;height:8px;border-radius:4px;background:#EEF1F4;overflow:hidden}
+.epm-bar>span{display:block;height:100%;border-radius:4px;background:#E0455F}
+.epm-sub{font-size:15px;line-height:20px;color:#5F6B78}
+.epm-res-t{font-size:16px;line-height:22px;font-weight:700;color:#1F2A37}
+.epm-res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;flex:1 1 auto}
+.epm-res{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:14px 16px;border:0;border-radius:14px;font-family:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.epm-res strong{font-size:40px;line-height:44px;font-weight:800;color:#1F2A37}
+.epm-res-l{font-size:16px;line-height:20px;font-weight:700}
+.epm-res-arr{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .3s ease,background-color .2s ease,color .2s ease}
+.epm-res:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,58,91,.10)}
+.epm-res:hover .epm-res-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.epm-res:focus-visible,.epm-cta:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.epm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.epm-fecha{margin-top:-6px;display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:18px;color:#6B7684}
+.epm-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#004676;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.epm-cta:hover{background:#EEF2F9;color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.18)}
+.epm-cta:active{transform:scale(.98)}
+@media (max-width:860px){.epm-grid{grid-template-columns:minmax(0,1fr)}.epm-res-col{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid #E3E8EF}}
+@media (max-width:480px){.epm-cta{width:100%;justify-content:center}}
+.mc-grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media (max-width:1100px){.mc-grid2{grid-template-columns:minmax(0,1fr)}}
+.mc-plan{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:20px 24px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF;color:#1F2A37;text-align:left}
+.mc-plan-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.mc-plan-tl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+@media (max-width:767px){.mc-plan-top{display:contents}.mc-plan-tl{order:1}.mc-plan-main{order:2}.mc-ref{order:3}.mc-plan-top>.alf-cta{order:4;width:100%;justify-content:center}}
+.mc-hoy{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;row-gap:12px;align-items:center}
+.mc-hoy-izq,.mc-hoy-cta{display:contents}
+.mc-hoy-izq>*{grid-column:1;margin:0 !important;min-width:0}
+.mc-hoy-cta>*{grid-column:2;justify-self:end}
+.mc-hoy-izq>:nth-child(1),.mc-hoy-cta>:nth-child(1){grid-row:1}
+.mc-hoy-izq>:nth-child(2),.mc-hoy-cta>:nth-child(2){grid-row:2}
+.mc-hoy-izq>:nth-child(3),.mc-hoy-cta>:nth-child(3){grid-row:3}
+.mc-hoy-cta .alf-cta{gap:10px}
+.mc-plan{container-type:inline-size}
+@container (max-width:720px){.mc-hoy{display:flex;flex-direction:column;align-items:stretch;gap:16px}.mc-hoy-izq{display:flex;flex-direction:column;gap:10px}.mc-hoy-cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:16px;border-top:1px solid #E3E8EF}.mc-hoy-cta>*{justify-self:auto}.mc-hoy-cta>span:last-child{text-align:left !important}}
+@media (max-width:767px){.mc-hoy-cta .alf-cta{width:100%;justify-content:center}.mc-hoy-cta>span{max-width:none !important}}
+.mc-plan-main{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:12px 28px}
+@media (max-width:767px){.mc-plan-main{display:flex;flex-wrap:wrap;justify-content:space-between}}
+.mc-plan-info{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.mc-days-wrap{display:inline-flex;align-items:center;gap:12px}
+.mc-days{display:inline-flex;align-items:center}
+.mc-dot{flex:0 0 auto;width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:3px solid transparent;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
+.mc-dline{flex:0 0 auto;width:14px;height:3px;border-radius:2px}
+.mc-plan-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.mc-lnk{display:inline-flex;align-items:center;gap:8px;padding:6px 4px;border:0;background:transparent;font-family:inherit;font-size:16px;line-height:20px;font-weight:700;color:#004676;cursor:pointer}
+.mc-lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.mc-lnk:hover .alf-ctx-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.mc-lnk:focus-visible{outline:2px solid #5890C8;outline-offset:2px;border-radius:8px}
+.mc-ref{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border:0;border-radius:14px;background:#EAF1F9}
+.mc-ref-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.mc-ref-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.mc-ref-foot .mc-lnk{margin-left:auto}
+.mc-ref-alert{display:inline-flex;align-items:center;gap:5px;padding-left:40px;font-size:15px;line-height:20px}
+.mc-ref-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding-left:40px;font-size:15px;line-height:20px;color:#5F6B78}
+.mc-mini-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.mc-ico-md{width:40px;height:40px;border-radius:12px}
+.mc-kpi{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#1F2A37}
+.mc-kpi strong{font-size:32px;line-height:36px;font-weight:800}
+.mc-kpi-de{font-size:20px;font-weight:700}
+.mc-kpi-u{font-size:16px;font-weight:600;color:#3B4652}
+.mc-bar{display:block;height:8px;border-radius:4px;background:#EEF1F4;overflow:hidden}
+.mc-bar>span{display:block;height:100%;border-radius:4px}
+.mc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.mc-foot .alf-ctx{margin:0 0 0 auto;padding:0;align-self:auto}
+.mc-plan:hover{box-shadow:0 10px 24px rgba(11,58,91,.10)}
+.mc-plan:focus-visible,.mc-mini:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.mc-plan-row{display:flex;align-items:stretch;gap:0}
+.mc-plan-seg{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;padding-right:18px}
+.mc-plan-seg+.mc-plan-div+.mc-plan-seg{padding:0 0 0 18px}
+.mc-plan-div{flex:0 0 1px;background:#C9D6E3}
+.mc-plan-h{display:flex;align-items:center;gap:10px;font-size:20px;line-height:26px;font-weight:700;color:#1F2A37}
+.mc-plan-val{font-size:32px;line-height:40px;font-weight:800;color:#1F2A37;white-space:nowrap}
+.mc-plan-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;line-height:20px;color:#3B4652}
+.mc-plan-cta{align-self:flex-end;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 8px 0 18px;border-radius:20px;background:#004676;color:#FFFFFF;font-size:16px;font-weight:800}
+.mc-plan-prog{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.mc-plan-plbl{font-size:15px;font-weight:700;color:#3B4652}
+.mc-plan-pleg{font-size:15px;color:#3B4652}
+.mc-plan-arr{width:26px;height:26px;border-radius:50%;background:#FFFFFF;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.mc-plan:hover .mc-plan-arr{transform:translateX(3px)}
+.mc-ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.mc-ico-plan{width:40px;height:40px;border-radius:12px;background:#EEF2F9;color:#004676}
+.mc-ico-big{width:48px;height:48px;border-radius:14px}
+.mc-head{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.mc-sel{display:inline-flex;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:999px;background:#FFFFFF}
+.mc-selb{height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#1F2A37;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .2s ease,color .2s ease;white-space:nowrap}
+.mc-selb:hover{background:#EEF2F9}
+.mc-selb-on,.mc-selb-on:hover{background:#004676;color:#FFFFFF}
+.mc-selb:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.mc-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.mc-col>.mc-plan{flex:1 1 auto}
+.mc-col>.mc-mini{flex:0 0 auto}
+.mc-mon{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF;min-width:0}
+.mc-res-box{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px solid #E3E8EF}
+.mc-res-ref{display:flex;align-items:flex-start;gap:6px;font-size:15px;line-height:20px;color:#5F6B78}
+.mc-res-ref svg{flex:0 0 auto;margin-top:1px}
+.mc-res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.mc-res{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border:0;border-radius:14px;font-family:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.mc-res strong{font-size:40px;line-height:44px;font-weight:800;color:#1F2A37}
+.mc-res-l{font-size:16px;line-height:20px;font-weight:700}
+.mc-res-arr{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .3s ease,background-color .2s ease,color .2s ease}
+.mc-res:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,58,91,.10)}
+.mc-res:hover .mc-res-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.mc-res:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.mc-mon-foot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}
+.mc-mon-fecha{flex:1 1 0;min-width:0;font-size:15px;line-height:20px;color:#5F6B78}
+.mc-mon-foot .alf-cta{flex:0 0 auto}
+@media (max-width:480px){.mc-mon-foot{flex-wrap:wrap}.mc-mon-fecha{flex:1 1 100%}.mc-mon-foot .alf-cta{flex:1 1 100%;justify-content:center}}
+@media (max-width:1100px){.mc-col{display:contents}.mc-col>.mc-plan{order:1}.mc-mon{order:2}.mc-col>.mc-mini{order:3}}
+.mc-mon-foot .alf-cta{gap:10px}
+.mc-side{display:flex;flex-direction:column;gap:14px}
+@media (max-width:1100px) and (min-width:641px){.mc-side{flex-direction:row}.mc-side>*{flex:1 1 0;min-width:0}}
+.mc-mini{position:relative;flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:12px;padding:20px 24px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer}
+.mc-mini:hover .alf-card-arrow{transform:translateX(2px);background:#004676;color:#FFFFFF}
+.mc-mini-body{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:2px}
+@media (max-width:640px){.mc-plan-row{flex-direction:column;gap:16px}.mc-plan-div{height:1px}.mc-plan-seg,.mc-plan-seg+.mc-plan-div+.mc-plan-seg{padding:0}}
+.alf-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#004676;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.alf-cta:hover{background:#EEF2F9;color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.18)}
+.alf-cta:active{transform:scale(.98)}
+.alf-cta:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-h2ico{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.alf-ctx{margin-top:auto;padding-top:8px;align-self:flex-end;display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:20px;font-weight:700;color:#004676;white-space:nowrap}
+.alf-ctx-arr{width:24px;height:24px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
+body :is(.alf-card,.sp-card,.ea-card,.mc-mini,.ap-card,.mc-plan,.rc-card,.dv-plan,.dv-prac):hover .alf-ctx-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
+body :is(.alf-card,.sp-card,.ea-card,.mc-mini,.ap-card,.mc-plan,.rc-card,.dv-plan,.dv-prac):hover .alf-ctx{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.dv-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:stretch}
+@media (max-width:1200px){.dv-grid{grid-template-columns:minmax(0,1fr)}}
+.dv-plan{position:relative;display:flex;flex-direction:column;gap:22px;padding:18px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer}
+.dv-plan-row{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.dv-plan-col{display:flex;flex-direction:column;gap:2px}
+.dv-plan-col+.dv-plan-col{padding-left:20px;border-left:1px solid #E3E8EF}
+@media (max-width:560px){.dv-plan-row{grid-template-columns:1fr}.dv-plan-col+.dv-plan-col{padding-left:0;border-left:0}}
+.dv-side{display:flex;flex-direction:column;gap:14px}
+.dv-side>*{flex:1 1 auto}
+.dv-prac-body{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}
+.dv-prac-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 12px}
+.dv-prac-foot .alf-ctx{margin:0 0 0 auto;padding:0;align-self:auto}
+.dv-prac{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer}
+/* Hover único para todas las cards: elevación, sombra y borde con barrido (igual a las acciones principales) */
+body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan){position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .25s ease}
+body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10)}
+body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):active{transform:translateY(-1px) scale(.99)}
+body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan)::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):hover::after,body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):focus-within::after{animation:alfQaSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@media (prefers-reduced-motion:reduce){body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan),body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):hover{transform:none}body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan)::after{animation:none !important}}
+.alf-mhead{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:60px;padding:0 8px;background:#004676;color:#FFFFFF}
+.alf-mbtn{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.alf-mbtn:hover{background:rgba(255,255,255,.12)}
+.alf-mbtn:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+.alf-mback{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.5);animation:alfMFade .25s ease both}
+.alf-mdrawer{position:fixed;top:0;left:0;bottom:0;z-index:91;width:300px;max-width:86vw;overflow-y:auto;background:#004676;box-shadow:8px 0 24px rgba(0,0,0,.25);animation:alfMIn .35s cubic-bezier(.32,.72,0,1) both}
+@keyframes alfMFade{from{opacity:0}}
+@keyframes alfMIn{from{transform:translateX(-100%)}}
+@media (max-width:767px){.alf-main{padding:16px 12px 32px 12px !important}}
+@media (prefers-reduced-motion:reduce){.alf-mback,.alf-mdrawer{animation:none}}
+.alf-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border:1px solid #C9D3DD;border-radius:24px;background:#FFFFFF;box-sizing:border-box;max-width:100%}
+.alf-seg button{display:inline-flex !important;align-items:center;justify-content:center;gap:8px;width:auto !important;height:36px !important;min-height:36px !important;padding:0 16px !important;border:0 !important;border-radius:999px !important;background:transparent !important;color:#1F2A37 !important;box-shadow:none !important;font-family:inherit;font-size:16px !important;font-weight:700 !important;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.alf-seg button:hover{background:#EEF2F9 !important}
+.alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
+.tx-calseg button[aria-checked="true"]{background:var(--c) !important;color:var(--t) !important;box-shadow:inset 0 0 0 2px var(--b)}
+.tx-help{width:28px;height:28px;border:1.5px solid #5890C8;border-radius:50%;background:#FFFFFF;color:#004676;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.tx-help:hover,.tx-help[aria-expanded="true"]{background:#EEF2F9}
+.tx-help:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.tx-def{position:relative;margin-top:8px;width:min(640px,100%);box-sizing:border-box;padding:14px 16px 12px;border:1px solid #DCE3EA;border-radius:14px;background:#FFFFFF;box-shadow:0 14px 34px rgba(11,58,91,.16)}
+.tx-def dl{margin:8px 0 0;display:grid;grid-template-columns:130px 1fr;gap:8px 12px;font-size:15px;line-height:20px}
+.tx-def dt{font-weight:700;color:#1F2A37}
+.tx-def dd{margin:0;color:#3B4652}
+.tx-def dd em{display:block;font-style:normal;color:#5F6B78}
+.alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #E4ECF5; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+  <div style="flex: 0 0 {{ sbW }}; width: {{ sbW }}; max-width: 100%; position: sticky; top: 0; height: 100vh; align-self: flex-start; z-index: 5; overflow: hidden; display: flex; flex-direction: column; background: {{ sbBg }}; border-right: 1px solid {{ sbBd }}; transition: flex-basis .55s cubic-bezier(.32,.72,0,1), width .55s cubic-bezier(.32,.72,0,1)">
+    <dc-import name="Sidebar" azul="{{ menuAzul }}" onAzul="{{ setMenuAzul }}" active="{{ navActive }}" sub="{{ navSub }}" collapsed="{{ collapsed }}" onToggle="{{ toggleSb }}" onNavigate="{{ navigate }}" hint-size="280px,900px"></dc-import>
+  </div>
+  </sc-if>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+    <div style="position: relative; z-index: 20">
+      <dc-import name="Topbar" offline="{{ true }}" unread="{{ unread }}" unreadN="{{ unreadN }}" bellOpen="{{ drawerNotif }}" onBell="{{ openNotif }}" onAyuda="{{ goAyuda }}" onSalir="{{ askSalir }}" hint-size="100%,56px"></dc-import>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <header class="alf-mhead">
+        <button class="alf-mbtn" onClick="{{ openMob }}" aria-label="Abrir menú" aria-expanded="{{ mobMenuAria }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+        <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="height: 26px; width: auto; display: block; filter: brightness(0) invert(1)">
+        <span style="flex: 1 1 auto"></span>
+        <button class="alf-mbtn" onClick="{{ openNotif }}" aria-label="{{ bellAria }}" style="position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #E0455F; color: #FFFFFF; font-size: 15px; font-weight: 800; line-height: 20px; text-align: center">{{ unreadN }}</span></sc-if></button>
+      </header>
+    </sc-if>
+    <sc-if value="{{ mobMenu }}" hint-placeholder-val="{{ false }}">
+      <div class="alf-mback" onClick="{{ closeMob }}" aria-hidden="true"></div>
+      <div class="alf-mdrawer" role="dialog" aria-modal="true" aria-label="Menú">
+        <dc-import name="Sidebar" azul="{{ menuAzul }}" onAzul="{{ setMenuAzul }}" active="{{ navActive }}" sub="{{ navSub }}" collapsed="{{ false }}" onToggle="{{ closeMob }}" onNavigate="{{ navigate }}" hint-size="300px,900px"></dc-import>
+      </div>
+    </sc-if>
+    <main class="alf-main" style="display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 40px 24px">
+      <sc-if value="{{ isEvaluaciones }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="EvaluacionesProgreso" sbW="{{ sbW }}" curso="{{ cursoSel }}" onCurso="{{ setCursoSel }}" onIniciar="{{ goSetupFromHome }}" onToast="{{ toastFn }}" onMonitorear="{{ monitorearDe }}" hint-size="100%,900px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isPerfil }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="PerfilSuperProfe" sbW="{{ sbW }}" celebrar="{{ celebrarLogro }}" onCelebrado="{{ logroVisto }}" onRecursos="{{ goRecursos }}" destacar="{{ destacarMon }}" destacarN="{{ destacarN }}" visitaSol="{{ visitaSol }}" onVisita="{{ abrirVisita }}" hint-size="100%,1100px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isAvance }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="AvancePasos" sbW="{{ sbW }}" curso="{{ cursoSel }}" onCurso="{{ setCursoSel }}" onRecursos="{{ goRecursos }}" hint-size="100%,1000px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isRecursos }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Recursos" sbW="{{ sbW }}" hint-size="100%,900px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isAcerca }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="AcercaDe" onAyuda="{{ goAyuda }}" onRecursos="{{ goRecursos }}" hint-size="100%,2600px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isAyuda }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Ayuda" onBack="{{ goInicio }}" hint-size="100%,1100px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isApoyo }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="EstudiantesApoyo" onBack="{{ goInicio }}" onMonitoreo="{{ goSetupFromHome }}" onToast="{{ toastFn }}" hint-size="100%,700px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isCurso }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="EstudiantesApoyo" filtro="{{ filtroLista }}" curso="{{ cursoSel }}" onCurso="{{ setCursoSel }}" onBack="{{ goInicio }}" onMonitoreo="{{ goSetupFromHome }}" onToast="{{ toastFn }}" hint-size="100%,1400px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Stepper" step="{{ step }}" checks="{{ checks }}" labels="{{ stepLabels }}" hint-size="100%,64px"></dc-import>
+      </sc-if>
+
+      <sc-if value="{{ isInicio }}" hint-placeholder-val="{{ true }}">
+        <section class="alf-rise" style="position: relative; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+          <p style="margin: 0; font-size: 16px; line-height: 20px; color: #5F6B78">Miércoles, 20 May, 2026</p>
+          <h1 style="margin: 4px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676"><span class="alf-wave" aria-hidden="true">👋</span> Hola, María. ¿Qué deseas hacer hoy?</h1>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 24px">
+            <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+              <button class="{{ q.cls }}" onClick="{{ q.go }}" aria-disabled="{{ q.dis }}" aria-label="{{ q.aria }}" style="animation-delay: {{ q.delay }}; position: relative; display: flex; align-items: flex-start; gap: 14px; box-sizing: border-box; padding: 14px 16px; border: 1px solid {{ q.bd }}; border-radius: 16px; background: {{ q.cardBg }}; font-family: inherit; text-align: left; cursor: {{ q.cursor }}">
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px; background: {{ q.bg }}; display: flex; align-items: center; justify-content: center">
+                  <span style="font-size: 26px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; filter: {{ q.emoFilter }}">{{ q.emoji }}</span>
+                </span>
+                <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                  <sc-if value="{{ q.soon }}" hint-placeholder-val="{{ false }}"><span class="alf-soon-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Próximamente</span></sc-if>
+                  <span style="font-size: 20px; line-height: 26px; font-weight: 700; color: {{ q.tFg }}">{{ q.t }}</span>
+                  <span style="font-size: 15px; line-height: 20px; color: {{ q.dFg }}">{{ q.d }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+
+        <section class="alf-rise" style="animation-delay: .1s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
+            <div class="mc-head">
+              <span class="alf-h2ico" aria-hidden="true" style="background: #EEEAF8; color: #5B3FA0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19.5a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M21 19.5a6 6 0 0 0-3.5-5.4"></path></svg></span>
+              <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <h2 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800; color: #004676">{{ hc.nombre }}</h2>
+                <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 15px; line-height: 20px; color: #5F6B78"><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">·</span><a href="#" class="alf-lnk" onClick="{{ hc.goLista }}" aria-label="{{ hc.ariaLista }}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19.5a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M21 19.5a6 6 0 0 0-3.5-5.4"></path></svg><span>{{ hc.n }}&nbsp;estudiantes</span></a></p>
+              </div>
+            </div>
+            <div role="radiogroup" aria-label="Elegir curso" class="mc-sel alf-seg">
+              <sc-for list="{{ cursosHome }}" as="ch" hint-placeholder-count="2"><button role="radio" aria-checked="{{ ch.on }}" class="{{ ch.cls }}" onClick="{{ ch.pick }}">{{ ch.l }}</button></sc-for>
+            </div>
+          </div>
+          <sc-for list="{{ misCursos }}" as="c" hint-placeholder-count="2">
+            <div class="mc-curso" style="padding-top: {{ c.padTop }}; margin-top: {{ c.mTop }}; border-top: {{ c.borde }}">
+              <sc-if value="{{ c.abierto }}" hint-placeholder-val="{{ true }}">
+              <div class="alf-rise">
+              
+              <div class="mc-stack" style="margin-top: 20px">
+                  <div class="mc-row2">
+                  <div class="mc-plan">
+                  <div class="mc-hoy">
+                    <div class="mc-hoy-izq">
+                      <span class="mc-plan-h"><span class="mc-ico mc-ico-plan" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.5 12h7M12.5 8.5l3.5 3.5-3.5 3.5"></path></svg></span>Clase de hoy</span>
+                      <span style="display: flex; flex-wrap: wrap; align-items: baseline; margin-top: 14px; gap: 4px 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ c.pasoTit }}</strong><span style="font-size: 16px; color: #5F6B78">{{ c.pasoDe }}</span><span style="display: inline-flex; align-self: center; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ c.libro.bg }}; color: {{ c.libro.fg }}; font-weight: 700; white-space: nowrap">{{ c.libro.l }}</span></span>
+                      <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 15px; line-height: 20px">
+                        <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ c.rtBg }}; color: {{ c.rtFg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ c.rtDot }}"></span>{{ c.rtTxt }}</span>
+                        <span style="color: #3B4652">Esperado a esta fecha: <strong style="font-weight: 700; color: #1F2A37">{{ c.espTxt }}</strong></span>
+                        <sc-if value="{{ c.alerta }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FFF1DC; color: #8A4A00; font-size: 15px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg>Se avisó a tu mentora</span></sc-if>
+                      </div>
+                    </div>
+                    <div class="mc-hoy-cta">
+                      <button class="alf-cta" onClick="{{ c.goAvance }}" aria-label="{{ c.ariaRegistrar }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>Registrar clase de hoy</button>
+                      <span style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-weight: 700; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg>{{ c.semana }}</span>
+                      <span style="max-width: 280px; text-align: right; font-size: 15px; line-height: 20px; color: #3B4652">Marca el Día&nbsp;{{ c.diaHoy }} como enseñado y libera su contenido en la app de casa.</span>
+                    </div>
+                  </div>
+                  </div>
+                  <button class="alf-card mc-mini" onClick="{{ c.goActivos }}" aria-label="{{ c.ariaActivos }}">
+                    <span class="mc-mini-head"><span class="mc-ico mc-ico-md" aria-hidden="true" style="background: #FDEEE3; color: #A1461F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5h-6v5.5H5.5A1.5 1.5 0 0 1 4 19z"></path></svg></span><span class="mc-lbl">Activos en la App · en casa</span></span>
+                    <span class="mc-kpi"><strong>{{ c.activos }}</strong><span class="mc-kpi-de">de&nbsp;{{ c.n }}</span><span class="mc-kpi-u">estudiantes</span></span>
+                    <span class="mc-bar" aria-hidden="true"><span style="width: {{ c.actPct }}; background: #F5901F"></span></span>
+                    <span class="mc-foot"><span class="mc-sub">Ingresaron esta semana</span><span class="alf-ctx" aria-hidden="true">Ver estudiantes<span class="alf-ctx-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span>
+                  </button>
+                  </div>
+                  <section class="epm" aria-label="Monitoreo">
+                    <div class="epm-top"><span class="epm-head"><span class="epm-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span><span class="epm-tit">Monitoreo&nbsp;{{ c.mon }}&nbsp;de&nbsp;{{ c.monTot }}</span><span class="epm-chip" style="background: {{ c.monChipBg }}; color: {{ c.monChipFg }}">{{ c.monEstadoTxt }}</span></span><button class="alf-cta" onClick="{{ c.monGo }}" aria-label="{{ c.ariaMon }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg>{{ c.monCta }}</button></div>
+                    <div class="epm-grid">
+                      <div class="epm-col">
+                        <span class="epm-kpi"><strong>{{ c.monHechos }}</strong><span class="epm-kpi-de">de&nbsp;{{ c.n }}</span><span class="epm-kpi-u">estudiantes ya monitoreados</span></span>
+                        <span class="epm-bar" aria-hidden="true"><span style="width: {{ c.monPct }}"></span></span>
+                        <span class="epm-sub">Faltan {{ c.monPend }} estudiantes por monitorear.</span>
+                        <span class="epm-fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ c.resFecha }}</span>
+                      </div>
+                      <div class="epm-col epm-res-col">
+                        <span class="epm-res-t">Resultados del último monitoreo</span>
+                        <div class="epm-res-grid">
+                          <button class="epm-res" onClick="{{ c.goPaf }}" aria-label="{{ c.ariaPaf }}" style="background: #EEF2F9; color: #004676"><strong>{{ c.leenPaf }}</strong><span class="epm-res-l">Leen PAF</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+                          <button class="epm-res" onClick="{{ c.goTextos }}" aria-label="{{ c.ariaTextos }}" style="background: #E6F3E2; color: #2F6B2E"><strong>{{ c.leenTextos }}</strong><span class="epm-res-l">Leen textos</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+              </div>
+              <div style="margin-top: 14px"><dc-import name="CaminoLector" sbW="{{ sbW }}" curso="{{ c.id }}" titulo="{{ c.clTitulo }}" desc="{{ c.clDesc }}" hint-size="100%,220px"></dc-import></div>
+              </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </section>
+
+        <section class="alf-rise" style="animation-delay: .18s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span class="alf-h2ico" aria-hidden="true" style="background: #FDEEE3; color: #A1461F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.2 7.5 21l4.5-2.5 4.5 2.5-1.5-7.8"></path></svg></span>Mi desarrollo profesional</h2>
+            <button class="alf-cta" onClick="{{ goPerfil }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Explorar mi desarrollo</button>
+          </div>
+          <div class="dv-grid" style="margin-top: 14px">
+            <button class="alf-card alf-card-btn dv-plan" onClick="{{ plan.go }}" aria-label="{{ plan.aria }}">
+              <span style="display: flex; align-items: center; gap: 12px">
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"></path></svg></span>
+                <span style="font-size: 20px; line-height: 26px; font-weight: 800; color: #1F2A37">Plan de acción</span>
+              </span>
+              <span class="dv-plan-row">
+                <span class="dv-plan-col">
+                  <span style="font-size: 15px; color: #3B4652">Último acompañamiento</span>
+                  <strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">{{ plan.ultimo }}</strong>
+                  <span style="font-size: 15px; color: #6B7684">Con {{ plan.mentor }}</span>
+                </span>
+                <span class="dv-plan-col">
+                  <span style="font-size: 15px; color: #3B4652">Próximo acompañamiento</span>
+                  <strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">{{ plan.proximo }}</strong>
+                  <span style="font-size: 15px; color: {{ plan.proxFg }}">{{ plan.proxSub }}</span>
+                </span>
+              </span>
+              <span style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #E3E8EF">
+                <span style="font-size: 16px; font-weight: 700; color: #1F2A37; margin-bottom: 2px">Acuerdos vigentes</span>
+                <sc-for list="{{ plan.acuerdos }}" as="ag" hint-placeholder-count="2">
+                  <span style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: #EEF2F9; font-size: 16px; line-height: 21px; color: #1F2A37"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="10" fill="#004676"></circle><path d="M9.5 6.5h5l-.8 4 2.3 2.3H8l2.3-2.3z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path><path d="M12 12.8v4.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path></svg>{{ ag.t }}</span>
+                </sc-for>
+              </span>
+              <span class="alf-ctx" aria-hidden="true">Ver plan de acción<span class="alf-ctx-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
+            </button>
+            <div class="dv-side">
+              <button class="alf-card alf-card-btn dv-prac" onClick="{{ prac.go }}" aria-label="{{ prac.aria }}">
+                <span style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"></circle><path d="M8.6 13.4 7.5 21l4.5-2.6 4.5 2.6-1.1-7.6"></path></svg></span><span style="font-size: 20px; line-height: 26px; font-weight: 800; color: #1F2A37">Prácticas Súper Profe</span></span>
+                  <span style="align-self: flex-start; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 700">Prácticas clave · 1 a 10</span>
+                </span>
+                <dc-import name="DonutResumen" items="{{ prac.leyenda }}" hint-size="100%,124px"></dc-import>
+                <span class="dv-prac-foot"><span style="font-size: 15px; line-height: 20px; font-weight: 600; color: #5F6B78">{{ prac.titulo }}</span><span class="alf-ctx" aria-hidden="true">Ver más detalles<span class="alf-ctx-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="alf-rise" style="animation-delay: .26s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span class="alf-h2ico" aria-hidden="true" style="background: #FCF6D2; color: #8A6D00"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 8.5v7l5.5-3.5z"></path></svg></span>Recursos recomendados</h2>
+            <button class="alf-cta" onClick="{{ goRecursos }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Ver todos los recursos</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin-top: 14px" class="rc-eq">
+            <sc-for list="{{ actividades }}" as="ac" hint-placeholder-count="2">
+              <dc-import name="RecursoCard" titulo="{{ ac.t }}" desc="{{ ac.d }}" tema="{{ ac.cat }}" tipo="video" dur="{{ ac.dur }}" img="{{ ac.img }}" rec="{{ false }}" onOpen="{{ ac.open }}" hint-size="100%,380px"></dc-import>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isSetup }}" hint-placeholder-val="{{ true }}">
+        <section class="alf-rise" style="align-self: center; width: 100%; max-width: 650px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 32px 32px 32px 32px; display: flex; flex-direction: column">
+          <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Crear evaluación</h1>
+          <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Completa la información y elige el tipo de evaluación que quieres aplicar.</p>
+          <div class="alf-help alf-rise" style="animation-delay: .08s; align-self: center; display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 6px 12px; border-radius: 6px; background: #F6F5EF; font-size: 15px; line-height: 20px; color: #2B3440; text-align: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 15 9" stroke="#1F2A37" stroke-width="2" stroke-linecap="round"></path><path d="M15 9l2-2" stroke="#E2A400" stroke-width="2.6" stroke-linecap="round"></path><path d="M19 2.5v3M17.5 4h3" stroke="#E2A400" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            <span>¿Necesitas ayuda? Consulta nuestra guía: <a href="#" onClick="{{ openGuia }}">{{ guiaLink }}</a></span>
+          </div>
+          <div class="alf-rise" style="animation-delay: .14s; position: relative; z-index: 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 18px; margin-top: 26px">
+            <dc-import name="DateField" label="Fecha" value="{{ setup.fecha }}" today="2026-05-20" onChange="{{ setFecha }}" hint-size="100%,76px"></dc-import>
+            <dc-import name="Select" label="Clase" value="{{ setup.clase }}" options="{{ clases }}" onChange="{{ set.clase }}" hint-size="100%,76px"></dc-import>
+            <dc-import name="Select" label="Tipo de evaluación" value="{{ tipoSel }}" options="{{ tipos }}" placeholder="Selecciona Monitoreo o AlfaRuta" onChange="{{ setTipo }}" hint-size="100%,76px"></dc-import>
+            <dc-import name="Select" label="{{ periodoLbl }}" value="{{ periodoSel }}" options="{{ periodos }}" readonly="{{ periodoRo }}" placeholder="Elige primero el tipo" onChange="{{ set.periodo }}" hint-size="100%,76px"></dc-import>
+          </div>
+          <sc-if value="{{ esAlfSel }}" hint-placeholder-val="{{ false }}">
+            <div class="alf-rise" style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 16px 18px; border-radius: 14px; background: #EEF2F9">
+              <span style="display: flex; flex-direction: column; gap: 4px; max-width: 520px"><strong style="font-size: 16px; color: #1F2A37">AlfaRuta es opcional</strong><span style="font-size: 15px; line-height: 20px; color: #3B4652">Se propone en marzo, julio y noviembre. Tú decides si la aplicas y con quiénes, incluso con todo el curso. Descarga la prueba, aplícala y luego carga los resultados.</span></span>
+              <span style="display: flex; flex-wrap: wrap; gap: 10px">
+                <dc-import name="Boton" label="Descargar prueba" variant="outline" icon="download" onClick="{{ descargarPrueba }}" hint-size="200px,46px"></dc-import>
+                <dc-import name="Boton" label="Cargar resultados" variant="primary" icon="enter" onClick="{{ cargarResultados }}" hint-size="200px,46px"></dc-import>
+              </span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ monHint }}" hint-placeholder-val="{{ false }}"><p class="alf-rise" style="margin: 14px 0 0 0; display: flex; gap: 8px; font-size: 15px; line-height: 20px; color: #5F6B78"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span>{{ monHintTxt }}</span></p></sc-if>
+          <div class="alf-rise" style="animation-delay: .2s; display: flex; justify-content: flex-end; margin-top: 30px">
+            <dc-import name="Boton" label="Guardar y continuar" variant="primary" icon="check" onClick="{{ goAlumno }}" hint-size="204px,46px"></dc-import>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isAlumno }}" hint-placeholder-val="{{ false }}">
+        <section class="alf-rise" style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 30px 32px 30px 32px; display: flex; flex-direction: column">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 24px; position: relative; z-index: 7">
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+            <span style="display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 6px; background: #DDF1E4; color: #24603D; font-size: 15px; font-weight: 700">{{ tipoTag }}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 6px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 700">{{ escClaseTag }}</span></span>
+            <div style="position: relative">
+              <button class="alf-sec" aria-haspopup="listbox" aria-expanded="{{ secExpanded }}" onClick="{{ toggleSec }}" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 0 0 -8px; padding: 2px 8px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; color: #1F2A37; cursor: pointer">
+                <span style="font-size: 25px; line-height: 32px; font-weight: 600">{{ sec.titulo }}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition: transform .3s cubic-bezier(.32,.72,0,1); transform: {{ secChevron }}"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <sc-if value="{{ secOpen }}" hint-placeholder-val="{{ false }}">
+                <div aria-hidden="true" onClick="{{ closeSec }}" style="position: fixed; inset: 0; z-index: 20"></div>
+                <ul role="listbox" aria-label="Sección" class="alf-rise" style="animation-duration: .3s; position: absolute; top: 42px; left: -8px; z-index: 21; min-width: 300px; margin: 0; padding: 6px; list-style: none; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 14px; box-shadow: 0 4px 12px rgba(11,30,48,.10), 0 22px 52px rgba(11,30,48,.26)">
+                  <sc-for list="{{ secOpts }}" as="o" hint-placeholder-count="2">
+                    <li role="option" aria-selected="{{ o.sel }}">
+                      <button class="alf-opt" onClick="{{ o.pick }}" style="width: 100%; min-height: 44px; display: flex; align-items: center; padding: 8px 12px; border: 0; border-radius: 10px; background: {{ o.bg }}; color: #1F2A37; font-family: inherit; font-size: 16px; font-weight: {{ o.weight }}; text-align: left; cursor: pointer">{{ o.label }}</button>
+                    </li>
+                  </sc-for>
+                </ul>
+              </sc-if>
+            </div>
+          </div>
+          <dc-import name="Boton" label="{{ iniciarLbl }}" variant="primary" icon="monitoreo" onClick="{{ openEval }}" hint-size="214px,46px"></dc-import>
+          </div>
+
+          <div class="alf-rise" style="animation-delay: .06s; position: relative; z-index: 6; width: 100%; max-width: 440px; align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px">
+            <dc-import name="Select" label="Estudiante" value="{{ alumno.n }}" options="{{ nombres }}" onChange="{{ setAlumno }}" hint-size="100%,76px"></dc-import>
+            <dc-import name="Select" label="Punto de inicio sugerido" value="{{ puntoLabel }}" options="{{ puntos }}" readonly="{{ puntoFijo }}" onChange="{{ setPunto }}" hint-size="100%,76px"></dc-import>
+          </div>
+
+          <div class="alf-rise" style="animation-delay: .12s; position: relative; z-index: 1; align-self: center; max-width: 100%; box-sizing: border-box; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin-top: 20px; padding: 7px 14px; border-radius: 8px; background: #F6F5EF; font-size: 15px; line-height: 20px; color: #1F2A37; text-align: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 15 9" stroke="#1F2A37" stroke-width="2" stroke-linecap="round"></path><path d="M15 9l2-2" stroke="#E2A400" stroke-width="2.6" stroke-linecap="round"></path><path d="M19 2.5v3M17.5 4h3" stroke="#E2A400" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            <span>{{ sec.infoA }}<strong style="font-weight: 800">{{ sec.infoB }}</strong>{{ sec.infoC }}</span>
+            <sc-if value="{{ showPorque }}" hint-placeholder-val="{{ true }}"><button class="alf-lnk" onClick="{{ openPorque }}" style="font-size: 15px; min-height: 24px">¿Por qué este punto de inicio?</button></sc-if>
+          </div>
+
+          <div class="alf-rise" style="animation-name: {{ monAnim }}; animation-delay: .18s; position: relative; z-index: 1; width: 100%; max-width: 830px; align-self: center; display: flex; flex-direction: column; margin-top: 22px; padding-top: 22px; border-top: 1px solid #E3E8EF">
+            <h2 style="margin: 0 0 14px 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FDE7E7; color: #C0353F; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg></span>Monitoreos anteriores</h2>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <sc-for list="{{ monitoreos }}" as="m" hint-placeholder-count="2">
+                <div style="border: 1px solid #C9D3DD; border-radius: 12px; overflow: hidden; background: #FFFFFF">
+                  <button class="alf-acc" aria-expanded="{{ m.exp }}" onClick="{{ m.toggle }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
+                    <span style="display: flex; flex-direction: column">
+                      <span style="font-size: 16px; line-height: 20px; font-weight: 700; color: #1F2A37">{{ m.tipo }}</span>
+                      <span style="font-size: 16px; line-height: 21px; color: #1F2A37">{{ m.fecha }}</span>
+                    </span>
+                    <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 16px; color: #1F2A37">
+                      <span>Nivel lector</span>
+                      <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ m.nbg }}; color: {{ m.nfg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ m.ndot }}"></span>{{ m.nivel }}</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: 4px; transition: transform .45s cubic-bezier(.32,.72,0,1); transform: {{ m.chev }}"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                  </button>
+                  <div class="alf-acc-body" style="grid-template-rows: {{ m.rows }}; opacity: {{ m.op }}">
+                    <div style="overflow: hidden; min-height: 0">
+                      <div style="margin: 0 16px; padding: 4px 0 18px 0; border-top: 1px solid #E3E8EF; display: flex; flex-direction: column; gap: 18px">
+                        <sc-for list="{{ m.secs }}" as="s" hint-placeholder-count="2">
+                          <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+                              <span style="display: flex; flex-direction: column">
+                                <span style="font-size: 16px; line-height: 20px; font-weight: 700; color: #1F2A37">{{ s.t }}</span>
+                                <span style="display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 15px; line-height: 20px; color: #3B4652"><sc-if value="{{ s.hasLib }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #FFF6F8; color: #E4032E; font-size: 15px; font-weight: 700">Libro A</span></sc-if><span>{{ s.libro }}</span></span>
+                              </span>
+                              <span style="font-size: 16px; color: #3B4652"><strong style="font-size: 20px; font-weight: 800; color: #1F2A37">{{ s.ok }}</strong> /&nbsp;{{ s.total }}</span>
+                            </div>
+                            <ul aria-label="{{ s.t }}" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+                              <sc-for list="{{ s.items }}" as="p" hint-placeholder-count="10">
+                                <li class="alf-chip" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 24px; padding: 0 10px; box-sizing: border-box; border-radius: 12px; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 15px; font-weight: 700">
+                                  <span>{{ p.label }}</span>
+                                  <sc-if value="{{ p.ok }}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1E7B4F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="correcta"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                                </li>
+                              </sc-for>
+                            </ul>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="height: 1px; background: #E3E8EF; margin: 26px 0 26px 0"></div>
+
+          <div class="alf-rise" style="animation-delay: .24s; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+            <dc-import name="Boton" label="Volver" variant="ghost" icon="arrowLeft" onClick="{{ goSetup }}" hint-size="104px,46px"></dc-import>
+            <dc-import name="Boton" label="No se puede evaluar hoy" variant="outline" icon="x" onClick="{{ abrirNoEval }}" hint-size="250px,46px"></dc-import>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isResultados }}" hint-placeholder-val="{{ false }}">
+        <section class="alf-rise" style="align-self: center; width: 100%; max-width: 650px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 30px 32px 32px 32px; display: flex; flex-direction: column; align-items: center; text-align: center">
+          <span class="alf-pop-in" aria-hidden="true" style="width: 30px; height: 30px; border-radius: 6px; background: #DDF1E4; color: #17663F; display: flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </span>
+          <p style="margin: 10px 0 0 0; font-size: 16px; line-height: 20px; color: #5F6B78">{{ resSubtitulo }}</p>
+          <h1 style="margin: 2px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ finLbl }}</h1>
+          <sc-if value="{{ hasResumen }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px">
+              <sc-for list="{{ resumen }}" as="rs" hint-placeholder-count="2">
+                <span class="alf-rise" style="animation-delay: {{ rs.delay }}; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ rs.bg }}; color: {{ rs.fg }}; font-size: 15px; font-weight: 700">{{ rs.t }}&nbsp;·&nbsp;{{ rs.score }}</span>
+              </sc-for>
+            </div>
+            <p class="alf-rise" style="animation-delay: .8s; margin: 8px 0 0 0; font-size: 15px; color: #3B4652">{{ alumno.n }}&nbsp;· Camino lector: <strong style="font-weight: 700; color: #004676">{{ nivelFinal }}</strong></p>
+          </sc-if>
+          <div class="alf-cel-img" style="width: 100%; display: flex; justify-content: center; margin-top: 18px">
+            <img class="alf-cel-float" src="/_blob/af65ad2bea30cf36f5c73fccf866d4f0" alt="Lápices, cuaderno y libro celebrando con confeti" style="width: 100%; max-width: 560px; height: auto; display: block">
+          </div>
+          <div style="width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 22px">
+            <dc-import name="Boton" label="Finalizar e ir al inicio" variant="outline" icon="home" onClick="{{ irInicio }}" hint-size="196px,46px"></dc-import>
+            <dc-import name="Boton" label="Próximo estudiante" variant="success" icon="userCheck" onClick="{{ proximoEstudiante }}" hint-size="190px,46px"></dc-import>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+</div>
+
+<sc-if value="{{ isResultados }}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden">
+    <sc-for list="{{ confeti }}" as="c" hint-placeholder-count="0">
+      <span class="alf-confeti" style="left: {{ c.left }}; width: {{ c.w }}; height: {{ c.h }}; background: {{ c.color }}; border-radius: {{ c.r }}; animation-delay: {{ c.delay }}; animation-duration: {{ c.dur }}; --dx: {{ c.dx }}; --rot: {{ c.rot }}"></span>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasDrawer }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls }}" aria-hidden="true" onClick="{{ closeDrawer }}" style="--sb: {{ sbW }}"></div>
+  <aside class="{{ drawerCls }}" role="dialog" aria-modal="true" aria-labelledby="alf-drawer-title" style="font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+    <sc-if value="{{ drawerPorque }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 24px 24px 32px 24px; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <h2 id="alf-drawer-title" class="alf-rise" style="animation-delay: .12s; margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">¿Por qué este punto de inicio?</h2>
+          <button class="alf-x" aria-label="Cerrar" onClick="{{ closeDrawer }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin: -4px -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+        <div class="alf-rise" style="animation-delay: .18s; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #F6F5EF">
+          <span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700; color: #1F2A37">{{ alumno.n }}</span><span style="font-size: 15px; color: #5F6B78">{{ subtitulo }}</span></span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ nivelSug.bg }}; color: {{ nivelSug.fg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ nivelSug.dot }}"></span>{{ nivelAlumno }}</span>
+        </div>
+
+        <h3 class="alf-rise" style="animation-delay: .24s; margin: 22px 0 10px 0; font-size: 20px; font-weight: 700; color: #1F2A37; display: flex; align-items: center; gap: 8px; line-height: 26px">Recorrido por pasos</h3>
+        <ol aria-label="Recorrido por pasos" class="alf-rise" style="animation-delay: .28s; margin: 0; padding: 0; list-style: none; display: flex; align-items: flex-start">
+          <sc-for list="{{ track }}" as="tk" hint-placeholder-count="5">
+            <li style="flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative">
+              <sc-if value="{{ tk.notFirst }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 15px; right: 50%; width: 100%; height: 3px; background: #E3E8EF; overflow: hidden"><span class="alf-track" style="display: block; height: 100%; width: 100%; background: {{ tk.line }}; animation-delay: {{ tk.lineDelay }}"></span></span></sc-if>
+              <span class="alf-node" style="animation-delay: {{ tk.delay }}; position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; background: {{ tk.bg }}; color: {{ tk.fg }}; border: 2px solid {{ tk.border }}; box-shadow: {{ tk.ring }}">
+                <sc-if value="{{ tk.ok }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                <sc-if value="{{ tk.notOk }}" hint-placeholder-val="{{ true }}">{{ tk.n }}</sc-if>
+              </span>
+              <span style="font-size: 15px; font-weight: 600; color: {{ tk.labelFg }}; text-align: center">Paso&nbsp;{{ tk.n }}</span>
+              <span style="font-size: 15px; color: #5F6B78; text-align: center; min-height: 14px">{{ tk.nota }}</span>
+            </li>
+          </sc-for>
+        </ol>
+
+        <h3 class="alf-rise" style="animation-delay: .34s; margin: 22px 0 10px 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">Último monitoreo ·&nbsp;{{ alumno.fecha }}</h3>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{ ultimo }}" as="u" hint-placeholder-count="3">
+            <li class="alf-rise" style="animation-delay: {{ u.delay }}; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border: 1px solid #E3E8EF; border-radius: 10px">
+              <span style="font-size: 16px; color: #1F2A37">{{ u.t }}</span>
+              <span style="display: inline-flex; align-items: center; gap: 8px">
+                <span style="font-size: 16px; color: #1F2A37"><strong style="font-weight: 800">{{ u.ok }}</strong>/{{ u.total }}</span>
+                <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ u.bg }}; color: {{ u.fg }}; font-size: 15px; font-weight: 700">{{ u.estado }}</span>
+              </span>
+            </li>
+          </sc-for>
+        </ul>
+
+        <div class="alf-rise" style="animation-delay: .5s; margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: #EEF2F9; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 700; color: #004676">Punto de inicio sugerido:&nbsp;{{ puntoSugTxt }}</span>
+          <span style="font-size: 15px; line-height: 20px; color: #1F2A37">{{ porque }}</span>
+        </div>
+
+        <h3 class="alf-rise" style="animation-delay: .56s; margin: 22px 0 10px 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">Cómo lo decide el sistema</h3>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{ reglas }}" as="rg" hint-placeholder-count="4">
+            <li class="alf-rise" style="animation-delay: {{ rg.delay }}; display: flex; gap: 10px; padding: 10px 14px; background: #F6F5EF; border-radius: 6px; font-size: 15px; line-height: 20px; color: #2B3440">
+              <span aria-hidden="true" style="flex: 0 0 auto; width: 4px; height: 4px; margin-top: 7px; border-radius: 50%; background: #2B3440"></span>
+              <span>{{ rg.t }}</span>
+            </li>
+          </sc-for>
+        </ul>
+      </div>
+    </sc-if>
+    <sc-if value="{{ drawerNotif }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 24px 20px 24px 20px; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <h2 id="alf-drawer-title" class="alf-rise" style="animation-delay: .12s; margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">Notificaciones</h2>
+          <button class="alf-x" aria-label="Cerrar" onClick="{{ closeDrawer }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+        <sc-if value="{{ hasNotifs }}" hint-placeholder-val="{{ true }}">
+          <div class="alf-rise" style="animation-delay: .18s; display: flex; justify-content: flex-end; margin-top: 4px">
+            <button class="alf-lnk" onClick="{{ borrarTodas }}" style="font-size: 16px; min-height: 32px">Borrar todas</button>
+          </div>
+          <sc-for list="{{ ntGrupos }}" as="ng" hint-placeholder-count="2">
+            <div style="margin-top: 10px">
+              <button class="alf-ntg" aria-expanded="{{ ng.exp }}" onClick="{{ ng.toggle }}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid #DCE3EA; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
+                <span style="font-size: 16px; font-weight: 700; color: #1F2A37">{{ ng.t }}</span>
+                <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 11px; background: {{ ng.cBg }}; color: {{ ng.cFg }}; font-size: 15px; font-weight: 700">{{ ng.n }}</span>
+                <span style="flex: 1 1 auto"></span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition: transform .4s cubic-bezier(.32,.72,0,1); transform: {{ ng.chev }}"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <div style="display: grid; grid-template-rows: {{ ng.rows }}; transition: grid-template-rows .45s cubic-bezier(.32,.72,0,1)">
+                <div style="overflow: hidden">
+                  <sc-if value="{{ ng.vacio }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 16px 0; font-size: 16px; color: #6B7684">{{ ng.vacioTxt }}</p></sc-if>
+                  <ul aria-label="{{ ng.t }}" style="list-style: none; margin: 0; padding: 0">
+                    <sc-for list="{{ ng.items }}" as="nt" hint-placeholder-count="3">
+                      <li class="{{ nt.cls }}" style="animation-delay: {{ nt.delay }}; position: relative; border-bottom: 1px solid #EEF1F4">
+                        <button class="alf-nt-body" onClick="{{ nt.read }}" aria-label="{{ nt.aria }}" style="width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 32px 12px 0; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
+                          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: #6B7684"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{ nt.dot }}"></span>{{ nt.tag }}<span aria-hidden="true">·</span><span style="font-weight: 500">{{ nt.time }}</span></span>
+                          <span style="font-size: 18px; line-height: 24px; font-weight: {{ nt.tw }}; color: {{ nt.tc }}">{{ nt.t }}</span>
+                          <span class="alf-nt-desc" style="font-size: 16px; line-height: 20px; color: #5F6B78">{{ nt.d }}</span>
+                        </button>
+                        <sc-if value="{{ nt.hasCta }}" hint-placeholder-val="{{ false }}">
+                          <button class="alf-nt-cta" onClick="{{ nt.go }}" aria-label="{{ nt.ctaAria }}" style="display: inline-flex; align-items: center; gap: 8px; margin: -2px 0 14px 0; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer"><span class="alf-nt-ctal">{{ nt.cta }}</span><span class="alf-nt-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+                        </sc-if>
+                <button class="alf-kebab" aria-label="Opciones de la notificación" aria-haspopup="menu" aria-expanded="{{ nt.menuExp }}" onClick="{{ nt.menu }}" style="position: absolute; top: 10px; right: -6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+                        </button>
+                        <sc-if value="{{ nt.menuOpen }}" hint-placeholder-val="{{ false }}">
+                          <div aria-hidden="true" onClick="{{ closeNtMenu }}" style="position: fixed; inset: 0; z-index: 5"></div>
+                          <ul role="menu" class="alf-rise" style="animation-duration: .25s; position: absolute; top: 38px; right: 6px; z-index: 6; margin: 0; padding: 6px; list-style: none; min-width: 190px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 12px; box-shadow: 0 4px 12px rgba(11,30,48,.10), 0 22px 52px rgba(11,30,48,.26)">
+                            <li role="none"><button role="menuitem" class="alf-opt" onClick="{{ nt.read }}" style="width: 100%; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 16px; color: #1F2A37; text-align: left; cursor: pointer">Marcar como leída</button></li>
+                            <li role="none"><button role="menuitem" class="alf-opt" onClick="{{ nt.remove }}" style="width: 100%; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 16px; color: #B3283C; text-align: left; cursor: pointer">Eliminar</button></li>
+                          </ul>
+                        </sc-if>
+                      </li>
+                    </sc-for>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noNotifs }}" hint-placeholder-val="{{ false }}">
+          <div class="alf-rise" style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: #5F6B78">
+            <img src="/_blob/f7e36b431ef9f6fa4ebd71140b61deab" alt="" aria-hidden="true" style="height: 120px; width: auto">
+            <span style="font-size: 20px; font-weight: 600; color: #1F2A37">No tienes notificaciones</span>
+            <span style="font-size: 16px">Te avisaremos cuando haya novedades.</span>
+          </div>
+        </sc-if>
+        <div style="flex: 1 1 auto; min-height: 20px"></div>
+        <div style="display: flex; justify-content: flex-end">
+          <dc-import name="Boton" label="Ver todas" variant="ghost" icon="none" onClick="{{ pendiente }}" hint-size="120px,46px"></dc-import>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ drawerGuia }}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 26px 24px 32px 24px; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+        <h2 id="alf-drawer-title" class="alf-rise" style="animation-delay: .12s; margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">{{ guiaTitulo }}</h2>
+        <button class="alf-x" aria-label="Cerrar" onClick="{{ closeDrawer }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin: -4px -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <sc-if value="{{ guiaGeneral }}" hint-placeholder-val="{{ false }}">
+        <p class="alf-rise" style="animation-delay: .18s; margin: 16px 0 0 0; font-size: 16px; line-height: 21px; color: #5F6B78">En Alfadeca hay dos tipos de evaluación. Al crear una evaluación eliges cuál vas a aplicar; según tu elección, verás los pasos de ese camino.</p>
+        <div class="alf-rise" style="animation-delay: .24s; margin-top: 18px; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{ guiaAccs }}" as="ga" hint-placeholder-count="2">
+            <div style="border: 1px solid #DCE3EA; border-radius: 12px; overflow: hidden; background: #FFFFFF">
+              <button class="alf-acc" aria-expanded="{{ ga.exp }}" onClick="{{ ga.toggle }}" style="width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
+                <span style="display: flex; flex-direction: column; gap: 4px">
+                  <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: #1F2A37">{{ ga.t }}</span><sc-if value="{{ ga.opcional }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 700">Opcional</span></sc-if></span>
+                  <span style="font-size: 16px; line-height: 20px; color: #5F6B78">{{ ga.d }}</span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px; transition: transform .3s cubic-bezier(.32,.72,0,1); transform: {{ ga.rot }}"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <div class="alf-acc-body" style="grid-template-rows: {{ ga.rows }}; opacity: {{ ga.op }}">
+                <div style="overflow: hidden; min-height: 0">
+                  <div style="margin: 0 16px; padding: 14px 0 16px 0; border-top: 1px solid #E3E8EF">
+                    <h3 style="margin: 0 0 10px 0; font-size: 16px; line-height: 21px; font-weight: 700; color: #1F2A37">{{ ga.pasosT }}</h3>
+                    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+                      <sc-for list="{{ ga.pasos }}" as="g" hint-placeholder-count="4">
+                        <li style="display: flex; gap: 10px; padding: 10px 14px; background: #F6F5EF; border-radius: 4px; font-size: 15px; line-height: 20px; color: #2B3440"><span aria-hidden="true" style="flex: 0 0 auto; width: 4px; height: 4px; margin-top: 7px; border-radius: 50%; background: #2B3440"></span><span><strong style="font-weight: 800">{{ g.b }}</strong> {{ g.t }}</span></li>
+                      </sc-for>
+                    </ul>
+                    <p style="margin: 12px 0 0 0; padding: 10px 14px; border-radius: 4px; background: #EEF2F9; font-size: 15px; line-height: 20px; color: #2B3440"><strong style="font-weight: 800">Recuerda:</strong> {{ ga.nota }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ guiaMonitoreo }}" hint-placeholder-val="{{ true }}">
+        <p class="alf-rise" style="animation-delay: .18s; margin: 16px 0 0 0; font-size: 16px; line-height: 21px; color: #5F6B78">El monitoreo mensual te permite conocer el progreso de lectura de tus estudiantes, identificar qué letras y palabras han aprendido y detectar cuáles necesitan reforzar. Los resultados te ayudarán a orientar las próximas actividades de enseñanza.</p>
+        <h3 class="alf-rise" style="animation-delay: .24s; margin: 22px 0 12px 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Pasos para realizar el monitoreo:</h3>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{ guiaPasos }}" as="g" hint-placeholder-count="5">
+            <li class="alf-rise" style="animation-delay: {{ g.delay }}; display: flex; gap: 10px; padding: 10px 14px; background: #F6F5EF; border-radius: 4px; font-size: 15px; line-height: 20px; color: #2B3440">
+              <span aria-hidden="true" style="flex: 0 0 auto; width: 4px; height: 4px; margin-top: 7px; border-radius: 50%; background: #2B3440"></span>
+              <span><strong style="font-weight: 800">{{ g.b }}</strong> {{ g.t }}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <p class="alf-rise" style="animation-delay: .7s; margin: 16px 0 0 0; padding: 10px 14px; border-radius: 4px; background: #EEF2F9; font-size: 15px; line-height: 20px; color: #2B3440"><strong style="font-weight: 800">Recuerda:</strong> El monitoreo es una herramienta de apoyo a la enseñanza. Su objetivo es reconocer los avances de cada estudiante y ayudarte a planificar los próximos pasos de aprendizaje.</p>
+      </sc-if>
+      <sc-if value="{{ guiaOtra }}" hint-placeholder-val="{{ false }}">
+        <p class="alf-rise" style="animation-delay: .18s; margin: 16px 0 0 0; font-size: 16px; line-height: 21px; color: #5F6B78">[Contenido de la guía de AlfaRuta por definir]</p>
+      </sc-if>
+    </div>
+    </sc-if>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ hasEval }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls2 }}" aria-hidden="true" onClick="{{ pedirCerrarEval }}" style="--sb: {{ sbW }}"></div>
+  <div class="alf-modal-wrap" style="--sb: {{ sbW }}">
+    <div class="{{ modalCls }}" role="dialog" aria-modal="true" aria-labelledby="alf-eval-title" style="width: 1020px; max-width: 100%; max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 26px 32px 26px 32px; display: flex; flex-direction: column; font-family: 'Inter', system-ui, sans-serif; box-shadow: 0 30px 80px rgba(11,30,48,.28)">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #E3E8EF">
+        <div>
+          <h2 id="alf-eval-title" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">{{ sec.titulo }}</h2>
+          <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ puntoSub }}</p>
+        </div>
+        <button class="alf-x" aria-label="Cerrar" onClick="{{ pedirCerrarEval }}" style="width: 40px; height: 40px; margin: 0 -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <sc-if value="{{ noTexto }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px">
+        <sc-if value="{{ showLigada }}" hint-placeholder-val="{{ true }}">
+        <div role="radiogroup" aria-label="Tipo de letra" style="position: relative; display: inline-flex; border: 1px solid #C9D3DD; border-radius: 999px; background: #FFFFFF; padding: 0">
+          <span aria-hidden="true" style="position: absolute; top: -1px; bottom: -1px; left: -1px; width: 100px; border-radius: 999px; background: #004676; transform: {{ segX }}; transition: transform .45s cubic-bezier(.32,.72,0,1)"></span>
+          <button class="alf-seg-btn" role="radio" aria-checked="{{ ligadaChecked }}" onClick="{{ setLigada }}" style="position: relative; z-index: 1; width: 100px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; background: transparent; color: {{ ligColor }}; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+            <sc-if value="{{ isLigada }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            <span>Ligada</span>
+          </button>
+          <button class="alf-seg-btn" role="radio" aria-checked="{{ imprentaChecked }}" onClick="{{ setImprenta }}" style="position: relative; z-index: 1; width: 100px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; background: transparent; color: {{ impColor }}; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+            <sc-if value="{{ isImprenta }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            <span>Imprenta</span>
+          </button>
+        </div>
+        </sc-if>
+        <button class="alf-all" onClick="{{ marcarTodas }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; border: 1px solid #DCE3EA; border-radius: 999px; background: #F8F7F2; color: #004676; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+          <span>Marcar todas como correctas</span>
+        </button>
+      </div>
+      <div role="group" aria-label="{{ sec.titulo }}" style="align-self: center; width: 100%; max-width: 830px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 26px; padding: 44px 0 56px 0">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="10">
+          <div class="alf-tile-in" style="animation-name: {{ it.anim }}; animation-delay: {{ it.delay }}">
+            <dc-import name="LetraTile" label="{{ it.label }}" size="{{ it.size }}" ligada="{{ isLigada }}" plano="{{ it.plano }}" selected="{{ it.on }}" onToggle="{{ it.toggle }}" hint-size="150px,92px"></dc-import>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+      <sc-if value="{{ isTexto }}" hint-placeholder-val="{{ false }}">
+        <div class="tx-wrap">
+          <div class="tx-card tx-texto">
+            <span class="tx-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong class="tx-h">{{ txTitulo }}</strong><span class="tx-sub">{{ txPal }}&nbsp;palabras · El estudiante lee el texto impreso en voz alta.</span></span>
+          </div>
+          <sc-if value="{{ txVel }}" hint-placeholder-val="{{ true }}">
+          <section class="tx-card" aria-labelledby="tx-vel-t">
+            <div class="tx-head"><h3 id="tx-vel-t" class="tx-h">Velocidad lectora</h3><span class="tx-sub">Inicia al comenzar a leer y detén al terminar la última palabra.</span></div>
+            <div class="tx-crono">
+              <span class="tx-time" role="timer" aria-live="off" aria-label="{{ crAria }}">{{ crTxt }}</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <sc-if value="{{ crIdle }}" hint-placeholder-val="{{ true }}"><dc-import name="Boton" label="Iniciar cronómetro" variant="primary" icon="clockPlus" onClick="{{ crIniciar }}" hint-size="210px,46px"></dc-import></sc-if>
+                <sc-if value="{{ crRun }}" hint-placeholder-val="{{ false }}"><dc-import name="Boton" label="Detener" variant="primary" icon="stop" onClick="{{ crDetener }}" hint-size="130px,46px"></dc-import></sc-if>
+                <sc-if value="{{ crPaused }}" hint-placeholder-val="{{ false }}"><dc-import name="Boton" label="Volver a medir" variant="outline" icon="none" onClick="{{ crReiniciar }}" hint-size="140px,46px"></dc-import></sc-if>
+              </div>
+            </div>
+            <sc-if value="{{ hayPpm }}" hint-placeholder-val="{{ false }}">
+              <div class="tx-res" aria-live="polite">
+                <span style="display: flex; align-items: baseline; gap: 6px"><strong style="font-size: 32px; line-height: 40px; font-weight: 800; color: #1F2A37">{{ ppm }}</strong><span style="font-size: 16px; font-weight: 600; color: #3B4652">palabras por minuto</span></span>
+                <span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ rgBg }}; color: {{ rgFg }}; font-size: 15px; font-weight: 700"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ rgDot }}"></span>{{ rgL }}</span>
+                <span class="tx-sub">{{ rgMeta }}</span>
+                <span class="tx-sub" style="flex-basis: 100%">{{ ppmCalc }}</span>
+              </div>
+            </sc-if>
+          </section>
+          </sc-if>
+          <section class="tx-card" aria-labelledby="tx-cal-t">
+            <div class="tx-head" style="position: relative">
+              <span style="display: flex; align-items: center; gap: 10px"><h3 id="tx-cal-t" class="tx-h">Calidad lectora</h3><button class="tx-help" aria-label="Ver qué significa cada nivel de calidad lectora" aria-expanded="{{ defOpen }}" aria-controls="tx-def" onClick="{{ toggleDef }}">?</button></span>
+              <span class="tx-sub">¿Cómo leyó el texto?</span>
+              <sc-if value="{{ hasDef }}" hint-placeholder-val="{{ false }}">
+                <div id="tx-def" class="tx-def" role="dialog" aria-label="Niveles de calidad lectora">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><strong style="font-size: 16px; color: #004676">Registro de calidad lectora</strong><button class="alf-x" aria-label="Cerrar definiciones" onClick="{{ toggleDef }}" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+                  <dl>
+                    <sc-for list="{{ calDefs }}" as="df" hint-placeholder-count="5"><dt>{{ df.l }}</dt><dd>{{ df.d }}<sc-if value="{{ df.hayEj }}" hint-placeholder-val="{{ true }}"><em>{{ df.ej }}</em></sc-if></dd></sc-for>
+                  </dl>
+                </div>
+              </sc-if>
+            </div>
+            <div role="radiogroup" aria-labelledby="tx-cal-t" class="alf-seg tx-calseg">
+              <sc-for list="{{ calOpts }}" as="o" hint-placeholder-count="5"><button role="radio" aria-checked="{{ o.sel }}" onClick="{{ o.pick }}" style="--c: {{ o.c }}; --t: {{ o.t }}; --b: {{ o.b }}; display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #1F2A37; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ o.l }}</button></sc-for>
+            </div>
+            <sc-if value="{{ calRes }}" hint-placeholder-val="{{ false }}">
+              <span aria-live="polite" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 4px 12px; border-radius: 14px; background: {{ calResBg }}; color: {{ calResFg }}; font-size: 15px; line-height: 20px; font-weight: 700"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ calResDot }}"></span>{{ calResTxt }}</span>
+            </sc-if>
+          </section>
+          <section class="tx-card" aria-labelledby="tx-com-t">
+            <div class="tx-head"><h3 id="tx-com-t" class="tx-h">Comprensión</h3><span class="tx-sub">¿Cuántas de las 5 preguntas respondió bien?</span></div>
+            <div role="radiogroup" aria-labelledby="tx-com-t" class="alf-seg">
+              <sc-for list="{{ comOpts }}" as="o" hint-placeholder-count="6"><button role="radio" aria-checked="{{ o.sel }}" aria-label="{{ o.aria }}" onClick="{{ o.pick }}" style="display: inline-flex; align-items: center; justify-content: center; height: 36px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #1F2A37; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ o.l }}</button></sc-for>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+      <div style="height: 1px; background: #E3E8EF; margin: 0 0 20px 0"></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+        <dc-import name="Boton" label="Volver" variant="ghost" icon="arrowLeft" onClick="{{ pedirCerrarEval }}" hint-size="104px,46px"></dc-import>
+        <dc-import name="Boton" label="Guardar y continuar" variant="primary" icon="check" onClick="{{ guardarEval }}" hint-size="204px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasVisita }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="VisitaModal" solicitud="{{ visitaSol }}" onClose="{{ cerrarVisita }}" onEnviar="{{ enviarVisita }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+<sc-if value="{{ hasHomeVideo }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="VideoModal" title="{{ homeVideo.t }}" poster="{{ homeVideo.poster }}" dur="{{ homeVideo.dur }}" sbW="{{ sbW }}" onClose="{{ closeHomeVideo }}" hint-size="100%,100%"></dc-import>
+</sc-if>
+
+<sc-if value="{{ hasSalirEval }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ seOvl }}" aria-hidden="true" onClick="{{ seguirEval }}" style="--sb: {{ sbW }}; z-index: 60"></div>
+  <div class="alf-modal-wrap" style="--sb: {{ sbW }}; z-index: 61">
+    <div class="{{ seCls }}" role="alertdialog" aria-modal="true" aria-labelledby="alf-se-t" aria-describedby="alf-se-d" style="width: 560px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 24px 24px 22px 24px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', system-ui, sans-serif; box-shadow: 0 30px 80px rgba(11,30,48,.3)">
+      <div style="display: flex; align-items: flex-start; gap: 14px">
+        <span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FFF1DC; color: #8A4A00; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"></path><path d="M12 10v4"></path><path d="M12 17v.01"></path></svg></span>
+        <div>
+          <h2 id="alf-se-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">¿Salir sin guardar?</h2>
+          <p id="alf-se-d" style="margin: 6px 0 0 0; font-size: 16px; line-height: 22px; color: #3B4652">{{ seTxt }}</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 16px; margin-top: 6px; border-top: 1px solid #E3E8EF">
+        <dc-import name="Boton" label="Salir sin guardar" variant="ghost" icon="none" onClick="{{ salirSinGuardar }}" hint-size="190px,46px"></dc-import>
+        <dc-import name="Boton" label="Seguir evaluando" variant="primary" icon="check" onClick="{{ seguirEval }}" hint-size="200px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasNoEval }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ neOvl }}" aria-hidden="true" onClick="{{ cerrarNoEval }}" style="--sb: {{ sbW }}"></div>
+  <div class="alf-modal-wrap" style="--sb: {{ sbW }}">
+    <div class="{{ neCls }}" role="dialog" aria-modal="true" aria-labelledby="alf-ne-t" style="width: 600px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 24px 24px 22px 24px; display: flex; flex-direction: column; gap: 18px; font-family: 'Inter', system-ui, sans-serif">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #E3E8EF">
+        <div>
+          <h2 id="alf-ne-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">No se puede evaluar hoy</h2>
+          <p style="margin: 6px 0 0 0; font-size: 16px; line-height: 22px; color: #5F6B78">{{ neSub }}</p>
+        </div>
+        <button class="alf-x" aria-label="Cerrar" onClick="{{ cerrarNoEval }}" style="width: 40px; height: 40px; margin: 0 -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span id="alf-ne-l" style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Motivo *</span>
+        <div role="radiogroup" aria-labelledby="alf-ne-l" class="alf-seg" style="align-self: flex-start">
+          <sc-for list="{{ neOpts }}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{ o.sel }}" onClick="{{ o.pick }}" style="display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #1F2A37; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ o.l }}</button></sc-for>
+        </div>
+        <sc-if value="{{ neErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 15px; line-height: 20px; color: #C0353F">Elige un motivo para continuar.</span></sc-if>
+      </div>
+      <sc-if value="{{ neOtro }}" hint-placeholder-val="{{ false }}">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Cuéntanos el motivo
+          <textarea rows="3" value="{{ neTxt }}" onInput="{{ neTxtIn }}" placeholder="Ej.: participó en otra actividad del colegio" style="box-sizing: border-box; width: 100%; padding: 10px 14px; border: 1px solid #C9D3DD; border-radius: 12px; font-family: inherit; font-size: 16px; line-height: 22px; font-weight: 400; color: #1F2A37; resize: vertical"></textarea>
+        </label>
+      </sc-if>
+      <p style="margin: 0; font-size: 15px; line-height: 20px; color: #5F6B78">Queda pendiente y puedes evaluarlo otro día mientras el monitoreo siga abierto.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #E3E8EF">
+        <dc-import name="Boton" label="Cancelar" variant="ghost" icon="none" onClick="{{ cerrarNoEval }}" hint-size="120px,46px"></dc-import>
+        <dc-import name="Boton" label="Guardar y pasar al siguiente" variant="primary" icon="userCheck" onClick="{{ guardarNoEval }}" hint-size="280px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasSalir }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ salirOvl }}" aria-hidden="true" onClick="{{ cancelSalir }}" style="--sb: 0px; top: 0"></div>
+  <div class="alf-modal-wrap" style="--sb: 0px; top: 0">
+    <div class="{{ salirCls }}" role="dialog" aria-modal="true" aria-labelledby="alf-salir-t" style="width: 600px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; font-family: 'Inter', system-ui, sans-serif; box-shadow: 0 30px 80px rgba(11,30,48,.3); overflow: hidden">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 22px 18px 24px; border-bottom: 1px solid #E3E8EF">
+        <h2 id="alf-salir-t" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676">¿Quieres salir de la plataforma?</h2>
+        <button class="alf-x" aria-label="Cerrar" onClick="{{ cancelSalir }}" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #1F2A37; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <p style="margin: 0; padding: 20px 24px 0 24px; font-size: 16px; line-height: 23px; color: #6B7684">Estás a punto de cerrar tu cuenta.<br>¿Seguro quieres continuar?</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 30px 22px 22px 22px">
+        <dc-import name="Boton" label="No, quedarme" variant="ghost" icon="shieldCheck" onClick="{{ cancelSalir }}" hint-size="170px,46px"></dc-import>
+        <dc-import name="Boton" label="Si, salir" variant="danger" icon="logout" onClick="{{ confirmSalir }}" hint-size="140px,46px"></dc-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ false }}">
+  <div class="alf-bye" role="dialog" aria-modal="true" aria-label="Sesión cerrada" style="position: fixed; inset: 0; z-index: 90; background: #EEF2F9; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'Inter', system-ui, sans-serif">
+    <div class="alf-rise" style="animation-delay: .15s; width: 420px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 20px 60px rgba(11,58,91,.12)">
+      <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 260px; height: auto; display: block">
+      <h2 style="margin: 18px 0 0 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">Cerraste tu sesión</h2>
+      <p style="margin: 6px 0 22px 0; font-size: 16px; line-height: 21px; color: #5F6B78">Tus cambios quedaron guardados. ¡Hasta pronto, María!</p>
+      <dc-import name="Boton" label="Volver a ingresar" variant="primary" icon="enter" onClick="{{ reingresar }}" hint-size="200px,46px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ enLogin }}" hint-placeholder-val="{{ false }}">
+  <dc-import name="Login" onEntrar="{{ entrarApp }}" onToast="{{ toastFn }}" hint-size="100%,900px"></dc-import>
+</sc-if>
+
+<sc-if value="{{ bienvenida }}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" onClick="{{ cerrarBienvenida }}" style="position: fixed; inset: 0; z-index: 110; background: rgba(15,23,42,.5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px)"></div>
+  <div style="position: fixed; inset: 0; z-index: 111; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; pointer-events: none">
+    <div style="pointer-events: auto; width: 540px; max-width: 100%">
+      <dc-import name="ModalCelebracion" wide="{{ true }}" lines="{{ bienLines }}" body="{{ bienBody }}" cta="Explorar la plataforma" ctaIcon="checkCircle" onContinue="{{ cerrarBienvenida }}" onClose="{{ cerrarBienvenida }}" hint-size="540px,560px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" class="alf-toast" style="position: fixed; left: 50%; bottom: 28px; z-index: 140; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #004676; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 600; box-shadow: 0 10px 30px rgba(11,58,91,.3); max-width: calc(100% - 48px)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EEF2F9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+    <span>{{ toast }}</span>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  _ptScroll() {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById('pt-scroll'); const cur = document.getElementById('pt-actual');
+    if (!el || !cur || el.dataset.done === '1') return;
+    el.dataset.done = '1';
+    if (el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, cur.offsetLeft - el.clientWidth / 2 + cur.offsetWidth / 2);
+  }
+  componentDidMount() {
+    setTimeout(() => this._ptScroll(), 60);
+    this._onR = () => { const w = window.innerWidth; if (!this.state || this.state.vw !== w) this.setState({ vw: w }); };
+    window.addEventListener('resize', this._onR); this._onR();
+  }
+  componentDidUpdate() { this._ptScroll(); }
+  componentWillUnmount() {
+    if (this._onR) window.removeEventListener('resize', this._onR);
+    clearTimeout(this._toastT); clearTimeout(this._dT); clearTimeout(this._eT); clearTimeout(this._nT); clearTimeout(this._sT); clearInterval(this._crI);
+  }
+  showToast(msg) {
+    clearTimeout(this._toastT);
+    this.setState({ toast: msg });
+    this._toastT = setTimeout(() => this.setState({ toast: null }), 3600);
+  }
+  top() { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+  shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (a.length > 1 && a.every((x, i) => x === arr[i])) { a.push(a.shift()); }
+    return a;
+  }
+  renderVals() {
+    const st = this.state || {};
+    const screen = st.screen || 'inicio';
+    const vw = st.vw || (typeof window !== 'undefined' && window.innerWidth) || 1440;
+    const tier = vw < 768 ? 'mobile' : vw < 1024 ? 'tablet' : 'desktop';
+    const colEff = tier === 'tablet' ? !st.tabExpand : !!st.collapsed;
+    const periodosPorTipo = {
+      'Monitoreo Mensual': {
+        lista: ['Monitoreo 3 de 9 · En curso'],
+        habilitados: ['Monitoreo 3 de 9 · En curso'],
+        actual: 'Monitoreo 3 de 9 · En curso'
+      },
+      'AlfaRuta': {
+        lista: ['Marzo', 'Julio', 'Noviembre'],
+        habilitados: ['Marzo', 'Julio', 'Noviembre'],
+        actual: 'Julio'
+      }
+    };
+    // Fuente: Planificación anual 1° y 2° 2027 y Monitoreo Resumen Alfadeca 2027.
+    const CURSOS = {
+      '1A': { nombre: '1° Básico A', n: 28, datos: 'Datos del Monitoreo 2 (Pasos 1 y 2, aplicado en abril) · actualizado el 30 Abr, 2026', paso: 6, pasoLbl: 'Paso 6', esperado: 5, espLbl: 'Paso 5', libro: { l: 'Libro B', bg: '#F3FAF5', fg: '#1B7A3D' }, dia: 'Día 3 de 4', ritmo: { l: '1 paso por delante', fg: '#2F6B2E', dot: '#1F9A55' }, mon: 3, monTot: 9, monCont: 'Pasos 3 a 5', monHechos: 9, activos: 23, marcas: true, ptTitulo: 'Pasos y monitoreos del año', ptDesc: 'Cada monitoreo se aplica al completar el paso marcado. Así puedes anticipar cuándo corresponde el siguiente.', clTitulo: 'El Camino Lector' },
+      '2A': { nombre: '2° Básico A', n: 30, datos: 'Datos del Monitoreo 2 (Set de inicio: Bongo, aplicado en abril) · actualizado el 29 Abr, 2026', paso: 5, pasoLbl: 'Dinosaurio', esperado: 6, espLbl: 'Elefante', libro: { l: 'Libro 1', bg: '#FFF6F8', fg: '#E4032E' }, dia: 'Día 2 de 4', ritmo: { l: '1 paso de desfase', fg: '#8A4A00', dot: '#F5901F' }, mon: 3, monTot: 9, monCont: 'La magia de Igor y Lupín', monHechos: 21, activos: 27, marcas: true, ptTitulo: 'Pasos y monitoreos del año', ptDesc: 'En 2° básico hay un monitoreo al mes, con textos. Cada uno se marca en el paso que corresponde según la planificación.', clTitulo: 'El Camino Lector' }
+    };
+    const setup = Object.assign({ fecha: '2026-05-20', clase: '1° Básico A', tipo: '', periodo: 'Monitoreo 3 de 9 · En curso' }, st.setup || {});
+    const MONLBL = 'Monitoreo 3 de 9 · En curso';
+    periodosPorTipo['Monitoreo Mensual'] = { lista: [MONLBL], habilitados: [MONLBL], actual: MONLBL };
+    const TIPO_LBL = { 'Monitoreo Mensual': 'Monitoreo mensual', 'AlfaRuta': 'AlfaRuta (opcional)' };
+    const esAlf = setup.tipo === 'AlfaRuta';
+    const sinTipo = !setup.tipo;
+    const guiaPasosBase = [
+      { b: 'Selecciona tu curso:', t: 'Ingresa a la sección Monitoreo mensual y elige el curso que deseas evaluar.' },
+      { b: 'Elige al estudiante:', t: 'Selecciona al niño o niña con quien realizarás la evaluación.' },
+      { b: 'Presenta las letras y palabras:', t: 'Pide al estudiante que lea en voz alta cada elemento que aparece en pantalla.' },
+      { b: 'Registra sus respuestas:', t: 'Marca las letras o palabras que reconoce y lee correctamente, y no hagas nada con aquellas que todavía no logra leer.' },
+      { b: 'Completa la evaluación:', t: 'Continúa hasta revisar todos los elementos correspondientes al monitoreo.' }
+    ];
+    const pt = periodosPorTipo[setup.tipo] || periodosPorTipo['Monitoreo Mensual'];
+    const setField = (k) => (v) => this.setState({ setup: Object.assign({}, this.state && this.state.setup, { [k]: v }) });
+    const fp = (setup.fecha || '').split('-');
+    const fechaTxt = fp.length === 3 ? fp[2] + '/' + fp[1] + '/' + fp[0] : setup.fecha;
+
+    // ===== Datos del programa (fuente: "Monitoreo - Opciones para Naitus" y "Planificación de Monitoreo Mensual 2027") =====
+    // PAF reales por paso (Monitoreo PAF 2027 · Primero básico).
+    const PAF = {
+      1: ['el', 'lo', 'es', 'al', 'se', 'si', 'le', 'la', 'sus', 'las'],
+      2: ['me', 'mi', 'más', 'mamá', 'papá', 'pues', 'su', 'ese', 'solo', 'les'],
+      3: ['de', 'del', 'dos', 'día', 'te', 'todo', 'todos', 'sido', 'está', 'los'],
+      4: ['ni', 'no', 'nos', 'fue', 'son', 'sin', 'uno', 'una', 'tan', 'en'],
+      5: ['ha', 'han', 'he', 'hasta', 'habas', 'bien', 'también', 'había', 'así', 'desde'],
+      6: ['como', 'cada', 'con', 'cuando', 'contra', 'era', 'sobre', 'entre', 'pero', 'forma'],
+      7: ['que', 'porque', 'quién', 'va', 'vida', 'ver', 'nuevo', 'esa', 'otra', 'Santiago'],
+      8: ['algo', 'gran', 'según', 'año', 'niños', 'señor', 'años', 'donde', 'dijo', 'mejor'],
+      9: ['ella', 'ellos', 'llegar', 'y', 'yo', 'voy', 'ya', 'vez', 'hoy', 'ayer'],
+      10: ['kilo', 'wifi', 'Chile', 'chico', 'chicas', 'hecho', 'mucho', 'muy', 'casa', 'nada'],
+      // Primero · Semestre 2 (Monitoreo PAF 2027).
+      11: ['ir', 'partir', 'ser', 'poder', 'para', 'parte', 'lugar', 'partido', 'personas', 'mujer'],
+      12: ['decir', 'hace', 'hacer', 'hacia', 'veces', 'dice', 'parece', 'entonces', 'nacional', 'ciudad'],
+      13: ['luego', 'nueva', 'puede', 'después', 'aunque', 'tiene', 'siempre', 'tiempo', 'medio', 'cuenta'],
+      14: ['otras', 'caso', 'historia', 'horas', 'grupo', 'mundo', 'cosas', 'momento', 'estado', 'trabajo'],
+      15: ['sea', 'real', 'días', 'país', 'aún', 'ahora', 'usted', 'durante', 'primera', 'millones'],
+      16: ['padre', 'madre', 'hermana', 'hermano', 'tío', 'tía', 'abuela', 'abuelos', 'primeros', 'sobrinos'],
+      17: ['cabeza', 'manos', 'pies', 'oreja', 'nariz', 'piernas', 'ojos', 'dedos', 'boca', 'dientes'],
+      18: ['lápiz', 'tijera', 'pegamento', 'goma', 'cuaderno', 'mochila', 'estuche', 'sala', 'pizarra', 'escuela'],
+      19: ['cantar', 'escuchar', 'leer', 'reír', 'llorar', 'sentar', 'dormir', 'pintar', 'cortar', 'correr'],
+      20: ['gato', 'perro', 'vaca', 'gallina', 'pato', 'león', 'mono', 'pez', 'tigre', 'paloma']
+    };
+    // Oraciones de calidad y comprensión (Monitoreo PAF 2027, pasos 1 a 10): solo si lee el 80 % de las PAF del paso.
+    // Pasos 11 a 20: Alfadeca todavía las está creando (Alix las agrega al Excel de las PAF). Sin oración, se muestra el aviso.
+    const ORAC = { 1: [['Sale el sol.', 'B']], 2: [['Mi mamá ama la sopa.', 'A']], 3: [['Leo a todos.', 'C']], 4: [['Son seis monos lindos.', 'A']], 5: [['Las habas están listas.', 'C']], 6: [['La foto está sobre la mesa.', 'B']], 7: [['El árbol tiene un nuevo nido.', 'C']], 8: [['El señor camina lento.', 'A']], 9: [['Ellos dibujan una casa.', 'B']], 10: [['Pesó un kilo de pan.', 'C'], ['El gato duerme en la cama.', 'A'], ['La niña juega con su perro en el jardín.', 'B'], ['El tren llega a la estación y los niños suben felices.', 'C']] };
+    // Texto del monitoreo en curso (Monitoreo 3). Cantidad de palabras referencial, por confirmar con Alfadeca.
+    const TEXTO = setup.clase === '2° Básico A' ? { t: 'La magia de Igor y Lupín', pal: 86 } : { t: 'La mona Mimí', pal: 48 };
+    const libroDe = (p) => p <= 5 ? 'Libro A' : 'Libro B';
+    const VOC = ['a', 'e', 'i', 'o', 'u'];
+    const letrasBloque = (p) => p <= 2 ? { libro: 'Pasos 1 y 2', items: VOC.concat(['s', 'l', 'm', 'p']) }
+      : p <= 5 ? { libro: 'Pasos 3 a 5', items: ['d', 't', 'n', 'f', 'h', 'b'] }
+      : p <= 7 ? { libro: 'Pasos 6 y 7', items: ['c', 'r', 'q', 'v'] }
+      : { libro: 'Pasos 8 a 10', items: ['g', 'ñ', 'j', 'll', 'x', 'y', 'z', 'k', 'ch', 'w'] };
+    const CF = ['Segmentación', 'Sílaba inicial', 'Sílaba final', 'Manipulación silábica', 'Eliminar la primera sílaba', 'Sustituir la primera sílaba', 'Síntesis'];
+    const esMarzo = setup.periodo === 'Marzo';
+    const alumnos = [
+      { n: 'Anderson, Ana', fecha: '28 Abr, 2026', paf: [[1, 9], [2, 6]], letras: 8, voc: 5, fMarzo: '6 Mar, 2026' },
+      { n: 'Barrantes, José Luis', fecha: '27 Abr, 2026', paf: [[1, 4]], letras: 5, voc: 4, fMarzo: '5 Mar, 2026' },
+      { n: 'Castillo, Martina', fecha: '28 Abr, 2026', paf: [[1, 10], [2, 9], [3, 7]], letras: 9, voc: 5, fMarzo: '9 Mar, 2026' },
+      { n: 'Díaz, Tomás', fecha: '29 Abr, 2026', paf: [[1, 3]], letras: 4, voc: 3, fMarzo: '10 Mar, 2026' },
+      { n: 'Espinoza, Sofía', fecha: '28 Abr, 2026', paf: [[1, 9], [2, 8], [3, 6]], letras: 9, voc: 5, fMarzo: '6 Mar, 2026' },
+      { n: 'Fuentes, Benjamín', fecha: '27 Abr, 2026', paf: [[1, 8], [2, 5]], letras: 7, voc: 5, fMarzo: '12 Mar, 2026' },
+      { n: 'González, Isidora', fecha: '30 Abr, 2026', paf: [[1, 10], [2, 9], [3, 8], [4, 9], [5, 7]], letras: 9, voc: 5, fMarzo: '11 Mar, 2026' },
+      { n: 'Muñoz, Joaquín', fecha: '29 Abr, 2026', paf: [[1, 2]], letras: 3, voc: 2, fMarzo: '13 Mar, 2026' }
+    ];
+    const maxAprobado = (lst) => { let m = 0; lst.forEach(([p, ok]) => { if (ok >= 8 && p === m + 1) m = p; }); return m; };
+    const nivelDe = (letrasOk, fonemasOk) => fonemasOk ? 'En proceso' : letrasOk ? 'Inicial' : 'No lector';
+    const idx = st.idx || 0;
+    const alumno = alumnos[idx];
+    const ult = alumno.paf[alumno.paf.length - 1];
+    const pasoSug = ult[1] >= 8 ? Math.min(ult[0] + 1, 10) : ult[0];
+    const secSug = esMarzo ? 'vocales' : setup.clase === '2° Básico A' ? 'texto' : (pasoSug === 1 && ult[1] < 8 && alumno.letras / 9 < 0.8 ? 'letras' : 'palabras');
+    const nivelAlumno = nivelDe(alumno.letras / 9 >= 0.8, false);
+    const porque = esMarzo
+      ? 'Monitoreo de marzo (línea base): se evalúan las vocales.'
+      : 'En el último monitoreo (' + alumno.fecha + ') leyó ' + ult[1] + '/10 palabras en Paso ' + ult[0] +
+        (ult[1] >= 8 ? ', por eso avanza a Paso ' + pasoSug + '.' : ', por eso retoma desde Paso ' + ult[0] + '.') +
+        (secSug === 'letras' ? ' Como reconoce ' + alumno.letras + ' de las 9 letras (necesita al menos 8), se sugiere empezar por Reconocer Letras.' : '');
+    const secKey = st.sec || secSug;
+    const pasoN = st.paso || pasoSug;
+    const paso = 'Paso ' + pasoN;
+    const secciones = {
+      palabras: { titulo: 'Palabras de Alta Frecuencia', corto: 'Palabras', infoA: 'Si el estudiante lee correctamente al menos ', infoB: '8 de las 10 palabras', infoC: ', puede avanzar al siguiente paso.' },
+      letras: { titulo: 'Reconocer Letras', corto: 'Letras', infoA: 'Si el estudiante reconoce al menos ', infoB: '8 de las 10 letras', infoC: ', puede avanzar al siguiente paso.' },
+      vocales: { titulo: 'Vocales', corto: 'Vocales', infoA: 'Monitoreo de línea base: marca las ', infoB: 'vocales', infoC: ' que el estudiante reconoce.' },
+      oraciones: { titulo: 'Oraciones', corto: 'Oraciones', infoA: 'Solo si leyó al menos ', infoB: '8 de las 10 palabras', infoC: ' del paso. Marca la oración si la lee y elige el dibujo correcto.' },
+      texto: { titulo: 'Lectura de texto', corto: 'Lectura de texto', infoA: 'El estudiante lee el texto en voz alta. Registra ', infoB: '', infoC: '.' },
+      cf: { titulo: 'Conciencia Fonológica', corto: 'Conciencia fonológica', infoA: 'Monitoreo más profundo (NE o Trampolín): marca cada habilidad ', infoB: 'cuando la logre', infoC: '.' }
+    };
+    const secDisponibles = esMarzo ? ['vocales', 'cf'] : setup.clase === '2° Básico A' ? ['texto', 'palabras'] : ['palabras', 'oraciones', 'texto', 'letras', 'cf'];
+    const sec0 = secciones[secKey] || secciones.palabras;
+    const nLet = secKey === 'letras' ? letrasBloque(pasoN).items.length : 0;
+    const es2 = setup.clase === '2° Básico A';
+    const sinOrac = secKey === 'oraciones' && !(ORAC[pasoN] || []).length;
+    const sec = secKey === 'letras' ? Object.assign({}, sec0, { infoB: Math.ceil(nLet * 0.8) + ' de las ' + nLet + ' letras' })
+      : sinOrac ? Object.assign({}, sec0, { infoA: 'Las oraciones del Paso ' + pasoN + ' ', infoB: 'aún están en preparación', infoC: '. Por ahora monitorea solo las palabras.' })
+      : secKey === 'texto' ? Object.assign({}, sec0, { infoB: es2 ? 'el tiempo de lectura, la calidad y las respuestas de comprensión' : 'la calidad y las respuestas de comprensión', infoC: es2 ? ' (de 5).' : ' (de 5). En 1° básico no se mide velocidad.' })
+      : secKey === 'palabras' && es2 ? Object.assign({}, sec0, { infoA: 'En 2° básico se monitorean solo las PAF de 1° básico. Si lee correctamente al menos ', infoC: ', queda con check verde y pasa al siguiente paso.' })
+      : sec0;
+    const lista = secKey === 'texto' ? [] : secKey === 'palabras' ? PAF[pasoN] : secKey === 'oraciones' ? (ORAC[pasoN] || []).map((o) => o[0]) : secKey === 'letras' ? letrasBloque(pasoN).items : secKey === 'vocales' ? VOC : CF;
+    const subEval = secKey === 'texto' ? TEXTO.t + ' · ' + TEXTO.pal + ' palabras' : secKey === 'palabras' ? paso + (es2 ? ' · PAF de 1° básico' : '') : secKey === 'oraciones' ? paso + ' · respuesta' + ((ORAC[pasoN] || []).length > 1 ? 's: ' : ': ') + (ORAC[pasoN] || []).map((o) => o[1]).join(', ') : secKey === 'letras' ? letrasBloque(pasoN).libro : secKey === 'vocales' ? 'Línea base • Marzo' : 'Habilidades';
+    const kb = idx + '|' + secKey + '|' + (secKey === 'palabras' || secKey === 'letras' || secKey === 'oraciones' ? pasoN : 0) + '|';
+    const order = st.orderKey === kb && Array.isArray(st.order) ? st.order : lista;
+    const picks = st.picks || {};
+    const anim = (st.wave || 0) % 2 ? 'alfTileB' : 'alfTileA';
+    const items = order.map((label, i) => ({
+      label,
+      anim,
+      size: secKey === 'cf' || secKey === 'oraciones' ? 'wide' : 'lg',
+      plano: secKey === 'cf',
+      hint: secKey === 'cf' || secKey === 'oraciones' ? '230px,72px' : '150px,92px',
+      delay: (0.06 + i * 0.04).toFixed(2) + 's',
+      on: !!picks[kb + label],
+      toggle: (v) => {
+        const p = Object.assign({}, (this.state && this.state.picks) || {});
+        p[kb + label] = v;
+        this.setState({ picks: p });
+      }
+    }));
+    const n = items.filter((x) => x.on).length;
+    // ===== Lectura de texto (monitoreo con textos) =====
+    // Velocidad: solo 2° básico. Palabras del texto ÷ segundos × 60. Rangos de 2° («Categorías - Monitoreo»).
+    // Calidad: silábico, palabra a palabra o fluido. Comprensión: una cifra de 0 a 5 por estudiante (Alix prefiere la cifra a sí/no por pregunta).
+    const tx = Object.assign({ cal: null, com: null, ms: 0, run: false, t0: 0 }, (st.tx || {})[idx] || {});
+    const setTx = (o) => this.setState({ tx: Object.assign({}, st.tx || {}, { [idx]: Object.assign({}, tx, o) }) });
+    const msNow = tx.ms + (tx.run ? Date.now() - tx.t0 : 0);
+    const seg = Math.floor(msNow / 1000); // segundos enteros
+    const ppm = !tx.run && seg >= 1 ? Math.round(TEXTO.pal / seg * 60) : 0;
+    const RG2 = [['Muy lenta', 0, 42, '#FDE7E7', '#C0353F'], ['Lenta', 43, 53, '#FDEEE3', '#A1461F'], ['Media baja', 54, 63, '#FCF6D2', '#8A6D00'], ['Media alta', 64, 73, '#EEF5DC', '#4F6B12'], ['Rápida', 74, 83, '#E6F3E2', '#2F6B2E'], ['Muy rápida', 84, 9999, '#CFE6D4', '#1F5E2B']];
+    const rg = RG2.find((r) => ppm >= r[1] && ppm <= r[2]) || RG2[0];
+    const mm = Math.floor(seg / 60), ss = seg % 60;
+    const tick = () => { clearInterval(this._crI); this._crI = setInterval(() => this.setState({ crTick: Date.now() }), 100); };
+    // Calidad lectora (definiciones de Alfadeca). Colores según «Mostrando Promedios - Monitoreo»:
+    // 1°: inicial rosa, silábico amarillo, palabra a palabra y unidades cortas verde, fluido verde fuerte (meta: palabra a palabra o más).
+    // 2°: inicial y silábico rosa, palabra a palabra amarillo, unidades cortas y fluido verde (meta: unidades cortas o fluido).
+    const CALS = ['Inicial', 'Silábico', 'Palabra a palabra', 'Unidades cortas', 'Fluido'];
+    const CCOL = { rosa: ['#F9C9D2', '#8E1230', '#E0455F'], amar: ['#FCF0C2', '#7A5E00', '#F2C230'], verde: ['#CDEBD8', '#1E6A43', '#1F9A55'], verdeF: ['#1F9A55', '#FFFFFF', '#1E6A43'] };
+    const CAL_C = es2 ? ['rosa', 'rosa', 'amar', 'verde', 'verde'] : ['rosa', 'amar', 'verde', 'verde', 'verdeF'];
+    const META_CAL = es2 ? 3 : 2;
+    const CAL_DEF = [
+      ['Inicial', 'No sabe leer o reconoce algunas letras aisladamente, sin unir sílabas.', ''],
+      ['Silábico', 'Lee palabras sílaba a sílaba, sin respetar las palabras como unidades.', 'Ej.: La me/sa es/tá muy su/cia.'],
+      ['Palabra a palabra', 'Lee las oraciones de un texto palabra por palabra, sin respetar las unidades de sentido.', 'Ej.: La / mesa / está / muy / sucia.'],
+      ['Unidades cortas', 'Al leer ya une algunas palabras formando pequeñas unidades.', 'Ej.: La mesa / está / muy sucia. / El lunes la / voy / a limpiar.'],
+      ['Fluido', 'Lee en forma continua.', 'Ej.: La mesa está muy sucia. El lunes la voy a limpiar.']
+    ];
+    const calIdx = CALS.indexOf(tx.cal);
+    const newOrder = (k, l) => ({ order: this.shuffle(l), orderKey: k, wave: (st.wave || 0) + 1 });
+
+    const niveles = {
+      'No lector': { bg: '#EEF1F4', fg: '#4B5866', dot: '#8995A2' },
+      'Inicial': { bg: '#FDEEE3', fg: '#A1461F', dot: '#E0455F' },
+      'En proceso': { bg: '#FCF6D2', fg: '#8A6D00', dot: '#F5901F' },
+      'Lector primario': { bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' },
+      'Comprensivo': { bg: '#CFE6D4', fg: '#1F5E2B', dot: '#187A44' }
+    };
+    const chips = (l, ok, seed) => {
+      const ordenados = l.map((x, i) => i).sort((a, b) => ((a * 7 + seed * 3) % 11) - ((b * 7 + seed * 3) % 11));
+      const bien = ordenados.slice(0, ok);
+      return l.map((label, i) => {
+        const okI = bien.indexOf(i) >= 0;
+        return { label, ok: okI, bg: okI ? '#DDF1E4' : '#F1F3F5', fg: okI ? '#1E6A43' : '#3B4652' };
+      });
+    };
+    const accOpen = st.acc || {};
+    const monitoreosData = [
+      { tipo: 'Monitoreo 2 · aplicado en abril', fecha: alumno.fecha, nivel: nivelAlumno, secs:
+        alumno.paf.map(([p, ok]) => ({ t: 'Palabras de alta frecuencia', hasLib: false, libro: 'Paso ' + p + (ok >= 8 ? ' · logrado' : ''), ok, total: 10, items: chips(PAF[p], ok, p + idx) }))
+          .concat([{ t: 'Letras', hasLib: false, libro: 'Pasos 1 y 2', ok: alumno.letras, total: 9, items: chips(letrasBloque(1).items, alumno.letras, idx) }]) },
+      { tipo: 'Monitoreo 1 · diagnóstico de marzo', fecha: alumno.fMarzo, nivel: 'No lector', secs: [
+        { t: 'Vocales', hasLib: false, libro: 'Línea base', ok: alumno.voc, total: 5, items: chips(VOC, alumno.voc, idx + 2) }
+      ] }
+    ];
+    const monitoreos = monitoreosData.map((m, i) => {
+      const open = !!accOpen[i];
+      const nv = niveles[m.nivel] || niveles['En proceso'];
+      return Object.assign({}, m, {
+        exp: open ? 'true' : 'false',
+        rows: open ? '1fr' : '0fr',
+        op: open ? 1 : 0,
+        chev: open ? 'rotate(180deg)' : 'none',
+        nbg: nv.bg, nfg: nv.fg, ndot: nv.dot,
+        toggle: () => {
+          const a = Object.assign({}, (this.state && this.state.acc) || {});
+          a[i] = !open;
+          this.setState({ acc: a });
+        }
+      });
+    });
+
+    const drawer = st.drawer || null;
+    const actividadesBase = [
+      { t: 'Gimnasia de dedos', d: 'Ejercicios simples, prácticos y entretenidos para preparar las manos de los estudiantes.', img: '/_blob/176fe6419de2ab1261a818b64fa8dd22', dur: 130 },
+      { t: 'Toma correcta del lápiz', d: 'Orientaciones prácticas para enseñar y reforzar el correcto agarre del lápiz.', img: '/_blob/c24fb1091ae91f5fa80d2694b17236b8', dur: 110 },
+      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', img: '/_blob/6bf1aaf446859dd96252359957c74480', dur: 165 }
+    ];
+    const notifList = st.notifs || [
+      { id: 1, tag: 'Sistema', t: 'Monitoreo 3 en curso', d: 'Te faltan 19 estudiantes por monitorear en el Monitoreo 3 (Pasos 3 a 5) de 1° Básico A.', time: 'Hace 1 hora', read: false, act: 'monitoreo', cta: 'Continuar monitoreo' },
+      { id: 6, tag: 'Personal', t: 'Próximo acompañamiento', d: 'Leandro Ávila te acompañará en clase el jueves 28 May, 2026 a las 10:00.', time: 'Hace 3 horas', read: false, act: 'visita', cta: 'Ver detalle del acompañamiento' },
+      { id: 7, tag: 'Sistema', t: 'Registra la clase de hoy', d: 'El Día 3 del Paso 3 aún no está registrado.', time: 'Hoy a las 08:00', read: false, act: 'avance', cta: 'Registrar clase' },
+      { id: 3, tag: 'Personal', t: 'Recibiste feedback de un acompañamiento', d: 'Leandro Ávila envió feedback del acompañamiento del 14 May, 2026.', time: '14 May, 2026 · 17:10', read: true, act: 'feedback', cta: 'Ver feedback' },
+      { id: 2, tag: 'Sistema', t: 'Clase registrada', d: 'Registraste el Día 2 del Paso 3 con 1° Básico A.', time: 'Ayer a las 16:35', read: true },
+      { id: 4, tag: 'Personal', t: 'Follow-up', d: 'Tu mentor te pide revisar los comentarios del último acompañamiento.', time: '8 May, 2026 · 14:22', read: true, act: 'feedback', cta: 'Revisar comentarios' }
+    ];
+    const closingD = !!st.drawerOut;
+    const evalOpen = !!st.evalOpen;
+    const closingE = !!st.evalOut;
+    const ligada = st.ligada !== false;
+
+    return {
+      step: screen === 'setup' ? 1 : screen === 'alumno' ? 2 : 3,
+      checks: screen === 'setup' ? 0 : 1,
+      isSetup: screen === 'setup',
+      isAlumno: screen === 'alumno',
+      isResultados: screen === 'resultados',
+
+      setup,
+      fechaTxt,
+      fechaAria: 'Fecha del monitoreo: ' + fechaTxt,
+      setFecha: (v) => { if (v) setField('fecha')(v); },
+      set: { clase: setField('clase'), periodo: setField('periodo') },
+      setTipo: (lbl) => {
+        const v = Object.keys(TIPO_LBL).find((k) => TIPO_LBL[k] === lbl) || lbl;
+        const p = (periodosPorTipo[v] || pt).actual;
+        this.setState({ setup: Object.assign({}, this.state && this.state.setup, { tipo: v, periodo: p }) });
+      },
+      clases: ['1° Básico A', '2° Básico A'],
+      tipos: [TIPO_LBL['Monitoreo Mensual'], TIPO_LBL['AlfaRuta']],
+      tipoSel: TIPO_LBL[setup.tipo] || '',
+      sinTipo,
+      periodoSel: sinTipo ? '' : esAlf ? setup.periodo : MONLBL,
+      periodoLbl: sinTipo || esAlf ? 'Periodo' : 'Monitoreo',
+      periodoRo: sinTipo || !esAlf,
+      monHint: !sinTipo && !esAlf,
+      esAlfSel: esAlf,
+      descargarPrueba: () => this.showToast('Descargando la prueba AlfaRuta (' + (setup.periodo || 'Julio') + ').'),
+      cargarResultados: () => this.showToast('Abriendo el formulario para cargar los resultados de AlfaRuta.'),
+      monHintTxt: setup.clase === '2° Básico A' ? 'Los monitoreos se habilitan en orden. En 2° básico el Monitoreo 3 es el texto La magia de Igor y Lupín: comprensión grupal, y calidad y velocidad individual.' : 'Los monitoreos se habilitan en orden, según el avance de pasos que registras. El Monitoreo 3 corresponde a los pasos 3 a 5 (planificado para mayo).',
+      guiaLink: sinTipo ? 'Paso a paso: cómo aplicar una evaluación' : esAlf ? 'Paso a paso: cómo aplicar AlfaRuta' : 'Paso a paso: cómo aplicar el monitoreo',
+      iniciarLbl: esAlf ? 'Iniciar AlfaRuta' : 'Continuar monitoreo',
+      finLbl: esAlf ? '¡AlfaRuta finalizada!' : '¡Monitoreo finalizado!',
+      stepLabels: ['Setup', sinTipo ? 'Evaluación' : esAlf ? 'AlfaRuta' : 'Monitoreo', 'Resultados'],
+      periodos: pt.habilitados.slice(),
+      goAlumno: () => { if (sinTipo) { this.showToast('Elige el tipo de evaluación para continuar.'); return; } this.setState({ screen: 'alumno' }); this.top(); },
+      goSetup: () => { this.setState({ screen: 'setup' }); this.top(); },
+
+      tipoTag: setup.tipo === 'AlfaRuta' ? 'AlfaRuta' : 'Monitoreo mensual',
+      subtitulo: setup.clase,
+      escClaseTag: 'San Agustín de Atacama · ' + setup.clase,
+      hasNoEval: !!st.noEval,
+      neOvl: st.noEvalOut ? 'alf-ovl alf-ovl-out' : 'alf-ovl',
+      neCls: st.noEvalOut ? 'alf-modal alf-modal-out' : 'alf-modal',
+      neSub: alumno.n + ' · ' + setup.clase,
+      neOpts: ['Ausente', 'Licencia médica', 'Retirado', 'Otro motivo'].map((l) => ({ l, sel: st.neMot === l ? 'true' : 'false', pick: () => this.setState({ neMot: l, neErr: false }) })),
+      neErr: !!st.neErr, neOtro: st.neMot === 'Otro motivo', neTxt: st.neTxt || '',
+      neTxtIn: (e) => this.setState({ neTxt: e.target.value }),
+      abrirNoEval: () => { clearTimeout(this._neT); this.setState({ noEval: true, noEvalOut: false, neMot: null, neErr: false, neTxt: '' }); },
+      cerrarNoEval: () => { this.setState({ noEvalOut: true }); clearTimeout(this._neT); this._neT = setTimeout(() => this.setState({ noEval: false, noEvalOut: false }), 260); },
+      guardarNoEval: () => {
+        if (!st.neMot) { this.setState({ neErr: true }); return; }
+        this.setState({ noEvalOut: true }); clearTimeout(this._neT);
+        this._neT = setTimeout(() => {
+          this.setState({ noEval: false, noEvalOut: false, screen: 'alumno', idx: (idx + 1) % alumnos.length, sec: null, paso: null, log: [], acc: {} });
+          this.showToast(alumno.n + ' quedó pendiente (' + st.neMot.toLowerCase() + '). Puedes evaluarlo otro día.');
+          this.top();
+        }, 260);
+      },
+      alumno,
+      nombres: alumnos.map((a) => a.n),
+      setAlumno: (v) => {
+        const i = alumnos.findIndex((a) => a.n === v);
+        this.setState({ idx: i < 0 ? 0 : i, sec: null, paso: null, log: [], acc: {}, monWave: (st.monWave || 0) + 1 });
+      },
+      puntoLabel: paso,
+      puntos: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => 'Paso ' + x),
+      setPunto: (v) => { const m = /Paso (\d+)/.exec(v); this.setState({ paso: m ? Number(m[1]) : 1 }); },
+      puntoSub: subEval,
+      puntoFijo: secKey === 'cf' || secKey === 'vocales',
+      porque,
+      nivelAlumno,
+      showPorque: !esMarzo && secKey !== 'cf',
+      drawerPorque: drawer === 'porque',
+      openPorque: () => { clearTimeout(this._dT); this.setState({ drawer: 'porque', drawerOut: false }); },
+      puntoSugTxt: secSug === 'letras' ? 'Reconocer Letras · Pasos 1 y 2' : 'Palabras de Alta Frecuencia · Paso ' + pasoSug,
+      track: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((pN, i) => {
+        const rec = alumno.paf.find(([p]) => p === pN);
+        const ok = !!rec && rec[1] >= 8;
+        const inicio = pN === pasoSug;
+        return {
+          n: pN, ok, notOk: !ok, notFirst: i > 0,
+          bg: ok ? '#2E7D4F' : inicio ? '#004676' : '#FFFFFF',
+          fg: ok || inicio ? '#FFFFFF' : '#5F6B78',
+          border: ok ? '#2E7D4F' : inicio ? '#004676' : '#C9D3DD',
+          ring: inicio ? '0 0 0 4px rgba(79,179,230,.3)' : 'none',
+          line: ok || inicio ? '#2E7D4F' : '#E3E8EF',
+          labelFg: inicio ? '#004676' : '#3B4652',
+          nota: ok ? rec[1] + '/10' : inicio ? 'Inicio' + (rec ? ' · ' + rec[1] + '/10' : '') : (pN === 2 ? 'Inicial' : pN === 5 ? 'En proceso' : ''),
+          delay: (0.3 + i * 0.08).toFixed(2) + 's',
+          lineDelay: (0.26 + i * 0.08).toFixed(2) + 's'
+        };
+      }),
+      ultimo: alumno.paf.map(([p, ok], i) => ({ t: 'Palabras · Paso ' + p, ok, total: 10, estado: ok >= 8 ? 'Logrado' : 'Por reforzar', bg: ok >= 8 ? '#DDF1E4' : '#FFE7D6', fg: ok >= 8 ? '#1E6A43' : '#8A3B0B', delay: (0.38 + i * 0.05).toFixed(2) + 's' }))
+        .concat([{ t: 'Letras · Libro A · Pasos 1 y 2', ok: alumno.letras, total: 9, estado: alumno.letras / 9 >= 0.8 ? 'Logrado' : 'Por reforzar', bg: alumno.letras / 9 >= 0.8 ? '#DDF1E4' : '#FFE7D6', fg: alumno.letras / 9 >= 0.8 ? '#1E6A43' : '#8A3B0B', delay: (0.38 + alumno.paf.length * 0.05).toFixed(2) + 's' }]),
+      reglas: [
+        'Con 8 de 10 palabras o más, avanza al paso siguiente.',
+        'Con menos de 8 de 10, retoma el mismo paso.',
+        'Si en Paso 1 lee menos de 8 de 10 palabras y reconoce menos de 8 de las 9 letras, empieza por Reconocer Letras.',
+        'Camino lector: Inicial al reconocer las 5 vocales y 4 consonantes (Pasos 1 y 2), y En proceso al reconocer 15 fonemas (Pasos 3 a 5).',
+        'Puedes cambiar el punto de inicio antes de comenzar si lo consideras necesario.'
+      ].map((t, i) => ({ t, delay: (0.6 + i * 0.06).toFixed(2) + 's' })),
+      nivelSug: niveles[nivelAlumno],
+      monitoreos,
+      monAnim: (st.monWave || 0) % 2 ? 'alfRiseB' : 'alfRise',
+      sec,
+      secOpen: !!st.secOpen,
+      secExpanded: st.secOpen ? 'true' : 'false',
+      secChevron: st.secOpen ? 'rotate(180deg)' : 'none',
+      toggleSec: () => this.setState({ secOpen: !st.secOpen }),
+      closeSec: () => this.setState({ secOpen: false }),
+      secOpts: secDisponibles.map((k) => ({
+        label: secciones[k].titulo,
+        sel: k === secKey ? 'true' : 'false',
+        bg: k === secKey ? '#EEF2F9' : 'transparent',
+        weight: k === secKey ? 700 : 400,
+        pick: () => this.setState({ sec: k, secOpen: false })
+      })),
+
+      hasDrawer: !!drawer,
+      ovlCls: closingD ? 'alf-ovl alf-ovl-out' : 'alf-ovl',
+      drawerCls: closingD ? 'alf-drawer alf-drawer-out' : 'alf-drawer',
+      openGuia: (e) => { if (e && e.preventDefault) e.preventDefault(); clearTimeout(this._dT); this.setState({ drawer: 'guia', drawerOut: false, guiaAcc: null }); },
+      closeDrawer: () => {
+        this.setState({ drawerOut: true });
+        clearTimeout(this._dT);
+        this._dT = setTimeout(() => this.setState({ drawer: null, drawerOut: false }), 340);
+      },
+      guiaTitulo: sinTipo ? 'Cómo aplicar una evaluación' : esAlf ? 'Cómo aplicar AlfaRuta' : 'Cómo aplicar un Monitoreo Mensual',
+      guiaGeneral: sinTipo,
+      drawerGuia: drawer === 'guia',
+      guiaMonitoreo: !sinTipo && !esAlf,
+      guiaOtra: esAlf,
+      guiaAccs: [
+        { k: 'mon', t: 'Monitoreo mensual', opcional: false, d: 'Evaluación breve que aplicas cada mes para ver qué letras y palabras reconoce cada estudiante y orientar tus próximas clases.', pasosT: 'Pasos para realizar el monitoreo:', pasos: null, nota: 'El monitoreo es una herramienta de apoyo a la enseñanza. Su objetivo es reconocer los avances de cada estudiante y ayudarte a planificar los próximos pasos.' },
+        { k: 'alf', t: 'AlfaRuta', opcional: true, d: 'Evaluación de profundización, opcional, para los estudiantes con más dificultades. Puedes aplicarla a algunos estudiantes o a todo el curso.', pasosT: 'Pasos para aplicar AlfaRuta:', pasos: [{ b: 'Elige a los estudiantes:', t: 'quienes necesitan una mirada más profunda (por ejemplo, quienes leen menos de 8 de las 10 palabras del paso).' }, { b: 'Aplica por habilidad:', t: 'conciencia fonológica, comprensión oral, lectura de pseudopalabras y comprensión lectora.' }, { b: 'Registra las respuestas', t: 'de cada estudiante en la app.' }, { b: 'Revisa los resultados', t: 'en Evaluaciones y Progreso.' }], nota: 'El Camino Lector, junto con la calidad y la velocidad lectora, es la medida principal de avance. AlfaRuta solo profundiza en los casos que lo necesitan.' }
+      ].map((a) => { const exp = (st.guiaAcc || null) === a.k; return Object.assign({}, a, { pasos: a.pasos || guiaPasosBase, exp: exp ? 'true' : 'false', rows: exp ? '1fr' : '0fr', op: exp ? 1 : 0, rot: exp ? 'rotate(180deg)' : 'rotate(0deg)', toggle: () => this.setState({ guiaAcc: exp ? null : a.k }) }); }),
+      guiaPasos: guiaPasosBase.map((g, i) => Object.assign({ delay: (0.3 + i * 0.07).toFixed(2) + 's' }, g)),
+
+      hasEval: evalOpen,
+      ovlCls2: closingE ? 'alf-ovl alf-ovl-out' : 'alf-ovl',
+      modalCls: closingE ? 'alf-modal alf-modal-out' : 'alf-modal',
+      items,
+      showLigada: secKey !== 'cf' && secKey !== 'texto',
+      isTexto: secKey === 'texto', noTexto: secKey !== 'texto',
+      txTitulo: TEXTO.t, txPal: TEXTO.pal, txVel: es2,
+      crTxt: String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0'),
+      crRun: tx.run, crIdle: !tx.run && msNow === 0, crPaused: !tx.run && msNow > 0,
+      crAria: tx.run ? 'Cronómetro corriendo' : msNow ? 'Cronómetro detenido en ' + mm + ' minutos ' + ss + ' segundos' : 'Cronómetro en cero',
+      crIniciar: () => { setTx({ run: true, t0: Date.now(), ms: 0 }); tick(); },
+      crDetener: () => { clearInterval(this._crI); setTx({ run: false, ms: msNow }); },
+      crReiniciar: () => { clearInterval(this._crI); setTx({ run: false, ms: 0 }); },
+      hayPpm: ppm > 0, ppm, ppmCalc: TEXTO.pal + ' palabras ÷ ' + seg + ' s × 60', rgL: rg[0] + ' · ' + (rg[2] > 400 ? rg[1] + ' o más' : rg[1] === 0 ? 'hasta ' + rg[2] : rg[1] + '–' + rg[2]) + ' PPM', rgBg: rg[3], rgFg: rg[4], rgDot: ({ 'Muy lenta': '#E0455F', 'Lenta': '#F5901F', 'Media baja': '#F7BD14', 'Media alta': '#8CC63F', 'Rápida': '#1F9A55', 'Muy rápida': '#1B6B35' })[rg[0]], rgMeta: 'Rangos Mineduc de 2° básico · ' + (ppm >= 64 ? 'alcanza la meta (64 PPM o más)' : 'aún no alcanza la meta (64 PPM o más)'),
+      calOpts: CALS.map((c, i) => { const k = CCOL[CAL_C[i]]; return { l: c, sel: tx.cal === c ? 'true' : 'false', c: k[0], t: k[1], b: k[2], pick: () => setTx({ cal: c }) }; }),
+      calRes: calIdx >= 0,
+      calResBg: calIdx >= 0 ? CCOL[CAL_C[calIdx]][0] : '#FFFFFF', calResFg: calIdx >= 0 ? CCOL[CAL_C[calIdx]][1] : '#1F2A37', calResDot: calIdx >= 0 ? CCOL[CAL_C[calIdx]][2] : '#C2C9D0',
+      calResTxt: calIdx < 0 ? '' : calIdx >= META_CAL ? 'Alcanza la meta de ' + (es2 ? '2°' : '1°') + ' básico' : 'Aún no alcanza la meta de ' + (es2 ? '2° básico (unidades cortas o fluido)' : '1° básico (palabra a palabra o más)'),
+      hasDef: !!st.txDef, defOpen: st.txDef ? 'true' : 'false', toggleDef: () => this.setState({ txDef: !st.txDef }),
+      calDefs: CAL_DEF.map(([l, d, ej]) => ({ l, d, ej, hayEj: !!ej })),
+      comOpts: [0, 1, 2, 3, 4, 5].map((v) => ({ l: String(v), sel: tx.com === v ? 'true' : 'false', aria: v + (v === 1 ? ' respuesta correcta' : ' respuestas correctas'), pick: () => setTx({ com: v }) })),
+      isLigada: ligada,
+      isImprenta: !ligada,
+      ligadaChecked: ligada ? 'true' : 'false',
+      imprentaChecked: ligada ? 'false' : 'true',
+      ligColor: ligada ? '#FFFFFF' : '#5F6B78',
+      impColor: ligada ? '#5F6B78' : '#FFFFFF',
+      segX: ligada ? 'translateX(0)' : 'translateX(100px)',
+      setLigada: () => { if (!ligada) this.setState({ ligada: true, wave: (st.wave || 0) + 1 }); },
+      setImprenta: () => { if (ligada) this.setState({ ligada: false, wave: (st.wave || 0) + 1 }); },
+      openEval: () => {
+        clearTimeout(this._eT);
+        this.setState(Object.assign({ evalOpen: true, evalOut: false, log: [] }, newOrder(kb, lista)));
+      },
+      pedirCerrarEval: () => {
+        const sucio = secKey === 'texto' ? !!(tx.cal || tx.com != null || msNow > 0) : n > 0;
+        if (sucio) { clearTimeout(this._seT); this.setState({ salirEval: true, salirEvalOut: false }); return; }
+        clearInterval(this._crI);
+        this.setState({ evalOut: true }); clearTimeout(this._eT);
+        this._eT = setTimeout(() => this.setState({ evalOpen: false, evalOut: false }), 260);
+      },
+      hasSalirEval: !!st.salirEval,
+      seOvl: st.salirEvalOut ? 'alf-ovl alf-ovl-out' : 'alf-ovl',
+      seCls: st.salirEvalOut ? 'alf-modal alf-modal-out' : 'alf-modal',
+      seTxt: 'Las respuestas que marcaste de ' + alumno.n + ' en ' + sec.titulo + ' no se guardarán. Para guardarlas, usa «Guardar y continuar».',
+      seguirEval: () => { this.setState({ salirEvalOut: true }); clearTimeout(this._seT); this._seT = setTimeout(() => this.setState({ salirEval: false, salirEvalOut: false }), 240); },
+      salirSinGuardar: () => {
+        clearInterval(this._crI);
+        const p = Object.assign({}, st.picks || {}); Object.keys(p).forEach((k) => { if (k.indexOf(kb) === 0) delete p[k]; });
+        const t = Object.assign({}, st.tx || {}); delete t[idx];
+        this.setState({ salirEval: false, salirEvalOut: false, evalOut: true, picks: p, tx: t }); clearTimeout(this._eT);
+        this._eT = setTimeout(() => this.setState({ evalOpen: false, evalOut: false }), 260);
+      },
+      closeEval: () => {
+        clearInterval(this._crI);
+        this.setState({ evalOut: true });
+        clearTimeout(this._eT);
+        this._eT = setTimeout(() => this.setState({ evalOpen: false, evalOut: false }), 260);
+      },
+      marcarTodas: () => {
+        const p = Object.assign({}, (this.state && this.state.picks) || {});
+        lista.forEach((l) => { p[kb + l] = true; });
+        this.setState({ picks: p });
+      },
+      guardarEval: () => {
+        if (secKey === 'texto') {
+          if (es2 && (tx.run || !ppm)) { this.showToast(tx.run ? 'Detén el cronómetro cuando termine de leer.' : 'Mide el tiempo de lectura con el cronómetro.'); return; }
+          if (!tx.cal) { this.showToast('Elige la calidad de lectura.'); return; }
+          if (tx.com == null) { this.showToast('Ingresa cuántas preguntas de comprensión respondió bien.'); return; }
+          const logT = ((this.state && this.state.log) || []).slice();
+          logT.push({ sec: 'texto', t: 'Lectura de texto', ok: tx.com, total: 5, pass: tx.com >= 4, score: (es2 ? ppm + ' PPM · ' : '') + tx.cal + ' · ' + tx.com + '/5' });
+          clearInterval(this._crI);
+          this._confeti = null;
+          this.setState({ evalOut: true, log: logT });
+          clearTimeout(this._eT);
+          this._eT = setTimeout(() => { this.setState({ evalOpen: false, evalOut: false, screen: 'resultados' }); this.top(); }, 240);
+          return;
+        }
+        const total = lista.length;
+        if (!total) { this.showToast('Las oraciones de este paso aún están en preparación.'); return; }
+        const pass = n / total >= 0.8;
+        const log = ((this.state && this.state.log) || []).slice();
+        const yaPalabras = log.some((x) => x.sec === 'palabras');
+        log.push({ sec: secKey, t: secKey === 'palabras' ? 'Palabras · Paso ' + pasoN : sec.corto, ok: n, total, pass, paso: pasoN });
+        if (secKey === 'palabras' && pass && pasoN < 20) {
+          const k2 = idx + '|palabras|' + (pasoN + 1) + '|';
+          this.setState(Object.assign({ paso: pasoN + 1, log }, newOrder(k2, PAF[pasoN + 1])));
+          this.showToast('¡' + n + '/10! Avanza al Paso ' + (pasoN + 1) + '.');
+          return;
+        }
+        if (secKey === 'palabras' && !pass && !yaPalabras && pasoN === 1) {
+          const k2 = idx + '|letras|1|';
+          this.setState(Object.assign({ sec: 'letras', log }, newOrder(k2, letrasBloque(1).items)));
+          this.showToast('Leyó ' + n + '/10 en Paso 1: revisemos las letras.');
+          return;
+        }
+        this._confeti = null;
+        this.setState({ evalOut: true, log });
+        clearTimeout(this._eT);
+        this._eT = setTimeout(() => { this.setState({ evalOpen: false, evalOut: false, screen: 'resultados' }); this.top(); }, 240);
+      },
+
+      resumen: (st.log || []).map((x, i) => ({ t: x.t, score: x.score || x.ok + '/' + x.total, pass: x.pass, bg: x.pass ? '#DDF1E4' : '#F1F3F5', fg: x.pass ? '#1E6A43' : '#3B4652', delay: (0.5 + i * 0.08).toFixed(2) + 's' })),
+      hasResumen: (st.log || []).length > 0,
+      nivelFinal: (() => { const lg = st.log || []; const l12 = lg.some((x) => x.sec === 'letras' && x.paso <= 2 && x.pass) || alumno.letras / 9 >= 0.8; const l35 = lg.some((x) => x.sec === 'letras' && x.paso >= 3 && x.pass); return nivelDe(l12, l12 && l35); })(),
+      resSubtitulo: setup.tipo === 'AlfaRuta' ? 'AlfaRuta ' + setup.periodo : MONLBL.replace(' · En curso', ''),
+      confeti: this._confeti || (this._confeti = Array.from({ length: 90 }, (_, k) => {
+        const colors = ['#E0455F', '#004676', '#5890C8', '#F7BD14', '#F5901F', '#EEF2F9'];
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const strip = Math.random() < 0.6;
+        return {
+          left: rnd(0, 100).toFixed(1) + '%',
+          w: (strip ? rnd(6, 9) : rnd(7, 10)).toFixed(0) + 'px',
+          h: (strip ? rnd(12, 18) : rnd(7, 10)).toFixed(0) + 'px',
+          r: strip ? '2px' : '50%',
+          color: colors[k % colors.length],
+          delay: rnd(0, 0.9).toFixed(2) + 's',
+          dur: rnd(2.4, 4).toFixed(2) + 's',
+          dx: rnd(-120, 120).toFixed(0) + 'px',
+          rot: rnd(-720, 720).toFixed(0) + 'deg'
+        };
+      })),
+      irInicio: () => { this.setState({ screen: 'inicio', picks: {}, idx: 0, sec: null, paso: null, log: [], acc: {} }); this.top(); },
+      proximoEstudiante: () => {
+        this.setState({ screen: 'alumno', idx: (idx + 1) % alumnos.length, sec: null, paso: null, log: [], evalOpen: false, drawer: null, acc: {} });
+        this.top();
+      },
+
+      sbW: tier === 'mobile' ? '0px' : colEff ? '96px' : '300px',
+      collapsed: colEff,
+      isMobile: tier === 'mobile', notMobile: tier !== 'mobile',
+      mobMenu: tier === 'mobile' && !!st.mobMenu, mobMenuAria: st.mobMenu ? 'true' : 'false',
+      openMob: () => this.setState({ mobMenu: true }),
+      closeMob: () => this.setState({ mobMenu: false }),
+      bellAria: 'Notificaciones' + (notifList.filter((x) => !x.read).length ? ' (' + notifList.filter((x) => !x.read).length + ' sin leer)' : ''),
+      menuAzul: true,
+      setMenuAzul: (v) => this.setState({ menuAzul: !!v }),
+      sbBg: '#004676',
+      sbBd: '#004676',
+      toggleSb: (v) => (tier === 'tablet' ? this.setState({ tabExpand: !v }) : this.setState({ collapsed: !!v })),
+      navActive: screen === 'inicio' || screen === 'apoyo' || screen === 'curso' ? 'inicio' : screen === 'recursos' ? 'recursos' : screen === 'avance' ? 'avance' : screen === 'perfil' ? 'perfil' : screen === 'ayuda' ? 'ninguno' : screen === 'acerca' ? 'acerca' : 'evaluaciones',
+      navSub: ['setup', 'alumno', 'resultados'].indexOf(screen) >= 0 ? 'monitoreo' : '',
+      navigate: (id) => {
+        if (st.mobMenu) this.setState({ mobMenu: false });
+        if (id === 'monitoreo') { const cl = (st.cursoSel || '1A') === '2A' ? '2° Básico A' : '1° Básico A'; this.setState({ screen: 'setup', drawer: null, evalOpen: false, setup: Object.assign({}, st.setup, { clase: cl, tipo: (st.setup && st.setup.tipo) || 'Monitoreo Mensual', periodo: 'Monitoreo 3 de 9 · En curso' }), idx: 0, sec: null, paso: null, log: [], acc: {} }); this.top(); return; }
+        if (id === 'inicio') { this.setState({ screen: 'inicio', drawer: null, evalOpen: false }); this.top(); return; }
+        if (id === 'evaluaciones') { this.setState({ screen: 'evaluaciones', drawer: null, evalOpen: false }); this.top(); return; }
+        if (id === 'recursos') { this.setState({ screen: 'recursos', drawer: null }); this.top(); return; }
+        if (id === 'avance') { this.setState({ screen: 'avance', drawer: null }); this.top(); return; }
+        if (id === 'perfil') { this.setState({ screen: 'perfil', drawer: null, destacarMon: false }); this.top(); return; }
+        if (id === 'acerca') { this.setState({ screen: 'acerca', drawer: null }); this.top(); return; }
+        const nombres = { avance: 'Avance de Pasos', perfil: 'Perfil Súper Profe', recursos: 'Recursos', acerca: 'Acerca de Alfadeca' };
+        this.showToast((nombres[id] || 'Esta sección') + ': pantalla por diseñar.');
+      },
+      isInicio: screen === 'inicio',
+      notInicio: screen !== 'inicio',
+      isFlow: ['setup', 'alumno', 'resultados'].indexOf(screen) >= 0,
+      curso: { pasoActual: 'Paso 3', pasoEsperado: 'Paso 4', libro: 'Libro A', meta: '1 paso de desfase' },
+      pt: (() => {
+        const A = 3, E = 4;
+        const LIB = [['Libro A', '#FFF6F8', '#E4032E'], ['Libro B', '#F3FAF5', '#1B7A3D'], ['Libro C', '#F4F4F4', '#000000'], ['Libro D', '#EEF2FA', '#284C9B']];
+        const raw = [{ t: 'alf', label: 'Alfaruta\nmarzo', done: true }];
+        for (let p = 1; p <= 20; p++) { raw.push({ t: 'paso', p, label: 'P' + p }); if (p === 10) raw.push({ t: 'alf', label: 'Alfaruta\nagosto', done: false }); }
+        raw.push({ t: 'alf', label: 'Alfaruta\nnoviembre', done: false });
+        const nodos = raw.map((n, i) => {
+          const done = n.t === 'alf' ? n.done : n.p < A;
+          const actual = n.t === 'paso' && n.p === A;
+          const esp = n.t === 'paso' && n.p === E && E > A;
+          const lib = n.t === 'paso' && (n.p - 3) % 5 === 0 ? LIB[(n.p - 3) / 5] : null;
+          const prevDone = i > 0 && (raw[i - 1].t === 'alf' ? raw[i - 1].done : raw[i - 1].p < A) && (done || actual);
+          return {
+            id: actual ? 'pt-actual' : 'pt-n' + i, notFirst: i > 0, label: n.label,
+            hasLibro: !!lib, libro: lib ? lib[0] : '', libroBg: lib ? lib[1] : '', libroFg: lib ? lib[2] : '',
+            isEsp: esp, isActual: actual,
+            check: done, dot: actual, pin: esp, alf: n.t === 'alf' && !done,
+            cls: (esp ? 'pt-n pt-esp' : 'pt-n'),
+            bg: done ? '#1F9A55' : actual ? '#004676' : esp ? '#E8742A' : n.t === 'alf' ? '#EEF2F9' : '#E8ECF0',
+            ring: done ? '#D5EEDD' : actual ? '#CFDCE8' : esp ? '#FBDCC6' : n.t === 'alf' ? '#EEF2F9' : '#F4F6F8',
+            lineStyle: prevDone ? 'solid' : 'dashed', lineColor: prevDone ? '#1F9A55' : '#C9D3DD',
+            fw: n.t === 'alf' || actual ? 700 : 600, fg: n.t === 'alf' ? '#004676' : (done || actual) ? '#1F2A37' : '#6B7684'
+          };
+        });
+        return { compact: true, dia: 3, diasTotal: 4, actual: A, esperado: E, desfase: (E - A) + ' paso de desfase', aria: 'Paso ' + A + ' de 20. Esperado a esta fecha: Paso ' + E + '. Alfaruta de marzo realizada; próximas en agosto y noviembre.', nodos };
+      })(),
+      av: (function (a, e, lib) {
+        const d = e - a; const TOTAL = 20;
+        const LIBS = [['Libro A', '#E4032E'], ['Libro B', '#1B7A3D'], ['Libro C', '#000000'], ['Libro D', '#284C9B']];
+        const seg = (i) => i < a ? { bg: '#5890C8', bd: '0', isEsp: false } : i < e ? { bg: '#FFE3BC', bd: '1.5px dashed #F5901F', isEsp: i === e - 1 } : { bg: '#EEF1F4', bd: '0', isEsp: false };
+        return { actual: a, esperado: e, total: TOTAL, libro: lib.l, libroBg: lib.bg, libroFg: lib.fg,
+          desfase: d <= 0 ? 'Al día con lo esperado' : d === 1 ? '1 paso de desfase' : d + ' pasos de desfase',
+          desColor: d <= 0 ? '#2F6B2E' : '#B35A12',
+          aria: 'Paso ' + a + ' de ' + TOTAL + '. Esperado a esta fecha: Paso ' + e,
+          libros: LIBS.map(([l, fg], k) => ({ l, fg, segs: [0, 1, 2, 3, 4].map((j) => seg(k * 5 + j)) })) };
+      })(3, 4, { l: 'Libro A', bg: '#FFF6F8', fg: '#E4032E' }),
+      isRecursos: screen === 'recursos',
+      isAvance: screen === 'avance',
+      isPerfil: screen === 'perfil',
+      isEvaluaciones: screen === 'evaluaciones',
+      celebrarLogro: !st.logroVisto,
+      logroVisto: () => this.setState({ logroVisto: true }),
+      goPerfil: () => { this.setState({ screen: 'perfil', destacarMon: false }); this.top(); },
+      isAyuda: screen === 'ayuda',
+      isAcerca: screen === 'acerca',
+      isApoyo: screen === 'apoyo',
+      isCurso: screen === 'curso',
+      filtroLista: st.filtroLista || 'todos',
+      goCurso: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ screen: 'curso', filtroLista: 'todos' }); this.top(); },
+      goLista: (f) => () => { this.setState({ screen: 'curso', filtroLista: f }); this.top(); },
+      cursoSel: st.cursoSel || '1A',
+      setCursoSel: (v) => this.setState({ cursoSel: v }),
+      misCursosTxt: '2 cursos a cargo',
+      cursosHome: ['1A', '2A'].map((id) => { const on = (st.cursoHome || '1A') === id; return { l: CURSOS[id].nombre, on: on ? 'true' : 'false', cls: on ? 'mc-selb mc-selb-on' : 'mc-selb', pick: () => this.setState({ cursoHome: id }) }; }),
+      hc: (() => { const id = st.cursoHome || '1A'; const c = CURSOS[id]; return { nombre: c.nombre, n: c.n, ariaLista: 'Ver la lista de los ' + c.n + ' estudiantes de ' + c.nombre, goLista: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ cursoSel: id, screen: 'curso', filtroLista: 'todos' }); this.top(); } }; })(),
+      misCursos: ['1A', '2A'].filter((id) => id === (st.cursoHome || '1A')).map((id, i) => {
+        const c = CURSOS[id]; const abierto = true;
+        const ir = (extra) => { this.setState(Object.assign({ cursoSel: id }, extra)); this.top(); };
+        return Object.assign({}, c, {
+          id, siempre: true, ritmoBg: c.ritmo.dot === '#F5901F' ? '#FFE3BC' : '#E6F3E2', valSize: c.pasoLbl.length > 8 ? '21px' : '23px', padTop: i ? '22px' : '0', mTop: i ? '22px' : '0', borde: i ? '1px solid #E3E8EF' : '0',
+          monPend: c.n - c.monHechos,
+          ...(() => { const e = c.monEstado || 'curso';
+            const irMon = () => ir({ screen: 'setup', setup: Object.assign({}, st.setup, { clase: c.nombre, tipo: 'Monitoreo Mensual', periodo: 'Monitoreo ' + c.mon + ' de ' + c.monTot + ' · En curso' }) });
+            return e === 'fin' ? { monEstadoTxt: 'Finalizado', monChipBg: '#E6F3E2', monChipFg: '#2F6B2E', monCta: 'Ver resultados', monGo: () => ir({ screen: 'evaluaciones' }) }
+              : e === 'pend' ? { monEstadoTxt: 'Sin iniciar', monChipBg: '#EEF1F4', monChipFg: '#4B5866', monCta: 'Iniciar monitoreo', monGo: irMon }
+              : { monEstadoTxt: 'En curso', monChipBg: '#FDE7E7', monChipFg: '#A12B3A', monCta: 'Continuar monitoreo', monGo: irMon }; })(),
+          resRef: c.datos.replace('Datos del ', '').replace(', aplicado en ', ', ').replace(' · actualizado el ', ' · Actualizado el '),
+          resSrc: c.datos.replace('Datos del ', '').replace(', aplicado en ', ', ').split(' · ')[0],
+          resFecha: 'Actualizado el ' + c.datos.split('actualizado el ')[1],
+          goPaf: () => ir({ screen: 'curso', filtroLista: 'paf' }),
+          goTextos: () => ir({ screen: 'curso', filtroLista: 'textos' }),
+          monPct: Math.round(c.monHechos / c.n * 100) + '%',
+          clDesc: 'Distribución del curso según su nivel lector, con los resultados del último monitoreo. Selecciona un nivel para ver quiénes lo integran.',
+          actPct: Math.round(c.activos / c.n * 100) + '%',
+          ...(() => { const df = c.paso - c.esperado; const pl = (k) => k + (k === 1 ? ' paso' : ' pasos');
+            return df > 0 ? { rtTxt: pl(df) + ' por delante', rtBg: '#E6F3E2', rtFg: '#2F6B2E', rtDot: '#1F9A55' }
+              : df === 0 ? { rtTxt: 'Al día', rtBg: '#E6F3E2', rtFg: '#2F6B2E', rtDot: '#1F9A55' }
+              : { rtTxt: pl(-df) + ' de desfase', rtBg: '#FFE3BC', rtFg: '#8A4A00', rtDot: '#F5901F' }; })(),
+          ...(() => { const m = /(\d+) de (\d+)/.exec(c.dia) || [0, 1, 4]; const d = +m[1], dt = +m[2];
+            return { dots: Array.from({ length: dt }, (_, k) => { const n = k + 1, done = n < d, hoy = n === d;
+                return { notFirst: k > 0, isDone: done, isHoy: hoy, isPend: !done && !hoy, bg: done ? '#1F9A55' : hoy ? '#5890C8' : '#E3E6EA', bd: done ? '#CDEBD8' : hoy ? '#D3E3F3' : '#F1F3F5', line: n <= d ? '#1F9A55' : '#DCE1E6' }; }),
+              diasAria: c.dia + ': ' + (d - 1) + (d - 1 === 1 ? ' día realizado' : ' días realizados') + ', hoy el día ' + d };
+          })(),
+          pasoTit: id === '2A' ? 'Paso ' + c.pasoLbl : c.pasoLbl,
+          pasoDe: id === '2A' ? '(' + c.paso + ' de 24 pasos del año)' : 'de 20 pasos del año',
+          espTxt: id === '2A' ? 'Paso ' + c.espLbl : c.espLbl,
+          semana: 'Semana 3 · 18 al 21 May, 2026',
+          diaHoy: (/(\d+) de/.exec(c.dia) || [0, 1])[1],
+          ariaRegistrar: 'Registrar la clase de hoy de ' + c.nombre + ' (' + c.pasoLbl + ', ' + c.dia + ')',
+          alerta: c.esperado > c.paso,
+          leenPaf: id === '2A' ? 5 : 26, leenTextos: id === '2A' ? 25 : 2,
+          ...(() => { const m = /(\d+) de (\d+)/.exec(c.dia) || [0, 1, 4]; const d = +m[1], dt = +m[2]; const T = id === '2A' ? 24 : 20;
+            return { diasSeg: Array.from({ length: dt }, (_, k) => ({ bg: k + 1 < d ? '#1F9A55' : k + 1 === d ? '#5890C8' : '#D4DEF0' })), diasTxt: (d - 1) + (d - 1 === 1 ? ' realizado' : ' realizados') + ' · hoy el Día ' + d,
+              pctAct: ((c.paso - 0.5) / T * 100).toFixed(1) + '%', pctEsp: ((c.esperado - 0.5) / T * 100).toFixed(1) + '%', anioTxt: 'Paso ' + c.paso + ' de ' + T + ' · naranja = esperado' }; })(),
+          ariaLista: 'Ver la lista de los ' + c.n + ' estudiantes de ' + c.nombre,
+          ariaAvance: 'Clase de hoy: ' + c.pasoLbl + ', ' + c.libro.l + ', ' + c.dia + ' por registrar. Esperado: ' + c.espLbl + ', ' + c.ritmo.l + '. Ir a Avance de Pasos',
+          ariaMon: 'Monitoreo ' + c.mon + ' de ' + c.monTot + ': ' + c.monHechos + ' de ' + c.n + ' estudiantes ya monitoreados. ' + ((c.monEstado || 'curso') === 'fin' ? 'Ver resultados' : (c.monEstado || 'curso') === 'pend' ? 'Iniciar monitoreo' : 'Continuar monitoreo'),
+          ariaPaf: (id === '2A' ? 5 : 26) + ' estudiantes leen PAF. Ver quiénes son',
+          ariaTextos: (id === '2A' ? 25 : 2) + ' estudiantes leen textos. Ver quiénes son',
+          ariaActivos: 'Activos en la App: ' + c.activos + ' de ' + c.n + '. Ver la lista',
+          abierto, exp: abierto ? 'true' : 'false', rot: abierto ? 'rotate(180deg)' : 'rotate(0deg)',
+          ariaToggle: (abierto ? 'Contraer ' : 'Expandir ') + c.nombre,
+          toggle: () => this.setState({ mcOpen: Object.assign({}, st.mcOpen || {}, { [id]: !abierto }) }),
+          goLista: (e) => { if (e && e.preventDefault) e.preventDefault(); ir({ screen: 'curso', filtroLista: 'todos' }); },
+          goAvance: (e) => { if (e && e.preventDefault) e.preventDefault(); ir({ screen: 'avance' }); },
+          goActivos: () => ir({ screen: 'curso', filtroLista: 'activos' }),
+          goMon: () => ir({ screen: 'setup', setup: Object.assign({}, st.setup, { clase: c.nombre, tipo: 'Monitoreo Mensual', periodo: 'Monitoreo ' + c.mon + ' de ' + c.monTot + ' · En curso' }) })
+        });
+      }),
+      ptActual: 3, ptEsperado: 4, ptEmb: true,
+      continuarMonitoreo: () => { this.setState({ screen: 'setup', setup: Object.assign({}, st.setup, { tipo: 'Monitoreo Mensual', periodo: 'Monitoreo 3 de 9 · En curso' }) }); this.top(); },
+      goMonitoreados: () => { this.setState({ screen: 'curso', filtroLista: 'monitoreados' }); this.top(); },
+      goActivos: () => { this.setState({ screen: 'curso', filtroLista: 'activos' }); this.top(); },
+      goInicio: () => { this.setState({ screen: 'inicio' }); this.top(); },
+      goApoyo: () => { this.setState({ screen: 'apoyo' }); this.top(); },
+      goAyuda: () => { this.setState({ screen: 'ayuda', drawer: null }); this.top(); },
+      // Abre el monitoreo con el curso que la docente ya eligió en el selector (Evaluaciones y progreso, Estudiantes, Avance).
+      goSetupFromHome: () => { const cl = (st.cursoSel || '1A') === '2A' ? '2° Básico A' : '1° Básico A'; this.setState({ screen: 'setup', setup: Object.assign({}, st.setup, { clase: cl, tipo: (st.setup && st.setup.tipo) || 'Monitoreo Mensual', periodo: 'Monitoreo 3 de 9 · En curso' }), idx: 0, sec: null, paso: null, log: [], acc: {} }); this.top(); },
+      toastFn: (m) => this.showToast(m),
+      monitorearDe: (n) => {
+        const i = alumnos.findIndex((a) => a.n === n);
+        if (i >= 0) { this.setState({ screen: 'alumno', idx: i, sec: null, paso: null, log: [], acc: {}, monWave: (st.monWave || 0) + 1 }); }
+        else { this.setState({ screen: 'setup' }); this.showToast('Completa los datos de la evaluación para comenzar con ' + n + '.'); }
+        this.top();
+      },
+      hasSalir: !!st.salir,
+      salirOvl: st.salirOut ? 'alf-ovl alf-ovl-out' : 'alf-ovl',
+      salirCls: st.salirOut ? 'alf-logout alf-logout-out' : 'alf-logout',
+      askSalir: () => { clearTimeout(this._sT); this.setState({ salir: true, salirOut: false }); },
+      cancelSalir: () => {
+        this.setState({ salirOut: true });
+        clearTimeout(this._sT);
+        this._sT = setTimeout(() => this.setState({ salir: false, salirOut: false }), 260);
+      },
+      confirmSalir: () => { this.setState({ salir: false, salirOut: false, loggedOut: true, drawer: null, evalOpen: false }); },
+      loggedOut: !!st.loggedOut,
+      enLogin: !st.logueado && !this.props.sinLogin,
+      entrarApp: (d) => { this.setState({ logueado: true, bienvenida: true, nombreDoc: (d && d.nombre) || 'María', screen: 'inicio' }); this.top(); },
+      bienvenida: !!st.bienvenida,
+      bienLines: [(/a$/i.test(st.nombreDoc || 'María') ? '¡Bienvenida, ' : '¡Bienvenido, ') + (st.nombreDoc || 'María') + '!', 'Todo listo para comenzar'],
+      bienBody: [{ text: 'Desde aquí podrás acompañar el avance de tus estudiantes, registrar el progreso de tus clases y acceder a recursos que te ayudarán en tu trabajo diario.' }],
+      cerrarBienvenida: () => this.setState({ bienvenida: false }),
+      reingresar: () => { this.setState({ loggedOut: false, screen: 'inicio' }); this.top(); },
+      pendiente: (e) => { if (e && e.preventDefault) e.preventDefault(); this.showToast('Esta pantalla todavía no está en el prototipo.'); },
+      quick: [
+        { t: 'Registrar avance', d: 'Marca las clases realizadas', bg: '#E6F3E2', fg: '#2F6B2E', iCheck: true, emoji: '✅', go: 'avance' },
+        { t: 'Iniciar evaluación', d: 'Monitoreo o AlfaRuta', bg: '#FDE7E7', fg: '#C0353F', iList: true, emoji: '📋', go: 'setup' },
+        { t: 'Explorar recursos', d: 'Actividades y materiales', bg: '#FCF6D2', fg: '#8A6D00', iBook: true, emoji: '📚', go: 'recursos' },
+        { t: 'Grupos de apoyo', d: 'Registra el apoyo realizado', bg: '#EEF1F4', fg: '#8E979F', iGroup: true, emoji: '🤝', go: 'soon' }
+      ].map((q, i) => Object.assign({ iCheck: false, iList: false, iGroup: false, iBook: false }, q, {
+        delay: (0.08 + i * 0.06).toFixed(2) + 's',
+        soon: q.go === 'soon',
+        dis: q.go === 'soon' ? 'true' : 'false',
+        cls: q.go === 'soon' ? 'alf-qa alf-qa-soon alf-rise' : 'alf-qa alf-rise',
+        cursor: q.go === 'soon' ? 'not-allowed' : 'pointer',
+        bd: q.go === 'soon' ? '#F6F7F9' : '#EEF3FA',
+        emoFilter: q.go === 'soon' ? 'grayscale(1) opacity(.55)' : 'none',
+        cardBg: q.go === 'soon' ? '#F6F7F9' : '#EEF3FA',
+        icoFg: q.go === 'soon' ? '#8E979F' : q.fg,
+        bg: q.bg, icoBg: q.go === 'soon' ? '#E3E8EF' : q.bg,
+        activo: q.go !== 'soon',
+        aria: q.t + (q.go === 'soon' ? ' (próximamente)' : '') + '. ' + q.d,
+        tFg: q.go === 'soon' ? '#4B5866' : '#004676',
+        dFg: q.go === 'soon' ? '#5F6B78' : '#3B4652',
+        go: q.go === 'setup' ? () => { this.setState({ screen: 'setup' }); this.top(); }
+          : q.go === 'recursos' ? () => { this.setState({ screen: 'recursos' }); this.top(); }
+          : q.go === 'avance' ? () => { this.setState({ screen: 'avance' }); this.top(); }
+          : q.go === 'soon' ? () => {}
+          : () => this.showToast('Esta pantalla todavía no está en el prototipo.')
+      })),
+      plan: {
+        ultimo: '14 May, 2026', mentor: 'Leandro Ávila', proximo: '28 May, 2026',
+        proxSub: st.visitaSol ? 'Cambio de fecha solicitado' : 'Jueves · 10:00', proxFg: st.visitaSol ? '#8A6D00' : '#6B7684',
+        acuerdos: ['Cerrar el Libro A a fines de mayo (Paso 5)', 'Apoyar a los 7 estudiantes que aún están en los Pasos 1 y 2'].map((t) => ({ t })),
+        aria: 'Plan de acción: último acompañamiento 14 May, 2026; próximo acompañamiento 28 May, 2026; 2 acuerdos vigentes. Ver el plan de acción',
+        go: () => { this.setState({ screen: 'perfil', destacarMon: true, destacarN: (st.destacarN || 0) + 1 }); this.top(); }
+      },
+      prac: (() => { const L = 6, P = 3, N = 1; const C = 2 * Math.PI * 48; const G = 4; let acc = 0;
+        const segs = [[L, '#1F9A55'], [P, '#F7BD14'], [N, '#E0455F']].filter(([v]) => v > 0).map(([v, c]) => { const len = C * v / 10; const o = { c, dash: Math.max(len - G, 1).toFixed(1) + ' ' + C.toFixed(1), off: (-acc).toFixed(1) }; acc += len; return o; });
+        return {
+        segs,
+        leyenda: [{ n: L, l: L === 1 ? 'lograda' : 'logradas', c: '#1F9A55' }, { n: P, l: 'en proceso', c: '#F7BD14' }, { n: N, l: N === 1 ? 'pendiente' : 'pendientes', c: '#E0455F' }],
+        logradas: L, proceso: P, pendientes: N,
+        titulo: L >= 10 ? '¡Completaste el nivel de Prácticas clave!' : 'Te faltan ' + (10 - L) + ' prácticas para completar el nivel de Prácticas clave',
+        dash: (C * L / 10).toFixed(1) + ' ' + C.toFixed(1),
+        aria: 'Prácticas Súper Profe, nivel prácticas clave (1 a 10): ' + L + ' logradas, ' + P + ' en proceso, ' + N + ' pendiente. Ver más detalles',
+        go: () => { this.setState({ screen: 'perfil', destacarMon: false }); this.top(); } }; })(),
+      desarrollo: [
+        { l: 'Prácticas Súper Profe', b: '6', r: ' de 10', sub: 'Prácticas logradas', aria: 'Prácticas Súper Profe: 6 de 10 logradas. Ver mi perfil Súper Profe', go: () => { this.setState({ screen: 'perfil', destacarMon: false }); this.top(); } }
+      ].map((d) => Object.assign({ subFg: '#6B7684' }, d, { fija: !d.go, click: !!d.go })),
+      hasVisita: !!st.visita,
+      visitaSol: st.visitaSol || null,
+      cerrarVisita: () => this.setState({ visita: false }),
+      enviarVisita: (x) => { this.setState({ visitaSol: x }); this.showToast('Solicitud enviada a Leandro Ávila: proponiste el ' + x.fechaTxt + '.'); },
+      abrirVisita: () => this.setState({ visita: true }),
+      destacarMon: !!st.destacarMon,
+      destacarN: st.destacarN || 0,
+      actividades: actividadesBase.map((a, i) => Object.assign({}, a, {
+        durTxt: Math.floor(a.dur / 60) + ':' + String(a.dur % 60).padStart(2, '0'), cat: ['Motricidad fina', 'Escritura', 'Lectoescritura'][i] || 'Recurso', color: ['#5890C8', '#E0455F', '#F5901F'][i % 3],
+        aria: 'Ver recurso: ' + a.t,
+        open: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ homeVideo: i }); }
+      })),
+      hasHomeVideo: st.homeVideo != null,
+      homeVideo: st.homeVideo != null ? { t: actividadesBase[st.homeVideo].t, poster: actividadesBase[st.homeVideo].img, dur: actividadesBase[st.homeVideo].dur } : { t: '', poster: '', dur: 0 },
+      closeHomeVideo: () => this.setState({ homeVideo: null }),
+      goAvance: () => { this.setState({ screen: 'avance' }); this.top(); },
+      goRecursos: () => { this.setState({ screen: 'recursos' }); this.top(); },
+      drawerNotif: drawer === 'notif',
+      unread: !st.seen && notifList.some((x) => !x.read),
+      unreadN: notifList.filter((x) => !x.read).length,
+      openNotif: () => { clearTimeout(this._dT); this.setState({ drawer: 'notif', drawerOut: false, seen: true, ntMenu: null }); },
+      hasNotifs: notifList.length > 0,
+      noNotifs: notifList.length === 0,
+      closeNtMenu: () => this.setState({ ntMenu: null }),
+      borrarTodas: () => {
+        this.setState({ notifs: notifList.map((x) => Object.assign({}, x, { leaving: true })), ntMenu: null });
+        clearTimeout(this._nT);
+        this._nT = setTimeout(() => this.setState({ notifs: [] }), 300 + notifList.length * 50);
+      },
+      ntGrupos: [['unread', 'Sin leer', false], ['read', 'Leídas', true]].map(([gk, gt, isRead]) => {
+        const lista = notifList.filter((x) => !!x.read === isRead);
+        const openG = (st.ntOpen || { unread: true, read: false })[gk];
+        return {
+          t: gt, n: lista.length, exp: openG ? 'true' : 'false', rows: openG ? '1fr' : '0fr', chev: openG ? 'rotate(180deg)' : 'none',
+          cBg: isRead ? '#EEF1F4' : '#004676', cFg: isRead ? '#4B5866' : '#FFFFFF',
+          vacio: lista.length === 0, vacioTxt: isRead ? 'Aún no tienes notificaciones leídas.' : 'Estás al día. No tienes notificaciones sin leer.',
+          toggle: () => this.setState({ ntOpen: Object.assign({ unread: true, read: false }, st.ntOpen || {}, { [gk]: !openG }) }),
+          items: lista.map((x, i) => {
+        const tagS = x.tag === 'Sistema' ? { tbg: '#F7E1F3', tfg: '#9A2E86' } : { tbg: '#EEF2F9', tfg: '#2C58A6' };
+        return Object.assign({}, x, tagS, {
+          cls: x.leaving ? 'alf-nt alf-nt-out' : 'alf-nt',
+          delay: x.leaving ? (i * 0.05).toFixed(2) + 's' : (0.2 + i * 0.06).toFixed(2) + 's',
+          dot: x.tag === 'Sistema' ? '#5890C8' : '#2E8A55',
+          tw: x.read ? 600 : 700, tc: x.read ? '#3B4652' : '#1F2A37',
+          aria: x.t + '. ' + x.d + (x.read ? '' : ' (sin leer)'),
+          menuOpen: st.ntMenu === x.id,
+          menuExp: st.ntMenu === x.id ? 'true' : 'false',
+          menu: () => this.setState({ ntMenu: st.ntMenu === x.id ? null : x.id }),
+          read: () => this.setState({ ntMenu: null, notifs: notifList.map((y) => y.id === x.id ? Object.assign({}, y, { read: true }) : y) }),
+          hasCta: !!x.act,
+          cta: x.cta || '',
+          ctaAria: (x.cta || '') + ': ' + x.t,
+          go: () => {
+            clearTimeout(this._dT);
+            const leidas = notifList.map((y) => y.id === x.id ? Object.assign({}, y, { read: true }) : y);
+            const base = { notifs: leidas, ntMenu: null, drawer: null, drawerOut: false };
+            if (x.act === 'monitoreo') { this.setState(Object.assign(base, { screen: 'setup', setup: Object.assign({}, st.setup, { tipo: 'Monitoreo Mensual', periodo: 'Monitoreo 3 de 9 · En curso' }) })); this.top(); }
+            else if (x.act === 'avance') { this.setState(Object.assign(base, { screen: 'avance' })); this.top(); }
+            else if (x.act === 'feedback') { this.setState(Object.assign(base, { screen: 'perfil', destacarMon: true, destacarN: (st.destacarN || 0) + 1 })); }
+            else if (x.act === 'visita') { this.setState(Object.assign(base, { visita: true })); }
+          },
+          remove: () => {
+            this.setState({ ntMenu: null, notifs: notifList.map((y) => y.id === x.id ? Object.assign({}, y, { leaving: true }) : y) });
+            setTimeout(() => this.setState({ notifs: ((this.state && this.state.notifs) || []).filter((y) => y.id !== x.id) }), 320);
+          }
+        });
+      })
+        };
+      }),
+      hasToast: !!st.toast,
+      toast: st.toast || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

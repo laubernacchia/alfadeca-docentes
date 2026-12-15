@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Topbar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+.alf-chip,.alf-bell{position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background-color .25s ease,border-color .25s ease}
+.alf-chip:hover,.alf-bell:hover{background:#FFFFFF;transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10)}
+.alf-chip::after,.alf-bell::after{content:"";position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.alf-chip:hover::after,.alf-bell:hover::after,.alf-chip:focus-visible::after,.alf-bell:focus-visible::after{animation:tbSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+.alf-chip:active::after,.alf-bell:active::after{animation:tbSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@keyframes tbSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes tbSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+@keyframes alfDot{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.alf-dot{animation:alfDot .35s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes alfRing{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+.alf-ring{transform-origin:50% 15%;animation:alfRing 1s ease-in-out .6s 2}
+@media (prefers-reduced-motion:reduce){.alf-ring{animation:none}}
+.alf-bell:active{transform:translateY(-2px) scale(.95)}
+@keyframes alfMenuIn{from{opacity:0;transform:translateY(-6px) scale(.94)}to{opacity:1;transform:none}}
+.alf-umenu{animation:alfMenuIn .28s cubic-bezier(.32,.72,0,1) backwards;transform-origin:top right}
+.alf-uitem{transition:background-color .15s ease}
+.alf-uitem:hover{background:#EEF2F9}
+.alf-uhead{transition:background-color .15s ease}
+.alf-uhead:hover{background:#F4F7FB}
+.alf-uitem:focus-visible,.alf-uhead:focus-visible,.alf-chip:focus-visible,.alf-bell:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+</style>
+</helmet>
+<header style="height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 22px 0 24px; background: #FFFFFF; border-bottom: 1px solid #E3E8EF; font-family: 'Inter', system-ui, sans-serif; flex-wrap: wrap">
+  <sc-if value="{{ offline }}" hint-placeholder-val="{{ true }}">
+    <div role="status" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FDECEF; color: #C81E3A; font-size: 15px; font-weight: 700; margin-right: auto">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"></path><path d="M8.5 16.4a5 5 0 0 1 7 0"></path><path d="M5 12.9a10 10 0 0 1 5.2-2.8"></path><path d="M19 12.9a10 10 0 0 0-2.3-1.6"></path><path d="M2 8.8a15 15 0 0 1 4.2-2.7"></path><path d="M22 8.8A15 15 0 0 0 11 5"></path><path d="M12 20h.01"></path></svg>
+      <span>Sin conexión · Cambios guardados</span>
+    </div>
+  </sc-if>
+  <div style="position: relative">
+    <button class="alf-chip" aria-haspopup="menu" aria-expanded="{{ uExp }}" aria-label="Menú de usuario: María Sepúlveda, Docente" onClick="{{ toggleU }}" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px 0 6px; border: 1px solid #DCE3EA; border-radius: 23px; background: #FFFFFF; cursor: pointer; font-family: inherit">
+      <span style="width: 34px; height: 34px; border-radius: 50%; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800">MS</span>
+      <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 14px">
+        <span style="font-size: 15px; font-weight: 700; color: #004676">María Sepúlveda</span>
+        <span style="font-size: 15px; font-weight: 400; color: #6B7684">Docente</span>
+      </span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="#004676" aria-hidden="true" style="margin-left: 6px"><path d="M2 4h8L6 8.5z"></path></svg>
+    </button>
+    <sc-if value="{{ uOpen }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" onClick="{{ closeU }}" style="position: fixed; inset: 0; z-index: 70"></div>
+      <div class="alf-umenu" role="menu" aria-label="Menú de usuario" style="position: absolute; top: -6px; right: -6px; z-index: 71; width: 272px; box-sizing: border-box; padding: 6px 6px 8px 6px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 18px; box-shadow: 0 4px 12px rgba(11,30,48,.10), 0 22px 52px rgba(11,30,48,.26)">
+        <button class="alf-uhead" onClick="{{ closeU }}" aria-label="Cerrar menú de usuario" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
+          <span style="width: 44px; height: 44px; border-radius: 50%; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">MS</span>
+          <span style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 19px">
+            <span style="font-size: 16px; font-weight: 700; color: #004676">María Sepúlveda</span>
+            <span style="font-size: 16px; color: #5F6B78">Docente</span>
+          </span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="#004676" aria-hidden="true"><path d="M2 8h8L6 3.5z"></path></svg>
+        </button>
+        <div style="height: 1px; background: #E6EBF0; margin: 8px 6px 6px 6px"></div>
+        <button class="alf-uitem" role="menuitem" onClick="{{ ayuda }}" style="width: 100%; min-height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 16px; color: #1F2A37; text-align: left; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"></path><path d="M12 17v.01"></path></svg>
+          <span>Ayuda</span>
+        </button>
+        <button class="alf-uitem" role="menuitem" onClick="{{ salir }}" style="width: 100%; min-height: 44px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; font-family: inherit; font-size: 16px; color: #B3283C; text-align: left; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"></path><path d="M14 8l4 4-4 4"></path><path d="M18 12H9"></path></svg>
+          <span>Salir de la plataforma</span>
+        </button>
+      </div>
+    </sc-if>
+  </div>
+  <button class="alf-bell" aria-label="{{ bellAria }}" aria-expanded="{{ bellOpen }}" onClick="{{ bell }}" style="position: relative; width: 48px; height: 48px; border: 1.5px solid {{ bellBd }}; border-radius: 50%; background: {{ bellBg }}; display: flex; align-items: center; justify-content: center; cursor: pointer; color: {{ bellFg }}; padding: 0">
+    <svg class="{{ bellIcoCls }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg>
+    <sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span class="alf-dot" aria-hidden="true" style="position: absolute; top: -5px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #E84C64; border: 2px solid #FFFFFF; color: #FFFFFF; font-size: 15px; font-weight: 800; line-height: 20px; text-align: center">{{ nTxt }}</span></sc-if>
+  </button>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"offline":{"editor":"boolean","default":true},"unread":{"editor":"boolean","default":true},"unreadN":{"editor":"int","default":3},"bellOpen":{"editor":null},"onBell":{"editor":null},"onAyuda":{"editor":null},"onSalir":{"editor":null},"$preview":{"width":1160,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const unread = this.props.unread ?? true;
+    const st = this.state || {};
+    return {
+      uOpen: !!st.uOpen,
+      uExp: st.uOpen ? 'true' : 'false',
+      toggleU: () => this.setState({ uOpen: !st.uOpen }),
+      closeU: () => this.setState({ uOpen: false }),
+      ayuda: () => { this.setState({ uOpen: false }); if (this.props.onAyuda) this.props.onAyuda(); },
+      salir: () => { this.setState({ uOpen: false }); if (this.props.onSalir) this.props.onSalir(); },
+      offline: this.props.offline ?? true,
+      unread,
+      nTxt: String(Number(this.props.unreadN ?? 3)),
+      bellBg: unread ? '#004676' : '#FFFFFF', bellFg: unread ? '#FFFFFF' : '#004676', bellBd: unread ? '#004676' : '#C9D3DD',
+      bellIcoCls: unread ? 'alf-ring' : '',
+      bellAria: unread ? 'Notificaciones: ' + Number(this.props.unreadN ?? 3) + ' sin leer' : 'Notificaciones',
+      bellOpen: this.props.bellOpen ? 'true' : 'false',
+      bell: () => { if (this.props.onBell) this.props.onBell(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Detalle de monitoreo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes mdRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.md-rise{animation:mdRise .5s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){.md-rise{animation:none}}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 18px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <div class="md-rise" style="animation-delay: .05s; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: #F6F5EF; font-size: 15px; line-height: 20px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2A400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 1px"><path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>
+    <span><strong style="font-weight: 700; color: #004676">Pro tip:</strong> {{ tip }}</span>
+  </div>
+  <div class="md-rise" style="animation-delay: .1s">
+    <h3 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">Fortalezas</h3>
+    <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{ fortalezas }}" as="f" hint-placeholder-count="3">
+        <li class="md-rise" style="animation-delay: {{ f.delay }}; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 6px; background: #E2F1E7; font-size: 16px">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="10" fill="#2E7D4F"></circle><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span>{{ f.t }}</span>
+        </li>
+      </sc-for>
+    </ul>
+  </div>
+  <div class="md-rise" style="animation-delay: .18s">
+    <h3 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">Acuerdos</h3>
+    <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{ metas }}" as="m" hint-placeholder-count="2">
+        <li class="md-rise" style="animation-delay: {{ m.delay }}; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 6px; background: #EEF2F9; font-size: 16px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="10" fill="#004676"></circle><path d="M9.5 6.5h5l-.8 4 2.3 2.3H8l2.3-2.3z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path><path d="M12 12.8v4.7" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path></svg><span>{{ m.t }}</span></li>
+      </sc-for>
+    </ul>
+  </div>
+  <div class="md-rise" style="animation-delay: .26s">
+    <h3 style="margin: 0 0 8px 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">Comentarios del mentor</h3>
+    <p style="margin: 0; padding: 12px 14px; border-radius: 8px; background: #F6F5EF; font-size: 16px; line-height: 21px">{{ comentario }}</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"data":{"editor":null},"$preview":{"width":420,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const d = this.props.data || { tip: 'Escribe en el aire para que las letras aparezcan en la forma correcta y redonda para los estudiantes.', fortalezas: ['Modela para apoyar la corrección de errores', 'Fomenta la participación', 'Refuerzo positivo'], metas: ['Meta 1', 'Meta 2'], comentario: 'Los estudiantes están teniendo un gran progreso.' };
+    return {
+      tip: d.tip || '',
+      fortalezas: (d.fortalezas || []).map((t, i) => ({ t, delay: (0.14 + i * 0.05).toFixed(2) + 's' })),
+      metas: (d.metas || []).map((t, i) => ({ t, delay: (0.22 + i * 0.05).toFixed(2) + 's' })),
+      comentario: d.comentario || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

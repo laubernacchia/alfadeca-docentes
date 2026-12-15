@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Reproductor de recurso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes vmFade{from{opacity:0}to{opacity:1}}
+@keyframes vmFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes vmPop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes vmPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.97)}}
+.vm-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:80;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:vmFade .4s ease both}
+.vm-ovl-out{animation:vmFadeOut .28s ease both}
+.vm-wrap{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:81;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box;pointer-events:none}
+.vm-box{pointer-events:auto;animation:vmPop .5s cubic-bezier(.32,.72,0,1) both}
+.vm-box-out{animation:vmPopOut .26s ease both}
+.vm-close{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.vm-close:hover{transform:rotate(90deg);background:#FFFFFF}
+.vm-big{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.vm-big:hover{transform:scale(1.08)}
+.vm-close:focus-visible,.vm-play:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+@media (max-width:860px){.vm-ovl,.vm-wrap{left:0}}
+@media (prefers-reduced-motion:reduce){.vm-ovl,.vm-box{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'Inter', system-ui, sans-serif">
+  <div class="{{ ovlCls }}" aria-hidden="true" onClick="{{ close }}" style="--sb: {{ sb }}"></div>
+  <div class="vm-wrap" style="--sb: {{ sb }}">
+    <div class="{{ boxCls }}" role="dialog" aria-modal="true" aria-label="{{ t }}" style="position: relative; width: min(820px, 100%); box-shadow: 0 30px 80px rgba(0,0,0,.45); border-radius: 28px; background: #000000">
+      <button class="vm-close" aria-label="Cerrar video" onClick="{{ close }}" style="position: absolute; top: -18px; right: -18px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F1F4F8; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 6px 18px rgba(0,0,0,.25)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+      <div style="height: 18px; background: #000000; border-radius: 6px 6px 0 0"></div>
+      <div style="position: relative; aspect-ratio: 641 / 362; background: #F5F2EA; overflow: hidden">
+        <img src="{{ poster }}" alt="{{ t }}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        <sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ true }}">
+          <button class="vm-big vm-play" aria-label="Reproducir" onClick="{{ toggle }}" style="position: absolute; left: 50%; top: 50%; margin: -36px 0 0 -36px; width: 72px; height: 72px; border: 0; border-radius: 50%; background: rgba(11,58,91,.9); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 10px 30px rgba(11,58,91,.4)">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left: 4px"><path d="M7 4.5v15l13-7.5z"></path></svg>
+          </button>
+        </sc-if>
+      </div>
+      <div style="height: 6px; background: #004676"></div>
+      <div style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px; background: #111317; color: #FFFFFF; border-radius: 0 0 6px 6px">
+        <button class="vm-play" aria-label="{{ playAria }}" onClick="{{ toggle }}" style="width: 30px; height: 30px; border: 0; border-radius: 4px; background: #2A2E35; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <sc-if value="{{ notPlaying }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></sc-if>
+          <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+        </button>
+        <span style="font-size: 15px; font-variant-numeric: tabular-nums; color: #D6DBE2">{{ timeTxt }}</span>
+        <div style="flex: 1 1 auto; height: 4px; border-radius: 2px; background: #3A3F47; overflow: hidden">
+          <div style="height: 100%; width: {{ progress }}; background: #5890C8; border-radius: 2px; transition: width 1s linear"></div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D6DBE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D6DBE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"Contando sílabas"},"poster":{"editor":"text","default":"/_blob/7f708d4bd35005c99764c87b27696d07"},"dur":{"editor":"int","default":150},"sbW":{"editor":null},"onClose":{"editor":null},"$preview":{"width":900,"height":560}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearInterval(this._p); clearTimeout(this._c); }
+  renderVals() {
+    const st = this.state || {};
+    const dur = Number(this.props.dur ?? 150);
+    const secs = st.secs || 0;
+    const playing = !!st.playing;
+    const fmt = (n) => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+    const stop = () => clearInterval(this._p);
+    return {
+      t: this.props.title ?? 'Recurso',
+      poster: this.props.poster ?? '',
+      sb: this.props.sbW || '280px',
+      ovlCls: st.out ? 'vm-ovl vm-ovl-out' : 'vm-ovl',
+      boxCls: st.out ? 'vm-box vm-box-out' : 'vm-box',
+      playing,
+      notPlaying: !playing,
+      playAria: playing ? 'Pausar' : 'Reproducir',
+      timeTxt: fmt(secs) + ' / ' + fmt(dur),
+      progress: Math.min(100, (secs / dur) * 100).toFixed(2) + '%',
+      toggle: () => {
+        if (playing) { stop(); this.setState({ playing: false }); return; }
+        this.setState({ playing: true });
+        stop();
+        this._p = setInterval(() => {
+          const s2 = ((this.state && this.state.secs) || 0) + 1;
+          if (s2 >= dur) { stop(); this.setState({ secs: dur, playing: false }); }
+          else this.setState({ secs: s2 });
+        }, 1000);
+      },
+      close: () => {
+        stop();
+        this.setState({ out: true, playing: false });
+        clearTimeout(this._c);
+        this._c = setTimeout(() => { if (this.props.onClose) this.props.onClose(); }, 280);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

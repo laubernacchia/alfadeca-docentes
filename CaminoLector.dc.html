@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · El Camino Lector</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+@keyframes clFade{from{opacity:0}to{opacity:1}}
+@keyframes clFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes clPop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes clPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes clGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes clTip{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes clTipS{from{opacity:0;margin-bottom:-4px}to{opacity:1;margin-bottom:0}}
+@keyframes clNameA{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes clNameB{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cl-bar{display:flex;gap:3px;height:48px;transform-origin:left center;animation:clGrow .9s cubic-bezier(.22,1,.36,1) .25s backwards}
+.cl-seg{position:relative;border:0;padding:0;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;border-radius:8px;transition:box-shadow .2s ease}
+.cl-seg:hover{box-shadow:inset 0 0 0 1.5px currentColor;z-index:30}
+.cl-seg:focus-visible{z-index:30;outline:none;box-shadow:inset 0 0 0 2px currentColor,0 0 0 2px #5890C8}
+.cl-tip{position:absolute;z-index:40;box-shadow:0 8px 24px rgba(11,30,48,.22);bottom:calc(100% + 10px);left:50%;transform:translate(-50%,0);white-space:nowrap;padding:8px 12px;border-radius:8px;background:#1F2A37;color:#FFFFFF;font-size:15px;line-height:20px;text-align:left;pointer-events:none;opacity:0;transition:opacity .15s ease}
+.cl-seg:hover .cl-tip,.cl-seg:focus-visible .cl-tip{opacity:1;animation:clTip .2s ease}
+.cl-bar .cl-seg:first-child .cl-tip{left:0;transform:none}
+.cl-bar .cl-seg:last-child .cl-tip{left:auto;right:0;transform:none}
+.cl-bar .cl-seg:first-child:hover .cl-tip,.cl-bar .cl-seg:last-child:hover .cl-tip{animation:clTipS .2s ease}
+.cl-lvl{border:1px solid transparent;background:transparent;transition:background-color .2s ease,border-color .2s ease}
+.cl-lvl:hover{background:#EEF2F9}
+.cl-lvl-on,.cl-lvl-on:hover{background:#EEF2F9;border-color:#004676}
+.cl-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:80;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:clFade .35s ease both}
+.cl-ovl-out{animation:clFadeOut .26s ease both}
+.cl-wrap{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:81;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none}
+.cl-dlg{pointer-events:auto;animation:clPop .5s cubic-bezier(.32,.72,0,1) both}
+.cl-dlg-out{animation:clPopOut .24s ease both}
+.cl-x{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.cl-x:hover{transform:rotate(90deg);background:#EEF2F9}
+.cl-name{animation-duration:.4s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.cl-lvl:focus-visible,.cl-x:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+@media (max-width:860px){.cl-ovl,.cl-wrap{left:0}}
+@media (prefers-reduced-motion:reduce){.cl-bar,.cl-dlg,.cl-ovl,.cl-name{animation:none}}
+</style>
+</helmet>
+<section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 20px 22px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <h3 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"></circle><path d="M8.5 19h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"></path><path d="M17 3v5"></path><path d="M17 3.5h3.5l-1 1.2 1 1.3H17"></path></svg></span>{{ titulo }}</h3>
+  <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ desc }}</p>
+  <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
+    <sc-for list="{{ niveles }}" as="lv" hint-placeholder-count="5">
+      <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lv.color }}"></span>{{ lv.l }}</li>
+    </sc-for>
+  </ul>
+  <div class="cl-bar" style="margin-top: 14px" role="group" aria-label="Distribución del curso por nivel lector">
+    <sc-for list="{{ segs }}" as="sg" hint-placeholder-count="4">
+      <button class="cl-seg" onClick="{{ sg.open }}" aria-label="{{ sg.aria }}" style="flex: {{ sg.n }} 1 0; background: {{ sg.color }}; color: {{ sg.txt }}">
+        <span>{{ sg.pct }}</span>
+        <span class="cl-tip" role="tooltip"><strong style="display: block; font-weight: 700">{{ corte }}</strong>{{ sg.l }}&nbsp;·&nbsp;{{ sg.pct }}&nbsp;·&nbsp;{{ sg.n }}&nbsp;estudiantes</span>
+      </button>
+    </sc-for>
+  </div>
+  <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ nota }}</p>
+</section>
+
+<sc-if value="{{ hasPop }}" hint-placeholder-val="{{ false }}">
+  <div class="{{ ovlCls }}" aria-hidden="true" onClick="{{ cerrar }}" style="--sb: {{ sb }}"></div>
+  <div class="cl-wrap" style="--sb: {{ sb }}">
+    <div class="{{ dlgCls }}" role="dialog" aria-modal="true" aria-labelledby="cl-pop-t" style="width: min(980px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 22px 24px 24px 24px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <h2 id="cl-pop-t" style="margin: 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">Nivel lector ·&nbsp;{{ corte }}</h2>
+        <button class="cl-x" aria-label="Cerrar" onClick="{{ cerrar }}" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div role="tablist" aria-label="Niveles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 16px">
+        <sc-for list="{{ niveles }}" as="lv" hint-placeholder-count="5">
+          <button role="tab" aria-selected="{{ lv.sel }}" class="{{ lv.cls }}" onClick="{{ lv.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 10px; font-family: inherit; text-align: left; cursor: pointer; opacity: {{ lv.op }}">
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lv.color }}"></span>{{ lv.l }}</span>
+            <span style="font-size: 15px; font-weight: 700; color: #1F2A37">{{ lv.pct }}</span>
+            <span style="font-size: 15px; line-height: 20px; color: #3B4652">{{ lv.d }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="height: 1px; background: #E3E8EF; margin: 18px 0 16px 0"></div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ actual.l }}</h3>
+        <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ actual.bg }}; color: {{ actual.fg }}; font-size: 15px; font-weight: 700">{{ actual.n }}&nbsp;de&nbsp;{{ totalN }}&nbsp;estudiantes</span>
+      </div>
+      <sc-if value="{{ actual.hay }}" hint-placeholder-val="{{ true }}">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+          <sc-for list="{{ actual.alumnos }}" as="al" hint-placeholder-count="8">
+            <li class="cl-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px">{{ al.n }}</li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{ actual.vacio }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 12px 0 0 0; font-size: 16px; color: #5F6B78">Ningún estudiante en este nivel por ahora. Este nivel se mide más adelante en el año.</p>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sbW":{"editor":null},"desc":{"editor":"text","default":""},"titulo":{"editor":"text","default":"El Camino Lector"},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"$preview":{"width":1000,"height":220}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._c); }
+  renderVals() {
+    const st = this.state || {};
+    const NIVELES = [
+      { k: 'nl', l: 'No lector', color: '#8995A2', txt: '#FFFFFF', seg: '#8995A2', bg: '#EEF1F4', fg: '#4B5866', d: 'Aún no reconoce las 5 vocales y 4 consonantes.' },
+      { k: 'in', l: 'Inicial', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDEEE3', fg: '#A1461F', d: 'Conoce las 5 vocales y 4 consonantes.' },
+      { k: 'ep', l: 'En proceso', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: 'Conoce 15 fonemas.' },
+      { k: 'lp', l: 'Lector primario', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Conoce el código y puede leer palabras de hasta 3 sílabas.' },
+      { k: 'co', l: 'Comprensivo', color: '#187A44', txt: '#FFFFFF', seg: '#187A44', bg: '#CFE6D4', fg: '#1F5E2B', d: 'Contesta correctamente 4 de 5 preguntas de comprensión.' }
+    ];
+    const segundo = this.props.curso === '2A';
+    const C2 = {"nl": [], "in": ["Ibarra, Vicente"], "ep": ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"], "lp": ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"], "co": ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"]};
+    const C1 = {
+      nl: ['Barrantes, José Luis', 'Díaz, Tomás', 'Fuentes, Benjamín', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
+      in: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Gutiérrez, Antonia', 'Herrera, Vicente', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Núñez, Gaspar', 'Toro, Juan Manuel'],
+      ep: ['González, Isidora', 'Reyes, Cristóbal', 'Torres, Felipe'],
+      lp: ['Ortiz, Renata', 'Silva, Amanda'], co: []
+    };
+    const curso = segundo ? C2 : C1;
+    const total = NIVELES.reduce((a, x) => a + curso[x.k].length, 0);
+    const raw = NIVELES.map((x) => (curso[x.k].length / total) * 100);
+    const base = raw.map(Math.floor);
+    let resto = 100 - base.reduce((a, b) => a + b, 0);
+    raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (resto > 0 && curso[NIVELES[i].k].length) { base[i]++; resto--; } });
+    const pctK = {}; NIVELES.forEach((x, i) => { pctK[x.k] = base[i] + '%'; });
+    const selK = st.sel || 'in';
+    const wave = st.wave || 0;
+    const anim = wave % 2 ? 'clNameB' : 'clNameA';
+    const selN = NIVELES.find((x) => x.k === selK);
+    const open = (k) => { clearTimeout(this._c); this.setState({ sel: k, pop: true, popOut: false, wave: wave + 1 }); };
+    return {
+      sb: this.props.sbW || '280px',
+      desc: this.props.desc || 'Distribución del curso según su nivel lector. Selecciona un nivel para ver quiénes lo integran.',
+      titulo: this.props.titulo || 'El Camino Lector',
+      corte: segundo ? 'Monitoreo 2 · Bongo' : 'Monitoreo 2',
+      nota: segundo ? 'En 2° básico la categoría se define con los rangos de calidad y velocidad lectora, y la comprensión.' : 'Comprensivo se alcanza más adelante en el año (Libros C y D).',
+      totalN: total,
+      niveles: NIVELES.map((x) => ({
+        l: x.l, color: x.color, d: x.d, pct: pctK[x.k],
+        sel: x.k === selK ? 'true' : 'false',
+        cls: x.k === selK ? 'cl-lvl cl-lvl-on' : 'cl-lvl',
+        op: curso[x.k].length ? 1 : 0.6,
+        pick: () => this.setState({ sel: x.k, wave: wave + 1 })
+      })),
+      segs: NIVELES.filter((x) => curso[x.k].length).map((x) => ({
+        l: x.l, n: curso[x.k].length, pct: pctK[x.k], color: x.seg, txt: x.txt,
+        aria: x.l + ': ' + pctK[x.k] + ', ' + curso[x.k].length + ' estudiantes. Ver quiénes',
+        open: () => open(x.k)
+      })),
+      hasPop: !!st.pop,
+      ovlCls: st.popOut ? 'cl-ovl cl-ovl-out' : 'cl-ovl',
+      dlgCls: st.popOut ? 'cl-dlg cl-dlg-out' : 'cl-dlg',
+      cerrar: () => { this.setState({ popOut: true }); clearTimeout(this._c); this._c = setTimeout(() => this.setState({ pop: false, popOut: false }), 240); },
+      actual: {
+        l: selN.l, n: curso[selK].length, bg: selN.bg, fg: selN.fg,
+        hay: curso[selK].length > 0, vacio: curso[selK].length === 0,
+        alumnos: curso[selK].map((n, i) => ({ n, anim, delay: (0.05 + i * 0.03).toFixed(2) + 's' }))
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
