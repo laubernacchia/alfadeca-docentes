@@ -39,11 +39,9 @@
 </helmet>
 <section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
   <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FDEEE3; color: #A1461F; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path><circle cx="12" cy="17" r="1.2"></circle></svg></span>Velocidad lectora</h2></div>
-  <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Palabras leídas por minuto (PPM) en el texto de cada monitoreo. Solo en 2° básico: en 1° la meta es de calidad lectora.</p>
 
   <div style="margin-top: 18px">
     <h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Evolución de la velocidad lectora</h3>
-    <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Promedio del curso por monitoreo, comparado con la meta del grado.</p>
     <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
       <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 18px; height: 3px; border-radius: 2px; background: #004676"></span>Promedio del curso</li>
       <li style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 0; border-top: 2px dashed #E0455F"></span>Meta del grado {{ metaLbl }}</li>
@@ -76,7 +74,6 @@
     <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{ yTicks }}" as="t" hint-placeholder-count="6"><span style="position: absolute; left: calc(60 * 100% / 900); top: calc({{ t.ty }} * 100% / 300); transform: translate(-100%, -80%); transform-origin: 100% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: 400; color: #5F6B78">{{ t.l }}</span></sc-for><sc-for list="{{ xTicks }}" as="x" hint-placeholder-count="8"><span style="position: absolute; left: calc({{ x.x }} * 100% / 900); top: calc(272 * 100% / 300); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: {{ x.w }}; color: {{ x.c }}">{{ x.l }}</span><span style="position: absolute; left: calc({{ x.x }} * 100% / 900); top: calc(288 * 100% / 300); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: calc(15 * 100cqw / 900); font-weight: 400; color: #6B7684">{{ x.m }}</span></sc-for><span style="position: absolute; left: calc(866 * 100% / 900); top: calc({{ metaTy }} * 100% / 300); transform: translate(-100%, -80%); transform-origin: 100% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: 700; color: #C0353F">Meta&nbsp;{{ meta }}&nbsp;PPM</span><sc-for list="{{ evoPts }}" as="p" hint-placeholder-count="2"><span style="position: absolute; left: calc({{ p.x }} * 100% / 900); top: calc({{ p.ty }} * 100% / 300); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: 700; color: #004676">{{ p.v }}</span></sc-for></div>
     </div>
     <p aria-hidden="true" style="margin: 6px 0 0 0; text-align: center; font-size: 15px; line-height: 20px; font-weight: 700; color: #3B4652">Monitoreo</p>
-    <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">Los monitoreos sin punto aún no se aplican. La meta es llegar a media alta (64 PPM o más), según los rangos de 2° básico.</p>
   </div>
 
   <div style="height: 1px; background: #E3E8EF; margin: 22px 0"></div>
@@ -122,7 +119,6 @@
       </div>
       <p aria-hidden="true" style="margin: 6px 0 0 0; text-align: center; font-size: 15px; line-height: 20px; font-weight: 700; color: #3B4652">Estudiante</p>
     </div>
-    <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ resumen }}</p>
   </div>
 </section>
 </x-dc>
@@ -135,9 +131,9 @@ class Component extends DCLogic {
     const META = Number(this.props.meta ?? 64);
     const RANGOS = [['Muy lenta', 0, 42, '#E0455F'], ['Lenta', 43, 53, '#F5901F'], ['Media baja', 54, 63, '#F7BD14'], ['Media alta', 64, 73, '#8CC63F'], ['Rápida', 74, 83, '#1F9A55'], ['Muy rápida', 84, 999, '#1B6B35']];
     const rangoDe = (v) => RANGOS.find((r) => v >= r[1] && v <= r[2]) || RANGOS[0];
-    const NIV = { 'Ibarra, Vicente': 'in', 'Bustos, Martín': 'ep', 'Navarro, Joaquín': 'ep', 'Quiroz, Gaspar': 'ep', 'Tapia, Felipe': 'ep' };
-    const CO = ['Alarcón, Javiera', 'Cáceres, Florencia', 'Escobar, Catalina', 'Garrido, Emilia', 'Hidalgo, Constanza', 'Medina, Agustina', 'Olivares, Maite', 'Riquelme, Isidora', 'Salinas, Renata', 'Zúñiga, Antonia'];
-    const LP = ['Acevedo, Tomás', 'Carrasco, Diego', 'Cortés, Antonella', 'Donoso, Ignacio', 'Figueroa, Matías', 'Fuentealba, Josefa', 'Gallardo, Sebastián', 'Guzmán, Alonso', 'Lagos, Trinidad', 'Maldonado, Benjamín', 'Paredes, Lucas', 'Pizarro, Amanda', 'Saavedra, Cristóbal', 'Urrutia, Sofía', 'Valdés, Maximiliano'];
+    const NIV = { 'Ibarra Pérez, Vicente': 'in', 'Bustos Gallardo, Martín': 'ep', 'Navarro García, Joaquín': 'ep', 'Quiroz Parra, Gaspar': 'ep', 'Tapia Guzmán, Felipe': 'ep' };
+    const CO = ['Alarcón Núñez, Javiera', 'Cáceres Morales, Florencia', 'Escobar Saavedra, Catalina', 'Garrido Figueroa, Emilia', 'Hidalgo Saavedra, Constanza', 'Medina Valenzuela, Agustina', 'Olivares Cortés, Maite', 'Riquelme Cárdenas, Isidora', 'Salinas Olivares, Renata', 'Zúñiga Tapia, Antonia'];
+    const LP = ['Acevedo Vergara, Tomás', 'Carrasco Muñoz, Diego', 'Cortés Aravena, Antonella', 'Donoso Saavedra, Ignacio', 'Figueroa Olivares, Matías', 'Fuentealba Contreras, Josefa', 'Gallardo Valenzuela, Sebastián', 'Guzmán Gutiérrez, Alonso', 'Lagos Guzmán, Trinidad', 'Maldonado Ramírez, Benjamín', 'Paredes Castillo, Lucas', 'Pizarro Carrasco, Amanda', 'Saavedra Álvarez, Cristóbal', 'Urrutia Vergara, Sofía', 'Valdés Cárdenas, Maximiliano'];
     CO.forEach((n) => { NIV[n] = 'co'; }); LP.forEach((n) => { NIV[n] = 'lp'; });
     const VB = { in: 38, ep: 50, lp: 62, co: 78 };
     const m2 = (n) => VB[NIV[n]] + (n.length % 5);
@@ -176,7 +172,7 @@ class Component extends DCLogic {
         const cx = 80 + slot * i + slot / 2; const y = yAt2(x.v);
         const c = rangoDe(x.v)[3];
         return { x: (cx - bw / 2).toFixed(1), y: y.toFixed(1), w: bw.toFixed(1), h: (240 - y).toFixed(1), c, cx: cx.toFixed(1), vy: (y - 4).toFixed(1), v: x.v,
-          n: x.n.split(', ')[0] + ' ' + (x.n.split(', ')[1] || ' ')[0] + '.', rot: 'rotate(-45 ' + cx.toFixed(1) + ' 252)', rotCss: 'rotate(-45deg)', d: (0.05 + i * 0.02).toFixed(2) + 's',
+          n: x.n.split(', ')[0].split(' ')[0] + ' ' + ((x.n.split(', ')[0].split(' ')[1] || '')[0] ? (x.n.split(', ')[0].split(' ')[1])[0] + '., ' : ', ') + (x.n.split(', ')[1] || ' ')[0] + '.', rot: 'rotate(-45 ' + cx.toFixed(1) + ' 252)', rotCss: 'rotate(-45deg)', d: (0.05 + i * 0.02).toFixed(2) + 's',
           tip: x.n + ' · ' + x.v + ' PPM · ' + rangoDe(x.v)[0] + ' · ' + (x.v >= META ? 'alcanza la meta' : (META - x.v) + ' PPM bajo la meta') };
       }),
       indAria: 'Velocidad por estudiante en ' + toma + ': ' + okN + ' de ' + lista.length + ' alcanzan la meta de ' + META + ' PPM.',

@@ -52,7 +52,6 @@ body{margin:0}
   <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
     <div>
       <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5l5.5-6 4 3.5 7.5-8"></path><path d="M15.5 7h5v5"></path></svg></span>Evolución de la calidad lectora</h2>
-      <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">¿Cómo ha cambiado tu clase durante el año? Profundiza en los indicadores con cada monitoreo.</p>
     </div>
     
     <div role="radiogroup" aria-label="Indicador" class="alf-seg">
@@ -64,10 +63,6 @@ body{margin:0}
 
   <div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: 12px 16px; padding: 14px 16px; border-radius: 16px; background: #F4F8FC; border: 1px solid #DCE3EA">
     <div style="width: min(240px, 100%)"><dc-import name="Select" label="Estudiante" value="{{ alumnoSel }}" options="{{ opcionesAlumno }}" onChange="{{ setAlumno }}" hint-size="100%,76px"></dc-import></div>
-    <p style="margin: 0; flex: 1 1 280px; max-width: 520px; min-height: 46px; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; color: #3B4652">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#004676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg>
-      <span>Elige "Promedio del curso" para ver el resultado general o un estudiante para ver su detalle. Se aplica a ambos gráficos.</span>
-    </p>
   </div>
 
   <div>
@@ -79,7 +74,6 @@ body{margin:0}
     <div class="fl-chart" style="animation-name: {{ anim }}">
       <h3 style="margin: 18px 0 0 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ g.titulo }}</h3>
       <p style="margin: 4px 0 0 0; font-size: 15px; font-weight: 700; color: #1F2A37">{{ g.sub }}</p>
-      <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ g.desc }}</p>
       <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px">
         <sc-for list="{{ g.leyenda }}" as="lg" hint-placeholder-count="3">
           <button class="{{ lg.cls }}" onClick="{{ lg.toggle }}" aria-pressed="{{ lg.on }}" disabled="{{ lg.fija }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 6px; margin: 0 -6px; border-radius: 8px; font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 400; color: #1F2A37; cursor: {{ lg.cursor }}">
@@ -134,12 +128,12 @@ class Component extends DCLogic {
     // Velocidad solo en 2° básico (bloque VelocidadLectora); este gráfico muestra solo calidad. Sin metas de velocidad de 1°.
     const META = segundo ? [64, 64, 64, 64, 64, 64, 64, 64] : [];
     const PAF1 = {
-      'Barrantes, José Luis': [4], 'Díaz, Tomás': [3], 'Fuentes, Benjamín': [8, 5], 'Muñoz, Joaquín': [2], 'Pérez, Agustín': [5], 'Rojas, Valentina': [8, 6], 'Soto, Matías': [3], 'Vargas, Emilia': [6],
-      'Aguilera, David': [9, 7], 'Anderson, Ana': [9, 6], 'Araya, María Paz': [8, 8, 6], 'Bravo, Leonardo': [10, 8, 7], 'Castillo, Martina': [10, 9, 7], 'Contreras, Isabella': [7], 'Espinoza, Sofía': [9, 8, 6],
-      'Fernández, Lucas': [8, 6], 'Gutiérrez, Antonia': [9, 9, 5], 'Herrera, Vicente': [6], 'Jiménez, Florencia': [8, 7], 'López, Maximiliano': [10, 8, 8, 6], 'Morales, Trinidad': [9, 8, 6], 'Núñez, Gaspar': [7], 'Toro, Juan Manuel': [8, 7],
-      'González, Isidora': [10, 9, 8, 9, 7], 'Ortiz, Renata': [10, 9, 9, 8, 8], 'Reyes, Cristóbal': [9, 10, 8, 7], 'Silva, Amanda': [10, 9, 9, 9, 9], 'Torres, Felipe': [9, 8, 8, 6]
+      'Barrantes Rojas, José Luis': [4], 'Díaz Morales, Tomás': [3], 'Fuentes Molina, Benjamín': [8, 5], 'Muñoz Gutiérrez, Joaquín': [2], 'Pérez Vera, Agustín': [5], 'Rojas Cortés, Valentina': [8, 6], 'Soto Henríquez, Matías': [3], 'Vargas Saavedra, Emilia': [6],
+      'Aguilera Sánchez, David': [9, 7], 'Anderson Vargas, Ana': [9, 6], 'Araya Guzmán, María Paz': [8, 8, 6], 'Bravo Gutiérrez, Leonardo': [10, 8, 7], 'Castillo Valenzuela, Martina': [10, 9, 7], 'Contreras Aguilera, Isabella': [7], 'Espinoza Pizarro, Sofía': [9, 8, 6],
+      'Fernández Alarcón, Lucas': [8, 6], 'Gutiérrez Morales, Antonia': [9, 9, 5], 'Herrera Ramírez, Vicente': [6], 'Jiménez Cárdenas, Florencia': [8, 7], 'López García, Maximiliano': [10, 8, 8, 6], 'Morales Sánchez, Trinidad': [9, 8, 6], 'Núñez Gutiérrez, Gaspar': [7], 'Toro Aravena, Juan Manuel': [8, 7],
+      'González Vargas, Isidora': [10, 9, 8, 9, 7], 'Ortiz Figueroa, Renata': [10, 9, 9, 8, 8], 'Reyes Cárdenas, Cristóbal': [9, 10, 8, 7], 'Silva González, Amanda': [10, 9, 9, 9, 9], 'Torres Garrido, Felipe': [9, 8, 8, 6]
     };
-    const PAF = segundo ? {"Ibarra, Vicente": [22], "Bustos, Martín": [34], "Navarro, Joaquín": [38], "Quiroz, Gaspar": [31], "Tapia, Felipe": [36], "Acevedo, Tomás": [52], "Carrasco, Diego": [48], "Cortés, Antonella": [55], "Donoso, Ignacio": [50], "Figueroa, Matías": [58], "Fuentealba, Josefa": [47], "Gallardo, Sebastián": [53], "Guzmán, Alonso": [49], "Lagos, Trinidad": [56], "Maldonado, Benjamín": [51], "Paredes, Lucas": [54], "Pizarro, Amanda": [50], "Saavedra, Cristóbal": [57], "Urrutia, Sofía": [52], "Valdés, Maximiliano": [49], "Alarcón, Javiera": [66], "Cáceres, Florencia": [71], "Escobar, Catalina": [64], "Garrido, Emilia": [69], "Hidalgo, Constanza": [73], "Medina, Agustina": [62], "Olivares, Maite": [68], "Riquelme, Isidora": [75], "Salinas, Renata": [65], "Zúñiga, Antonia": [70]} : PAF1;
+    const PAF = segundo ? {"Ibarra Pérez, Vicente": [22], "Bustos Gallardo, Martín": [34], "Navarro García, Joaquín": [38], "Quiroz Parra, Gaspar": [31], "Tapia Guzmán, Felipe": [36], "Acevedo Vergara, Tomás": [52], "Carrasco Muñoz, Diego": [48], "Cortés Aravena, Antonella": [55], "Donoso Saavedra, Ignacio": [50], "Figueroa Olivares, Matías": [58], "Fuentealba Contreras, Josefa": [47], "Gallardo Valenzuela, Sebastián": [53], "Guzmán Gutiérrez, Alonso": [49], "Lagos Guzmán, Trinidad": [56], "Maldonado Ramírez, Benjamín": [51], "Paredes Castillo, Lucas": [54], "Pizarro Carrasco, Amanda": [50], "Saavedra Álvarez, Cristóbal": [57], "Urrutia Vergara, Sofía": [52], "Valdés Cárdenas, Maximiliano": [49], "Alarcón Núñez, Javiera": [66], "Cáceres Morales, Florencia": [71], "Escobar Saavedra, Catalina": [64], "Garrido Figueroa, Emilia": [69], "Hidalgo Saavedra, Constanza": [73], "Medina Valenzuela, Agustina": [62], "Olivares Cortés, Maite": [68], "Riquelme Cárdenas, Isidora": [75], "Salinas Olivares, Renata": [65], "Zúñiga Tapia, Antonia": [70]} : PAF1;
     const CAL_NIV = [
       { k: 'ini', l: 'Inicial', color: '#FDEEE3', txt: '#A1461F', dot: '#E0455F' },
       { k: 'sil', l: 'Silábico', color: '#FCF6D2', txt: '#8A6D00', dot: '#F5901F' },
@@ -147,11 +141,11 @@ class Component extends DCLogic {
       { k: 'uc', l: 'Unidades cortas', color: '#D9EDD6', txt: '#2E6E33', dot: '#1F9A55' },
       { k: 'flu', l: 'Fluido', color: '#CFE6D4', txt: '#1F5E2B', dot: '#1E6A43' }
     ];
-    const CAL2 = { ini: [], sil: ["Ibarra, Vicente"], pap: ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"], uc: ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"], flu: ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"] };
+    const CAL2 = { ini: [], sil: ["Ibarra Pérez, Vicente"], pap: ["Bustos Gallardo, Martín", "Navarro García, Joaquín", "Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe"], uc: ["Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano"], flu: ["Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia", "Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"] };
     const CAL1 = {
-      ini: ['Barrantes, José Luis', 'Contreras, Isabella', 'Díaz, Tomás', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Muñoz, Joaquín', 'Núñez, Gaspar', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
-      sil: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'Gutiérrez, Antonia', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Reyes, Cristóbal', 'Toro, Juan Manuel', 'Torres, Felipe'],
-      pap: ['González, Isidora', 'Ortiz, Renata', 'Silva, Amanda'], uc: [], flu: []
+      ini: ['Barrantes Rojas, José Luis', 'Contreras Aguilera, Isabella', 'Díaz Morales, Tomás', 'Fernández Alarcón, Lucas', 'Fuentes Molina, Benjamín', 'Herrera Ramírez, Vicente', 'Muñoz Gutiérrez, Joaquín', 'Núñez Gutiérrez, Gaspar', 'Pérez Vera, Agustín', 'Rojas Cortés, Valentina', 'Soto Henríquez, Matías', 'Vargas Saavedra, Emilia'],
+      sil: ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Espinoza Pizarro, Sofía', 'Gutiérrez Morales, Antonia', 'Jiménez Cárdenas, Florencia', 'López García, Maximiliano', 'Morales Sánchez, Trinidad', 'Reyes Cárdenas, Cristóbal', 'Toro Aravena, Juan Manuel', 'Torres Garrido, Felipe'],
+      pap: ['González Vargas, Isidora', 'Ortiz Figueroa, Renata', 'Silva González, Amanda'], uc: [], flu: []
     };
     const CAL = segundo ? CAL2 : CAL1;
     const nombres = Object.keys(PAF).sort((a, b) => a.localeCompare(b, 'es'));
@@ -227,7 +221,7 @@ class Component extends DCLogic {
         }
         nota = (segundo ? 'Hay 2 tomas: Monitoreo 1 (marzo, Paso ABC) y Monitoreo 2 (abril, Set de inicio: Bongo). En 2° básico se espera lectura en unidades cortas o fluida.' : 'Hay 2 tomas: Monitoreo 1 (marzo, diagnóstico) y Monitoreo 2 (abril). En 1° básico, desde Palabra a palabra se considera un avance esperado.');
       }
-      if (vista === 'tray') { bandX = 60; bandW = 830; bandFill = '#EEF2F9'; ejeX.forEach((e) => { e.l = e.l; }); }
+      if (vista === 'tray') { bandX = 60; bandW = 830; bandFill = 'transparent'; ejeX.forEach((e) => { e.l = e.l; }); }
     }
     // Vista docente: solo su curso (promedio del curso y cada estudiante). La comparación con otros cursos y con el grado queda para directivos, mentoras y SLEP.
     const vistasList = [['evo', 'Evolución por toma'], ['tray', 'Trayectoria por año']];

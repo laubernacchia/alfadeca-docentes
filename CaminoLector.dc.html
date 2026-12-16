@@ -47,7 +47,6 @@
 </helmet>
 <section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 20px 22px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
   <h3 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"></circle><path d="M8.5 19h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"></path><path d="M17 3v5"></path><path d="M17 3.5h3.5l-1 1.2 1 1.3H17"></path></svg></span>{{ titulo }}</h3>
-  <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ desc }}</p>
   <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
     <sc-for list="{{ niveles }}" as="lv" hint-placeholder-count="5">
       <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lv.color }}"></span>{{ lv.l }}</li>
@@ -61,7 +60,6 @@
       </button>
     </sc-for>
   </div>
-  <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ nota }}</p>
 </section>
 
 <sc-if value="{{ hasPop }}" hint-placeholder-val="{{ false }}">
@@ -87,9 +85,9 @@
         <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ actual.bg }}; color: {{ actual.fg }}; font-size: 15px; font-weight: 700">{{ actual.n }}&nbsp;de&nbsp;{{ totalN }}&nbsp;estudiantes</span>
       </div>
       <sc-if value="{{ actual.hay }}" hint-placeholder-val="{{ true }}">
-        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; columns: 3 200px; column-gap: 24px">
           <sc-for list="{{ actual.alumnos }}" as="al" hint-placeholder-count="8">
-            <li class="cl-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px">{{ al.n }}</li>
+            <li class="cl-name" style="break-inside: avoid; animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px" title="{{ al.n }}">{{ al.nc }}</li>
           </sc-for>
         </ul>
       </sc-if>
@@ -104,6 +102,7 @@
 class Component extends DCLogic {
   componentWillUnmount() { clearTimeout(this._c); }
   renderVals() {
+    const corto = (n) => String(n).replace(/^(\S+) (\S)\S*,/, '$1 $2.,');
     const st = this.state || {};
     const NIVELES = [
       { k: 'nl', l: 'No lector', color: '#8995A2', txt: '#FFFFFF', seg: '#8995A2', bg: '#EEF1F4', fg: '#4B5866', d: 'Aún no reconoce las 5 vocales y 4 consonantes.' },
@@ -113,12 +112,12 @@ class Component extends DCLogic {
       { k: 'co', l: 'Comprensivo', color: '#187A44', txt: '#FFFFFF', seg: '#187A44', bg: '#CFE6D4', fg: '#1F5E2B', d: 'Contesta correctamente 4 de 5 preguntas de comprensión.' }
     ];
     const segundo = this.props.curso === '2A';
-    const C2 = {"nl": [], "in": ["Ibarra, Vicente"], "ep": ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"], "lp": ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"], "co": ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"]};
+    const C2 = {"nl": [], "in": ["Ibarra Pérez, Vicente"], "ep": ["Bustos Gallardo, Martín", "Navarro García, Joaquín", "Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe"], "lp": ["Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano"], "co": ["Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia", "Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"]};
     const C1 = {
-      nl: ['Barrantes, José Luis', 'Díaz, Tomás', 'Fuentes, Benjamín', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
-      in: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Gutiérrez, Antonia', 'Herrera, Vicente', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Núñez, Gaspar', 'Toro, Juan Manuel'],
-      ep: ['González, Isidora', 'Reyes, Cristóbal', 'Torres, Felipe'],
-      lp: ['Ortiz, Renata', 'Silva, Amanda'], co: []
+      nl: ['Barrantes Rojas, José Luis', 'Díaz Morales, Tomás', 'Fuentes Molina, Benjamín', 'Muñoz Gutiérrez, Joaquín', 'Pérez Vera, Agustín', 'Rojas Cortés, Valentina', 'Soto Henríquez, Matías', 'Vargas Saavedra, Emilia'],
+      in: ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Contreras Aguilera, Isabella', 'Espinoza Pizarro, Sofía', 'Fernández Alarcón, Lucas', 'Gutiérrez Morales, Antonia', 'Herrera Ramírez, Vicente', 'Jiménez Cárdenas, Florencia', 'López García, Maximiliano', 'Morales Sánchez, Trinidad', 'Núñez Gutiérrez, Gaspar', 'Toro Aravena, Juan Manuel'],
+      ep: ['González Vargas, Isidora', 'Reyes Cárdenas, Cristóbal', 'Torres Garrido, Felipe'],
+      lp: ['Ortiz Figueroa, Renata', 'Silva González, Amanda'], co: []
     };
     const curso = segundo ? C2 : C1;
     const total = NIVELES.reduce((a, x) => a + curso[x.k].length, 0);
@@ -158,7 +157,7 @@ class Component extends DCLogic {
       actual: {
         l: selN.l, n: curso[selK].length, bg: selN.bg, fg: selN.fg,
         hay: curso[selK].length > 0, vacio: curso[selK].length === 0,
-        alumnos: curso[selK].map((n, i) => ({ n, anim, delay: (0.05 + i * 0.03).toFixed(2) + 's' }))
+        alumnos: curso[selK].map((n, i) => ({ n, nc: corto(n), anim, delay: (0.05 + i * 0.03).toFixed(2) + 's' }))
       }
     };
   }

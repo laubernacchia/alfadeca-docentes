@@ -9,7 +9,15 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap">
-<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}@keyframes sbIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes sbItem{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.sb-intro{animation:sbIn .6s cubic-bezier(.22,1,.36,1) backwards}
+.sb-intro .sb-logo,.sb-intro .sb-toggle,.sb-intro ul li,.sb-intro .sb-foot{animation:sbItem .5s cubic-bezier(.22,1,.36,1) backwards}
+.sb-intro .sb-logo{animation-delay:.12s}.sb-intro .sb-toggle{animation-delay:.18s}
+.sb-intro ul li:nth-child(1){animation-delay:.62s}.sb-intro ul li:nth-child(2){animation-delay:.24s}.sb-intro ul li:nth-child(3){animation-delay:.32s}.sb-intro ul li:nth-child(4){animation-delay:.4s}.sb-intro ul li:nth-child(5){animation-delay:.48s}.sb-intro ul li:nth-child(6){animation-delay:.56s}.sb-intro ul li:nth-child(7){animation-delay:.6s}
+.sb-intro .sb-foot{animation-delay:.66s}
+@media (prefers-reduced-motion:reduce){.sb-intro,.sb-intro *{animation:none!important}}
+</style>
 <style>
 body{margin:0}
 .sb-nav{--ease:cubic-bezier(.32,.72,0,1)}
@@ -72,8 +80,8 @@ body{margin:0}
 </helmet>
 <nav aria-label="Menú principal" class="{{ navCls }}" style="position: relative; height: 100vh; min-height: 560px; box-sizing: border-box; display: flex; flex-direction: column; padding: 16px 20px 18px 20px; background: {{ navBg }}; font-family: 'Inter', system-ui, sans-serif; color: #004676; overflow: hidden">
   <div style="position: relative; height: 76px; display: flex; align-items: center; justify-content: flex-end">
-    <span class="sb-logo sb-logo-l" aria-hidden="{{ expHidden }}"><img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 196px; height: auto; display: block"></span>
-    <span class="sb-logo sb-logo-s" aria-hidden="{{ colHidden }}"><img src="/_blob/bd1621cbe975e03c89f37f5609fc433c" alt="" style="height: 46px; width: auto; display: block"></span>
+    <span class="sb-logo sb-logo-l" aria-hidden="{{ expHidden }}"><img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="width: 196px; height: auto; display: block"></span>
+    <span class="sb-logo sb-logo-s" aria-hidden="{{ colHidden }}"><img src="assets/bd1621cbe975e03c89f37f5609fc433c.svg" alt="" style="height: 46px; width: auto; display: block"></span>
   </div>
   <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
     <button class="sb-toggle" aria-label="Contraer menú" aria-expanded="true" onClick="{{ toggle }}" style="margin: 8px 0 0 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5v15"></path><path d="M15.5 10l-2 2 2 2"></path></svg></button>
@@ -115,10 +123,10 @@ body{margin:0}
     </li>
   </ul>
   <div style="height: 1px; background: {{ divBg }}; margin: 14px 0 14px 0"></div>
-  <div class="sb-foot" style="padding: 0 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><img src="/_blob/8a760ed83a596095c0ded927a5f24c32" alt="Fundación Rassmuss" style="width: 128px; height: auto; display: block; align-self: center"></div>
+  <div class="sb-foot" style="padding: 0 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><img src="assets/8a760ed83a596095c0ded927a5f24c32.png" alt="Fundación Rassmuss" style="width: 128px; height: auto; display: block; align-self: center"></div>
 </nav>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["inicio","avance","evaluaciones","perfil","recursos","acerca"],"default":"evaluaciones"},"collapsed":{"editor":"boolean","default":false},"azul":{"editor":"boolean","default":true},"onAzul":{"editor":null},"onToggle":{"editor":null},"onNavigate":{"editor":null},"$preview":{"width":280,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["inicio","avance","evaluaciones","perfil","recursos","acerca"],"default":"evaluaciones"},"collapsed":{"editor":"boolean","default":false},"azul":{"editor":"boolean","default":true},"onAzul":{"editor":null},"onToggle":{"editor":null},"onNavigate":{"editor":null},"intro":{"editor":"boolean","default":false},"$preview":{"width":280,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
@@ -136,7 +144,7 @@ class Component extends DCLogic {
     const idx = defs.findIndex((d) => d.id === active);
     const go = (id) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onNavigate) this.props.onNavigate(id); };
     return {
-      navCls: 'sb-nav' + (collapsed ? ' sb-col' : '') + (azul ? ' sb-blue' : ''),
+      navCls: 'sb-nav' + (collapsed ? ' sb-col' : '') + (azul ? ' sb-blue' : '') + (this.props.intro ? ' sb-intro' : ''),
       navBg: azul ? '#004676' : '#FFFFFF', divBg: azul ? 'rgba(255,255,255,.2)' : '#EEF1F4',
       otroMenu: azul ? 'blanco' : 'azul',
       cambiarMenu: () => { if (this.props.onAzul) this.props.onAzul(!azul); else this.setState({ azul: !azul }); },

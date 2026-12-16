@@ -9,7 +9,11 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}.alf-back{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 6px;margin-left:-6px;border:0;border-radius:14px;background:transparent;color:#004676;font-family:inherit;font-size:14px;line-height:18px;font-weight:700;cursor:pointer;transition:background-color .2s ease}
+.alf-back:hover{background:#EEF2F9}
+.alf-back:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-back-sep{width:1px;height:16px;background:#C9D3DD;margin:0 6px 0 4px}
+</style>
 <style>
 body{margin:0}
 @keyframes eaRiseA{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -43,7 +47,7 @@ body{margin:0}
 .ea-lhead,.ea-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.2fr);align-items:center;gap:12px 20px;padding:0 16px}
 .ea-lhead{min-height:44px;background:#F4F6F8;border-radius:10px;font-size:15px;line-height:20px;font-weight:600;color:#3B4652}
 .ea-lhead>span{text-align:left}
-.ea-row{width:100%;min-height:58px;border:0;border-bottom:1px solid #EEF1F4;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;border-radius:0;animation:eaRowIn .4s cubic-bezier(.22,1,.36,1) backwards;transition:background-color .2s ease}
+.ea-row{width:100%;min-height:58px;border:0;border-bottom:1px solid #EEF1F4;background:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;border-radius:12px;animation:eaRowIn .4s cubic-bezier(.22,1,.36,1) backwards;transition:background-color .2s ease}
 .ea-row:last-child{border-bottom:0}
 .ea-row:hover{background:#EEF2F9}
 .ea-row:focus-visible{outline:2px solid #5890C8;outline-offset:-2px;border-radius:10px}
@@ -89,7 +93,7 @@ body{margin:0}
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 16px 8px 40px 8px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
   <div class="ea-rise" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
     <div>
-      <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Estudiantes</span></nav>
+      <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><button class="alf-back" onClick="{{ back }}" aria-label="Volver"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>Volver</button><span class="alf-back-sep" aria-hidden="true"></span><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Estudiantes</span></nav>
       <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ titulo }} <span style="font-size: 16px; font-weight: 400; color: #5F6B78">({{ total }})</span></h1>
       <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Revisa el nivel lector y el último monitoreo de cada estudiante.</p>
     </div>
@@ -99,7 +103,7 @@ body{margin:0}
     </div>
   </div>
 
-  <div class="ea-rise" style="animation-delay: .06s; position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 12px 12px 14px 12px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+  <div class="ea-rise" style="animation-delay: .06s; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 12px 12px 14px 12px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
     <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px">
       <label for="ea-q" style="font-size: 15px; line-height: 20px; font-weight: 700; color: #1F2A37">Buscar</label>
       <div class="ea-input" style=" height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; box-sizing: border-box">
@@ -107,13 +111,8 @@ body{margin:0}
         <input id="ea-q" type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Buscar estudiantes..." style="flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; font-family: inherit; font-size: 16px; color: #1F2A37">
       </div>
     </div>
-    <div style="flex: 0 1 250px">
-      <dc-import name="Select" label="Ordenar por" value="{{ orden }}" options="{{ ordenes }}" onChange="{{ setOrden }}" hint-size="100%,76px"></dc-import>
-    </div>
-    <div role="radiogroup" aria-label="Vista" class="ea-vista alf-seg">
-      <button role="radio" aria-checked="{{ vLista }}" class="{{ vListaCls }}" onClick="{{ verLista }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg>Lista</button>
-      <button role="radio" aria-checked="{{ vCards }}" class="{{ vCardsCls }}" onClick="{{ verCards }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>Tarjetas</button>
-    </div>
+    
+    
   </div>
 
   <sc-if value="{{ esCurso }}" hint-placeholder-val="{{ true }}">
@@ -124,33 +123,9 @@ body{margin:0}
   </div>
   </sc-if>
 
-  <section class="ea-rise" style="animation-delay: .12s; padding: 12px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
+  <section class="ea-rise" style="animation-delay: .12s; padding: 20px 22px 18px 22px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
     <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
-    <sc-if value="{{ showLista }}" hint-placeholder-val="{{ true }}">
-      <div class="ea-list" role="table" aria-label="Estudiantes">
-        <div class="ea-lhead" role="row"><span role="columnheader">Apellido</span><span role="columnheader">Nombre</span><span role="columnheader">Nivel lector</span><span role="columnheader">Último monitoreo</span></div>
-        <sc-for list="{{ items }}" as="e" hint-placeholder-count="8">
-          <button class="ea-row" role="row" onClick="{{ e.open }}" aria-label="{{ e.aria }}" style="animation-delay: {{ e.rowDelay }}">
-            <span class="ea-c-n" role="cell">{{ e.ape }}</span>
-            <span class="ea-c-n ea-c-ap" role="cell">{{ e.nom }}</span>
-            <span class="ea-c-niv" role="cell"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ e.nbg }}; color: {{ e.nfg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ e.bar }}"></span>{{ e.nivel }}</span></span>
-            <span class="ea-c-p" role="cell"><span class="ea-c-lbl">Último monitoreo</span>{{ e.ultMon }}</span>
-          </button>
-        </sc-for>
-      </div>
-    </sc-if>
-    <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
-        <sc-for list="{{ items }}" as="e" hint-placeholder-count="7">
-          <button class="ea-card" onClick="{{ e.open }}" aria-label="{{ e.aria }}" style="animation-name: {{ e.anim }}; animation-delay: {{ e.delay }}; display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 16px 12px 16px; border: 1px solid #DCE3EA; border-radius: 16px; background: #FFFFFF; font-family: inherit; text-align: left; cursor: pointer">
-            <span><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ e.nbg }}; color: {{ e.nfg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ e.bar }}"></span>{{ e.nivel }}</span></span>
-            <span style="font-size: 20px; line-height: 26px; font-weight: 600; color: #1F2A37">{{ e.nomCompleto }}</span>
-            <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; color: #3B4652"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg><span>{{ e.ultMon }}</span></span>
-            <span class="alf-ctx" aria-hidden="true" style="display: flex; align-self: stretch; margin: 2px 0 0 0; padding-top: 10px; border-top: 1px solid #EEF1F4; justify-content: flex-end">Ver detalle<span class="alf-ctx-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
-          </button>
-        </sc-for>
-      </div>
-    </sc-if>
+    <dc-import name="EvaluacionesProgreso" soloTabla="{{ true }}" nombres="{{ nombres }}" curso="{{ cursoId }}" sbW="{{ sbW }}" onToast="{{ toastFn }}" hint-size="100%,900px"></dc-import>
     </sc-if>
     <sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
       <p class="ea-rise" style="margin: 0; padding: 30px 12px; text-align: center; font-size: 16px; color: #5F6B78">No hay estudiantes que coincidan con tu búsqueda.</p>
@@ -194,7 +169,7 @@ body{margin:0}
   </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onBack":{"editor":null},"onMonitoreo":{"editor":null},"onToast":{"editor":null},"todos":{"editor":"boolean","default":false},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"onCurso":{"editor":null},"filtro":{"editor":"enum","options":["apoyo","todos","monitoreados","activos","paf","textos"],"default":"apoyo"},"$preview":{"width":1160,"height":700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onBack":{"editor":null},"onMonitoreo":{"editor":null},"onToast":{"editor":null},"sbW":{"editor":null},"todos":{"editor":"boolean","default":false},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"onCurso":{"editor":null},"filtro":{"editor":"enum","options":["apoyo","todos","monitoreados","activos","paf","textos"],"default":"apoyo"},"$preview":{"width":1160,"height":700}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
@@ -206,26 +181,26 @@ class Component extends DCLogic {
       'Comprensivo': { nbg: '#CFE6D4', nfg: '#1F5E2B', bar: '#1B6B35' }
     };
     const base = [
-      { n: 'Anderson, Ana', nivel: 'Inicial', paso: 2, clase: '1A' },
-      { n: 'Barrantes, José Luis', nivel: 'No lector', paso: 1, clase: '1A' },
-      { n: 'Díaz, Tomás', nivel: 'No lector', paso: 1, clase: '1A' },
-      { n: 'Fuentes, Benjamín', nivel: 'No lector', paso: 2, clase: '1A' },
-      { n: 'Muñoz, Joaquín', nivel: 'No lector', paso: 1, clase: '1A' },
-      { n: 'Rojas, Valentina', nivel: 'No lector', paso: 2, clase: '1A' },
-      { n: 'Soto, Matías', nivel: 'No lector', paso: 1, clase: '1A' }
+      { n: 'Anderson Vargas, Ana', nivel: 'Inicial', paso: 2, clase: '1A' },
+      { n: 'Barrantes Rojas, José Luis', nivel: 'No lector', paso: 1, clase: '1A' },
+      { n: 'Díaz Morales, Tomás', nivel: 'No lector', paso: 1, clase: '1A' },
+      { n: 'Fuentes Molina, Benjamín', nivel: 'No lector', paso: 2, clase: '1A' },
+      { n: 'Muñoz Gutiérrez, Joaquín', nivel: 'No lector', paso: 1, clase: '1A' },
+      { n: 'Rojas Cortés, Valentina', nivel: 'No lector', paso: 2, clase: '1A' },
+      { n: 'Soto Henríquez, Matías', nivel: 'No lector', paso: 1, clase: '1A' }
     ];
-    const TODOS = [['Barrantes, José Luis','No lector',1],['Díaz, Tomás','No lector',1],['Fuentes, Benjamín','No lector',2],['Muñoz, Joaquín','No lector',1],['Pérez, Agustín','No lector',1],['Rojas, Valentina','No lector',2],['Soto, Matías','No lector',1],['Vargas, Emilia','No lector',1],
-      ['Aguilera, David','Inicial',2],['Anderson, Ana','Inicial',2],['Araya, María Paz','Inicial',3],['Bravo, Leonardo','Inicial',3],['Castillo, Martina','Inicial',3],['Contreras, Isabella','Inicial',1],['Espinoza, Sofía','Inicial',3],['Fernández, Lucas','Inicial',2],['Gutiérrez, Antonia','Inicial',3],['Herrera, Vicente','Inicial',1],['Jiménez, Florencia','Inicial',2],['López, Maximiliano','Inicial',4],['Morales, Trinidad','Inicial',3],['Núñez, Gaspar','Inicial',1],['Toro, Juan Manuel','Inicial',2],
-      ['González, Isidora','En proceso',5],['Ortiz, Renata','Lector primario',6],['Reyes, Cristóbal','En proceso',4],['Silva, Amanda','Lector primario',7],['Torres, Felipe','En proceso',4]]
+    const TODOS = [['Barrantes Rojas, José Luis','No lector',1],['Díaz Morales, Tomás','No lector',1],['Fuentes Molina, Benjamín','No lector',2],['Muñoz Gutiérrez, Joaquín','No lector',1],['Pérez Vera, Agustín','No lector',1],['Rojas Cortés, Valentina','No lector',2],['Soto Henríquez, Matías','No lector',1],['Vargas Saavedra, Emilia','No lector',1],
+      ['Aguilera Sánchez, David','Inicial',2],['Anderson Vargas, Ana','Inicial',2],['Araya Guzmán, María Paz','Inicial',3],['Bravo Gutiérrez, Leonardo','Inicial',3],['Castillo Valenzuela, Martina','Inicial',3],['Contreras Aguilera, Isabella','Inicial',1],['Espinoza Pizarro, Sofía','Inicial',3],['Fernández Alarcón, Lucas','Inicial',2],['Gutiérrez Morales, Antonia','Inicial',3],['Herrera Ramírez, Vicente','Inicial',1],['Jiménez Cárdenas, Florencia','Inicial',2],['López García, Maximiliano','Inicial',4],['Morales Sánchez, Trinidad','Inicial',3],['Núñez Gutiérrez, Gaspar','Inicial',1],['Toro Aravena, Juan Manuel','Inicial',2],
+      ['González Vargas, Isidora','En proceso',5],['Ortiz Figueroa, Renata','Lector primario',6],['Reyes Cárdenas, Cristóbal','En proceso',4],['Silva González, Amanda','Lector primario',7],['Torres Garrido, Felipe','En proceso',4]]
       .map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '1A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
-    const TODOS2 = [["Ibarra, Vicente", "Inicial", 3], ["Bustos, Martín", "En proceso", 4], ["Navarro, Joaquín", "En proceso", 4], ["Quiroz, Gaspar", "En proceso", 5], ["Tapia, Felipe", "En proceso", 4], ["Acevedo, Tomás", "Lector primario", 5], ["Carrasco, Diego", "Lector primario", 5], ["Cortés, Antonella", "Lector primario", 5], ["Donoso, Ignacio", "Lector primario", 5], ["Figueroa, Matías", "Lector primario", 5], ["Fuentealba, Josefa", "Lector primario", 5], ["Gallardo, Sebastián", "Lector primario", 5], ["Guzmán, Alonso", "Lector primario", 5], ["Lagos, Trinidad", "Lector primario", 5], ["Maldonado, Benjamín", "Lector primario", 5], ["Paredes, Lucas", "Lector primario", 5], ["Pizarro, Amanda", "Lector primario", 5], ["Saavedra, Cristóbal", "Lector primario", 5], ["Urrutia, Sofía", "Lector primario", 5], ["Valdés, Maximiliano", "Lector primario", 5], ["Alarcón, Javiera", "Comprensivo", 5], ["Cáceres, Florencia", "Comprensivo", 6], ["Escobar, Catalina", "Comprensivo", 5], ["Garrido, Emilia", "Comprensivo", 5], ["Hidalgo, Constanza", "Comprensivo", 6], ["Medina, Agustina", "Comprensivo", 5], ["Olivares, Maite", "Comprensivo", 5], ["Riquelme, Isidora", "Comprensivo", 6], ["Salinas, Renata", "Comprensivo", 5], ["Zúñiga, Antonia", "Comprensivo", 5]].map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '2A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+    const TODOS2 = [["Ibarra Pérez, Vicente", "Inicial", 3], ["Bustos Gallardo, Martín", "En proceso", 4], ["Navarro García, Joaquín", "En proceso", 4], ["Quiroz Parra, Gaspar", "En proceso", 5], ["Tapia Guzmán, Felipe", "En proceso", 4], ["Acevedo Vergara, Tomás", "Lector primario", 5], ["Carrasco Muñoz, Diego", "Lector primario", 5], ["Cortés Aravena, Antonella", "Lector primario", 5], ["Donoso Saavedra, Ignacio", "Lector primario", 5], ["Figueroa Olivares, Matías", "Lector primario", 5], ["Fuentealba Contreras, Josefa", "Lector primario", 5], ["Gallardo Valenzuela, Sebastián", "Lector primario", 5], ["Guzmán Gutiérrez, Alonso", "Lector primario", 5], ["Lagos Guzmán, Trinidad", "Lector primario", 5], ["Maldonado Ramírez, Benjamín", "Lector primario", 5], ["Paredes Castillo, Lucas", "Lector primario", 5], ["Pizarro Carrasco, Amanda", "Lector primario", 5], ["Saavedra Álvarez, Cristóbal", "Lector primario", 5], ["Urrutia Vergara, Sofía", "Lector primario", 5], ["Valdés Cárdenas, Maximiliano", "Lector primario", 5], ["Alarcón Núñez, Javiera", "Comprensivo", 5], ["Cáceres Morales, Florencia", "Comprensivo", 6], ["Escobar Saavedra, Catalina", "Comprensivo", 5], ["Garrido Figueroa, Emilia", "Comprensivo", 5], ["Hidalgo Saavedra, Constanza", "Comprensivo", 6], ["Medina Valenzuela, Agustina", "Comprensivo", 5], ["Olivares Cortés, Maite", "Comprensivo", 5], ["Riquelme Cárdenas, Isidora", "Comprensivo", 6], ["Salinas Olivares, Renata", "Comprensivo", 5], ["Zúñiga Tapia, Antonia", "Comprensivo", 5]].map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '2A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
     const segundo = this.props.curso === '2A';
     const PASOS2 = ['ABC', 'Ave', 'Barco', 'Cangrejo', 'Dinosaurio', 'Elefante', 'Flecha', 'Gato', 'Hombre', 'Isla', 'Jabón', 'Koala', 'Lámpara', 'Montaña', 'Nudo', 'Ñandú', 'Ojo', 'Pato', 'Queso', 'Rama', 'Serpiente', 'Torre', 'Unicornio', 'Vaca'];
     const PORL = segundo ? 6 : 5;
     const cursoNombre = segundo ? '2° Básico A' : '1° Básico A';
     const filtro = this.props.filtro || (this.props.todos ? 'todos' : 'apoyo');
-    const NO_ACTIVOS = segundo ? ['Ibarra, Vicente', 'Quiroz, Gaspar', 'Lagos, Trinidad'] : ['Díaz, Tomás', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Soto, Matías', 'Herrera, Vicente'];
-    const MONITOREADOS = segundo ? ["Acevedo, Tomás", "Alarcón, Javiera", "Bustos, Martín", "Carrasco, Diego", "Cortés, Antonella", "Cáceres, Florencia", "Donoso, Ignacio", "Escobar, Catalina", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Garrido, Emilia", "Guzmán, Alonso", "Hidalgo, Constanza", "Ibarra, Vicente", "Lagos, Trinidad", "Maldonado, Benjamín", "Medina, Agustina", "Navarro, Joaquín", "Olivares, Maite", "Paredes, Lucas"] : ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Barrantes, José Luis'];
+    const NO_ACTIVOS = segundo ? ['Ibarra Pérez, Vicente', 'Quiroz Parra, Gaspar', 'Lagos Guzmán, Trinidad'] : ['Díaz Morales, Tomás', 'Muñoz Gutiérrez, Joaquín', 'Pérez Vera, Agustín', 'Soto Henríquez, Matías', 'Herrera Ramírez, Vicente'];
+    const MONITOREADOS = segundo ? ["Acevedo Vergara, Tomás", "Alarcón Núñez, Javiera", "Bustos Gallardo, Martín", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Cáceres Morales, Florencia", "Donoso Saavedra, Ignacio", "Escobar Saavedra, Catalina", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Garrido Figueroa, Emilia", "Guzmán Gutiérrez, Alonso", "Hidalgo Saavedra, Constanza", "Ibarra Pérez, Vicente", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Medina Valenzuela, Agustina", "Navarro García, Joaquín", "Olivares Cortés, Maite", "Paredes Castillo, Lucas"] : ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Contreras Aguilera, Isabella', 'Espinoza Pizarro, Sofía', 'Fernández Alarcón, Lucas', 'Barrantes Rojas, José Luis'];
     const LISTA = segundo ? TODOS2 : TODOS;
     const BASE = segundo ? TODOS2.filter((e) => e.nivel === 'Inicial' || e.nivel === 'En proceso') : base;
     const NTEX = segundo ? 25 : 2;
@@ -257,7 +232,7 @@ class Component extends DCLogic {
       abrirRep: () => this.setState({ repOpen: true, repMsg: '', repTipo: null, repErr: false }),
       cerrarRep: () => this.setState({ repOpen: false, repErr: false }),
       repTipos: REP_TIPOS.map(([k, l]) => ({ l, sel: st.repTipo === k ? 'true' : 'false', cls: st.repTipo === k ? 'ea-tipo ea-tipo-on' : 'ea-tipo', pick: () => this.setState({ repTipo: st.repTipo === k ? null : k }) })),
-      repPh: ({ falta: 'Ej.: Falta Sofía Rojas Pérez; se incorporó al curso el 2 de mayo.', sobra: 'Ej.: Tomás Díaz se cambió de colegio en abril.', dato: 'Ej.: El apellido de Ana es Andersen, no Anderson.' })[st.repTipo] || 'Ej.: Falta Sofía Rojas Pérez; se incorporó al curso el 2 de mayo.',
+      repPh: ({ falta: 'Ej.: Falta Sofía Rojas Pérez; se incorporó al curso el 2 de mayo.', sobra: 'Ej.: Tomás Díaz Soto se cambió de colegio en abril.', dato: 'Ej.: El apellido de Ana es Andersen, no Anderson.' })[st.repTipo] || 'Ej.: Falta Sofía Rojas Pérez; se incorporó al curso el 2 de mayo.',
       repMsg: st.repMsg || '', repCount: (st.repMsg || '').length,
       repErr: !!st.repErr, repNoErr: !st.repErr, repInvalid: st.repErr ? 'true' : 'false',
       repTaCls: st.repErr ? 'ea-ta ea-ta-err' : 'ea-ta',
@@ -286,6 +261,7 @@ class Component extends DCLogic {
       ordenes: ['Necesidad de apoyo', 'Nivel lector (mayor a menor)', 'Apellido (A-Z)', 'Apellido (Z-A)'],
       setOrden: (v) => this.setState({ orden: v, wave: wave + 1 }),
       setClase: (v) => { this.setState({ wave: wave + 1 }); if (this.props.onCurso) this.props.onCurso(v === '2° Básico A' ? '2A' : '1A'); },
+      nombres: list.map((e) => e.n), cursoId: clase, sbW: this.props.sbW || '280px', toastFn: (m) => toast(m),
       hasItems: list.length > 0,
       noItems: list.length === 0,
       items: list.map((e, i) => Object.assign({}, niveles[e.nivel], {

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alfadeca · Popup de indicador</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>
+body{margin:0}
+@keyframes piFade{from{opacity:0}to{opacity:1}}
+@keyframes piPop{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes piNameA{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes piNameB{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pi-ovl{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:80;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:piFade .35s ease both}
+.pi-wrap{position:fixed;top:56px;left:var(--sb,280px);right:0;bottom:0;z-index:81;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none}
+.pi-dlg{pointer-events:auto;animation:piPop .5s cubic-bezier(.32,.72,0,1) both}
+.pi-x{transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.pi-x:hover{transform:rotate(90deg);background:#EEF2F9}
+.pi-x:focus-visible,.pi-opt:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.pi-opt{border:1px solid #DCE3EA;background:#FFFFFF;transition:background-color .2s ease,border-color .2s ease}
+.pi-opt:hover,.pi-opt-on{background:#EEF2F9;border-color:#004676}
+.pi-name{animation-duration:.4s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+@media (max-width:900px){.pi-ovl,.pi-wrap{left:0}}
+@media (prefers-reduced-motion:reduce){.pi-dlg,.pi-ovl,.pi-name{animation:none}}
+</style>
+</helmet>
+<div class="pi-ovl" aria-hidden="true" onClick="{{ cerrar }}" style="--sb: {{ sb }}"></div>
+<div class="pi-wrap" style="--sb: {{ sb }}">
+  <div class="pi-dlg" role="dialog" aria-modal="true" aria-labelledby="pi-t" style="width: min(900px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 22px 24px 24px 24px; box-shadow: 0 30px 80px rgba(11,30,48,.28); font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px">
+        <h2 id="pi-t" style="margin: 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">{{ titulo }}</h2>
+        <span style="font-size: 15px; color: #5F6B78">{{ sub }}</span>
+      </span>
+      <button class="pi-x" aria-label="Cerrar" onClick="{{ cerrar }}" style="flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div role="tablist" aria-label="{{ titulo }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 16px">
+      <sc-for list="{{ opciones }}" as="op" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{ op.sel }}" class="{{ op.cls }}" onClick="{{ op.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border-radius: 10px; font-family: inherit; text-align: left; cursor: pointer">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ op.color }}"></span>{{ op.l }}</span>
+          <span style="font-size: 15px; font-weight: 700">{{ op.n }} de {{ total }} · {{ op.pct }}</span>
+          <span style="font-size: 15px; color: #3B4652">{{ op.d }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="height: 1px; background: #E3E8EF; margin: 18px 0 16px 0"></div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ actual.l }}</h3>
+      <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ actual.bg }}; color: {{ actual.fg }}; font-size: 15px; font-weight: 700">{{ actual.n }}&nbsp;de&nbsp;{{ total }}&nbsp;estudiantes</span>
+    </div>
+    <sc-if value="{{ actual.hay }}" hint-placeholder-val="{{ true }}">
+    <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; columns: 3 200px; column-gap: 24px">
+      <sc-for list="{{ actual.alumnos }}" as="al" hint-placeholder-count="9">
+        <li class="pi-name" style="break-inside: avoid; animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px"><span title="{{ al.n }}" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ al.nc }}</span></li>
+      </sc-for>
+    </ul>
+    </sc-if>
+    <sc-if value="{{ actual.vacio }}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 12px 0 0 0; font-size: 16px; color: #5F6B78">No hay estudiantes en este grupo.</p>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"tipo":{"editor":"enum","options":["paf","textos","activos","monitoreados"],"default":"paf"},"sbW":{"editor":null},"onClose":{"editor":null},"$preview":{"width":1000,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const segundo = this.props.curso === '2A';
+    const corto = (n) => String(n).replace(/^(\S+) (\S)\S*,/, '$1 $2.,');
+    const TODOS = [['Barrantes Rojas, José Luis','No lector',1],['Díaz Morales, Tomás','No lector',1],['Fuentes Molina, Benjamín','No lector',2],['Muñoz Gutiérrez, Joaquín','No lector',1],['Pérez Vera, Agustín','No lector',1],['Rojas Cortés, Valentina','No lector',2],['Soto Henríquez, Matías','No lector',1],['Vargas Saavedra, Emilia','No lector',1],
+      ['Aguilera Sánchez, David','Inicial',2],['Anderson Vargas, Ana','Inicial',2],['Araya Guzmán, María Paz','Inicial',3],['Bravo Gutiérrez, Leonardo','Inicial',3],['Castillo Valenzuela, Martina','Inicial',3],['Contreras Aguilera, Isabella','Inicial',1],['Espinoza Pizarro, Sofía','Inicial',3],['Fernández Alarcón, Lucas','Inicial',2],['Gutiérrez Morales, Antonia','Inicial',3],['Herrera Ramírez, Vicente','Inicial',1],['Jiménez Cárdenas, Florencia','Inicial',2],['López García, Maximiliano','Inicial',4],['Morales Sánchez, Trinidad','Inicial',3],['Núñez Gutiérrez, Gaspar','Inicial',1],['Toro Aravena, Juan Manuel','Inicial',2],
+      ['González Vargas, Isidora','En proceso',5],['Ortiz Figueroa, Renata','Lector primario',6],['Reyes Cárdenas, Cristóbal','En proceso',4],['Silva González, Amanda','Lector primario',7],['Torres Garrido, Felipe','En proceso',4]]
+      .map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '1A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+    const TODOS2 = [["Ibarra Pérez, Vicente", "Inicial", 3], ["Bustos Gallardo, Martín", "En proceso", 4], ["Navarro García, Joaquín", "En proceso", 4], ["Quiroz Parra, Gaspar", "En proceso", 5], ["Tapia Guzmán, Felipe", "En proceso", 4], ["Acevedo Vergara, Tomás", "Lector primario", 5], ["Carrasco Muñoz, Diego", "Lector primario", 5], ["Cortés Aravena, Antonella", "Lector primario", 5], ["Donoso Saavedra, Ignacio", "Lector primario", 5], ["Figueroa Olivares, Matías", "Lector primario", 5], ["Fuentealba Contreras, Josefa", "Lector primario", 5], ["Gallardo Valenzuela, Sebastián", "Lector primario", 5], ["Guzmán Gutiérrez, Alonso", "Lector primario", 5], ["Lagos Guzmán, Trinidad", "Lector primario", 5], ["Maldonado Ramírez, Benjamín", "Lector primario", 5], ["Paredes Castillo, Lucas", "Lector primario", 5], ["Pizarro Carrasco, Amanda", "Lector primario", 5], ["Saavedra Álvarez, Cristóbal", "Lector primario", 5], ["Urrutia Vergara, Sofía", "Lector primario", 5], ["Valdés Cárdenas, Maximiliano", "Lector primario", 5], ["Alarcón Núñez, Javiera", "Comprensivo", 5], ["Cáceres Morales, Florencia", "Comprensivo", 6], ["Escobar Saavedra, Catalina", "Comprensivo", 5], ["Garrido Figueroa, Emilia", "Comprensivo", 5], ["Hidalgo Saavedra, Constanza", "Comprensivo", 6], ["Medina Valenzuela, Agustina", "Comprensivo", 5], ["Olivares Cortés, Maite", "Comprensivo", 5], ["Riquelme Cárdenas, Isidora", "Comprensivo", 6], ["Salinas Olivares, Renata", "Comprensivo", 5], ["Zúñiga Tapia, Antonia", "Comprensivo", 5]].map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '2A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+    const NO_ACTIVOS = segundo ? ['Ibarra Pérez, Vicente', 'Quiroz Parra, Gaspar', 'Lagos Guzmán, Trinidad'] : ['Díaz Morales, Tomás', 'Muñoz Gutiérrez, Joaquín', 'Pérez Vera, Agustín', 'Soto Henríquez, Matías', 'Herrera Ramírez, Vicente'];
+    const MONITOREADOS = segundo ? ["Acevedo Vergara, Tomás", "Alarcón Núñez, Javiera", "Bustos Gallardo, Martín", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Cáceres Morales, Florencia", "Donoso Saavedra, Ignacio", "Escobar Saavedra, Catalina", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Garrido Figueroa, Emilia", "Guzmán Gutiérrez, Alonso", "Hidalgo Saavedra, Constanza", "Ibarra Pérez, Vicente", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Medina Valenzuela, Agustina", "Navarro García, Joaquín", "Olivares Cortés, Maite", "Paredes Castillo, Lucas"] : ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Contreras Aguilera, Isabella', 'Espinoza Pizarro, Sofía', 'Fernández Alarcón, Lucas', 'Barrantes Rojas, José Luis'];
+    const LISTA = segundo ? TODOS2 : TODOS;
+    const NTEX = segundo ? 25 : 2;
+    const RK = { 'No lector': 0, 'Inicial': 1, 'En proceso': 2, 'Lector primario': 3, 'Comprensivo': 4 };
+    const porNivel = LISTA.slice().sort((x, y) => RK[y.nivel] - RK[x.nivel] || y.paso - x.paso || x.n.localeCompare(y.n, 'es'));
+    const TEXTOS = porNivel.slice(0, NTEX).map((e) => e.n);
+    const todos = LISTA.map((e) => e.n).sort((a, b) => a.localeCompare(b, 'es'));
+    const tipo = this.props.tipo || 'paf';
+    const cursoN = segundo ? '2° Básico A' : '1° Básico A';
+    const SI = '#1F9A55', NO = '#C2C9D0';
+    const D = {
+      paf: { t: 'Leen PAF', sub: cursoN + ' · último monitoreo', si: todos.filter((n) => TEXTOS.indexOf(n) < 0), sl: 'Leen PAF', sd: 'Su último resultado fue en palabras de alta frecuencia.', nl: 'Leen textos', nd: 'Pasaron a la lectura de textos.' },
+      textos: { t: 'Leen textos', sub: cursoN + ' · último monitoreo', si: TEXTOS.slice().sort((a, b) => a.localeCompare(b, 'es')), sl: 'Leen textos', sd: 'Leen textos en el último monitoreo.', nl: 'Aún leen PAF', nd: 'Todavía trabajan palabras de alta frecuencia.' },
+      activos: { t: 'Activos en la App', sub: cursoN + ' · en casa, esta semana', si: todos.filter((n) => NO_ACTIVOS.indexOf(n) < 0), sl: 'Ingresaron', sd: 'Usaron la App en casa esta semana.', nl: 'No ingresaron', nd: 'No han usado la App esta semana.' },
+      monitoreados: { t: 'Monitoreo 3', sub: cursoN + ' · en curso', si: todos.filter((n) => MONITOREADOS.indexOf(n) >= 0), sl: 'Ya monitoreados', sd: 'Tienen registrado el Monitoreo 3.', nl: 'Faltan', nd: 'Aún no se les aplica el Monitoreo 3.' }
+    }[tipo];
+    const no = todos.filter((n) => D.si.indexOf(n) < 0);
+    const sel = st.sel || 'si';
+    const wave = st.wave || 0;
+    const anim = wave % 2 ? 'piNameB' : 'piNameA';
+    const total = todos.length;
+    const pct = (k) => Math.round(k / total * 100) + '%';
+    const grupo = sel === 'si' ? D.si : no;
+    const CHECK = '✓', DASH = '–';
+    return {
+      sb: this.props.sbW || '280px',
+      titulo: D.t, sub: D.sub, total,
+      cerrar: () => { if (this.props.onClose) this.props.onClose(); },
+      opciones: [['si', D.sl, D.sd, SI, D.si.length], ['no', D.nl, D.nd, NO, no.length]].map(([k, l, d, color, n]) => ({
+        l, d, color, n, pct: pct(n), sel: sel === k ? 'true' : 'false', cls: sel === k ? 'pi-opt pi-opt-on' : 'pi-opt',
+        pick: () => this.setState({ sel: k, wave: wave + 1 })
+      })),
+      actual: {
+        l: sel === 'si' ? D.sl : D.nl, n: grupo.length,
+        bg: sel === 'si' ? '#E6F3E2' : '#EEF1F4', fg: sel === 'si' ? '#2F6B2E' : '#4B5866',
+        mark: sel === 'si' ? CHECK : DASH, mbg: sel === 'si' ? '#E6F3E2' : '#EEF1F4', mfg: sel === 'si' ? '#1E6A43' : '#5F6B78',
+        hay: grupo.length > 0, vacio: grupo.length === 0,
+        alumnos: grupo.map((n, i) => ({ n, nc: corto(n), anim, delay: (0.05 + i * 0.03).toFixed(2) + 's' }))
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

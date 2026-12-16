@@ -9,7 +9,10 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}</style>
+<style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}@keyframes tbIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.tb-intro{animation:tbIn .55s cubic-bezier(.22,1,.36,1) .72s backwards}
+@media (prefers-reduced-motion:reduce){.tb-intro{animation:none}}
+</style>
 <style>
 body{margin:0}
 @property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -35,7 +38,7 @@ body{margin:0}
 .alf-uitem:focus-visible,.alf-uhead:focus-visible,.alf-chip:focus-visible,.alf-bell:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
 </style>
 </helmet>
-<header style="height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 22px 0 24px; background: #FFFFFF; border-bottom: 1px solid #E3E8EF; font-family: 'Inter', system-ui, sans-serif; flex-wrap: wrap">
+<header class="{{ hdrCls }}" style="height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 22px 0 24px; background: #FFFFFF; border-bottom: 1px solid #E3E8EF; font-family: 'Inter', system-ui, sans-serif; flex-wrap: wrap">
   <sc-if value="{{ offline }}" hint-placeholder-val="{{ true }}">
     <div role="status" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FDECEF; color: #C81E3A; font-size: 15px; font-weight: 700; margin-right: auto">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"></path><path d="M8.5 16.4a5 5 0 0 1 7 0"></path><path d="M5 12.9a10 10 0 0 1 5.2-2.8"></path><path d="M19 12.9a10 10 0 0 0-2.3-1.6"></path><path d="M2 8.8a15 15 0 0 1 4.2-2.7"></path><path d="M22 8.8A15 15 0 0 0 11 5"></path><path d="M12 20h.01"></path></svg>
@@ -43,10 +46,10 @@ body{margin:0}
     </div>
   </sc-if>
   <div style="position: relative">
-    <button class="alf-chip" aria-haspopup="menu" aria-expanded="{{ uExp }}" aria-label="Menú de usuario: María Sepúlveda, Docente" onClick="{{ toggleU }}" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px 0 6px; border: 1px solid #DCE3EA; border-radius: 23px; background: #FFFFFF; cursor: pointer; font-family: inherit">
+    <button class="alf-chip" aria-haspopup="menu" aria-expanded="{{ uExp }}" aria-label="Menú de usuario: María Sepúlveda Contreras, Docente" onClick="{{ toggleU }}" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px 0 6px; border: 1px solid #DCE3EA; border-radius: 23px; background: #FFFFFF; cursor: pointer; font-family: inherit">
       <span style="width: 34px; height: 34px; border-radius: 50%; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800">MS</span>
       <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 14px">
-        <span style="font-size: 15px; font-weight: 700; color: #004676">María Sepúlveda</span>
+        <span style="font-size: 15px; font-weight: 700; color: #004676">María Sepúlveda Contreras</span>
         <span style="font-size: 15px; font-weight: 400; color: #6B7684">Docente</span>
       </span>
       <svg width="12" height="12" viewBox="0 0 12 12" fill="#004676" aria-hidden="true" style="margin-left: 6px"><path d="M2 4h8L6 8.5z"></path></svg>
@@ -57,7 +60,7 @@ body{margin:0}
         <button class="alf-uhead" onClick="{{ closeU }}" aria-label="Cerrar menú de usuario" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
           <span style="width: 44px; height: 44px; border-radius: 50%; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">MS</span>
           <span style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 19px">
-            <span style="font-size: 16px; font-weight: 700; color: #004676">María Sepúlveda</span>
+            <span style="font-size: 16px; font-weight: 700; color: #004676">María Sepúlveda Contreras</span>
             <span style="font-size: 16px; color: #5F6B78">Docente</span>
           </span>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="#004676" aria-hidden="true"><path d="M2 8h8L6 3.5z"></path></svg>
@@ -80,12 +83,13 @@ body{margin:0}
   </button>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"offline":{"editor":"boolean","default":true},"unread":{"editor":"boolean","default":true},"unreadN":{"editor":"int","default":3},"bellOpen":{"editor":null},"onBell":{"editor":null},"onAyuda":{"editor":null},"onSalir":{"editor":null},"$preview":{"width":1160,"height":56}}'>
+<script type="text/x-dc" data-dc-script data-props='{"intro":{"editor":"boolean","default":false},"offline":{"editor":"boolean","default":true},"unread":{"editor":"boolean","default":true},"unreadN":{"editor":"int","default":3},"bellOpen":{"editor":null},"onBell":{"editor":null},"onAyuda":{"editor":null},"onSalir":{"editor":null},"$preview":{"width":1160,"height":56}}'>
 class Component extends DCLogic {
   renderVals() {
     const unread = this.props.unread ?? true;
     const st = this.state || {};
     return {
+      hdrCls: this.props.intro ? 'tb-intro' : '',
       uOpen: !!st.uOpen,
       uExp: st.uOpen ? 'true' : 'false',
       toggleU: () => this.setState({ uOpen: !st.uOpen }),

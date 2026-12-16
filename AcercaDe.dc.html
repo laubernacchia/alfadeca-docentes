@@ -180,7 +180,7 @@ class Component extends DCLogic {
     const k = st.k === undefined ? 1 : 1 - Math.pow(1 - st.k, 3);
     const n = (v) => Math.round(v * k);
     const logos = [
-      { n: 'Fundación Rassmuss', s: 'Impulsa el programa', ini: 'FR', c: '#004676', rad: '50%', ls: '-0.2px', img: '/_blob/8a760ed83a596095c0ded927a5f24c32' },
+      { n: 'Fundación Rassmuss', s: 'Impulsa el programa', ini: 'FR', c: '#004676', rad: '50%', ls: '-0.2px', img: 'assets/8a760ed83a596095c0ded927a5f24c32.png' },
       { n: 'Grupo CAP', s: 'Aliado estratégico', ini: 'C', c: '#00558C', rad: '6px', ls: '0.4px' },
       { n: 'Aguas CAP', s: 'Comunidades · Caldera', ini: 'A', c: '#0A6F9C', rad: '50%', ls: '0' },
       { n: 'CMP', s: 'Compañía Minera del Pacífico', ini: 'M', c: '#A4501A', rad: '6px', ls: '1px' },
@@ -196,10 +196,10 @@ class Component extends DCLogic {
       irRecursos: () => { if (this.props.onRecursos) this.props.onRecursos(); },
       irAyuda: () => { if (this.props.onAyuda) this.props.onAyuda(); },
       tiles: [
-        { src: '/_blob/2d6d60d11a04e8bdb716b2c8d9d2860a', x: '2%', y: '4%', r: '-6deg', d: '0s', h: '150px' },
-        { src: '/_blob/d23b0f1595990b3dc72085039fc1c242', x: '44%', y: '0%', r: '5deg', d: '-1.5s', h: '140px' },
-        { src: '/_blob/b139e1b2c3bb341f37b2536400ab3850', x: '14%', y: '50%', r: '4deg', d: '-3s', h: '140px' },
-        { src: '/_blob/f7e36b431ef9f6fa4ebd71140b61deab', x: '62%', y: '46%', r: '-5deg', d: '-4.2s', h: '150px' }
+        { src: 'assets/2d6d60d11a04e8bdb716b2c8d9d2860a.png', x: '2%', y: '4%', r: '-6deg', d: '0s', h: '150px' },
+        { src: 'assets/d23b0f1595990b3dc72085039fc1c242.png', x: '44%', y: '0%', r: '5deg', d: '-1.5s', h: '140px' },
+        { src: 'assets/b139e1b2c3bb341f37b2536400ab3850.png', x: '14%', y: '50%', r: '4deg', d: '-3s', h: '140px' },
+        { src: 'assets/f7e36b431ef9f6fa4ebd71140b61deab.png', x: '62%', y: '46%', r: '-5deg', d: '-4.2s', h: '150px' }
       ],
       cifras: [
         { v: String(2018), l: 'Año en que comenzó, en cinco salas de Cerro Navia' },

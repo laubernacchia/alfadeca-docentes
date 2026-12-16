@@ -10,6 +10,10 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}.rc-eq>*{height:100%}
+.alf-back{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 6px;margin-left:-6px;border:0;border-radius:14px;background:transparent;color:#004676;font-family:inherit;font-size:14px;line-height:18px;font-weight:700;cursor:pointer;transition:background-color .2s ease}
+.alf-back:hover{background:#EEF2F9}
+.alf-back:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.alf-back-sep{width:1px;height:16px;background:#C9D3DD;margin:0 6px 0 4px}
 </style>
 <style>
 body{margin:0}
@@ -160,7 +164,7 @@ body{margin:0}
         </div>
         <div class="ap-panel" style="margin-top: 24px">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
-          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Planificación del Paso&nbsp;{{ pasoNom }}</strong><span style="max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Elige un día para ver o preparar su clase.</span></span></span>
+          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Planificación del Paso&nbsp;{{ pasoNom }}</strong><span style="max-width: 680px; font-size: 16px; line-height: 20px; color: #5F6B78">Elige un día para ver o preparar su clase.</span></span></span>
           <dc-import name="Boton" label="Planifica tu clase" variant="primary" icon="pencil" onClick="{{ planificarHoy }}" hint-size="200px,46px"></dc-import>
         </div>
         <ol aria-label="Días del paso" style="margin: 14px auto 0 auto; padding: 0; list-style: none; max-width: 760px; display: flex">
@@ -184,7 +188,7 @@ body{margin:0}
         </div>
         <div class="ap-panel" style="margin-top: 16px">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 4px">
-          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Avance del año</strong><span style="max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">¿Tu curso va más adelantado que lo registrado? Actualiza el paso en el que están.</span></span></span>
+          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Avance del año</strong><span style="max-width: 680px; font-size: 16px; line-height: 20px; color: #5F6B78">¿Tu curso va más adelantado que lo registrado? Actualiza el paso en el que están.</span></span></span>
           <dc-import name="Boton" label="Actualizar avance de pasos" variant="primary" icon="pencil" onClick="{{ openUp }}" hint-size="270px,46px"></dc-import>
         </div>
         <dc-import name="PaceTracker" curso="{{ cursoId }}" actual="{{ pasoActual }}" esperado="{{ pasoEsperado }}" embebido="{{ embebido }}" monitoreos="{{ marcas }}" monActual="{{ monActual }}" hint-size="100%,200px"></dc-import>
@@ -194,7 +198,7 @@ body{margin:0}
 
       <section class="ap-rise" style="animation-delay: .18s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-          <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 8.5v7l5.5-3.5z"></path></svg></span>Recursos recomendados</h2>
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15.5l-7-4-7 4V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg></span>Recursos recomendados</h2>
           <button class="ap-lnk" onClick="{{ verRecursos }}" style="font-size: 16px; min-height: 32px; text-decoration: underline; text-underline-offset: 3px">Ver todos los recursos</button>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin-top: 16px" class="rc-eq">
@@ -214,7 +218,7 @@ body{margin:0}
   <sc-if value="{{ isDia }}" hint-placeholder-val="{{ false }}">
     <div style="display: flex; flex-direction: column; gap: 14px">
       <div class="ap-rise">
-          <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0">
+          <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><button class="alf-back" onClick="{{ volver }}" aria-label="Volver"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>Volver</button><span class="alf-back-sep" aria-hidden="true"></span>
             <span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><button class="ap-crumb" onClick="{{ volver }}" style="font-size: 14px">Avance de Pasos</button><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Planificación</span>
           </nav>
         <div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 14px">
@@ -231,7 +235,6 @@ body{margin:0}
           </button>
         </sc-for>
       </div>
-          <dc-import name="Boton" label="Volver a Avance de Pasos" variant="text" icon="arrowLeft" onClick="{{ volver }}" hint-size="260px,46px"></dc-import>
       </div>
       <p class="ap-rise" style="animation-delay: .07s; margin: -4px 0 0 0; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; color: #3B4652"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>{{ dia.fecha }}</p>
 
@@ -361,8 +364,8 @@ body{margin:0}
       <div class="pv-scroll">
         <article class="pv-page" aria-label="Planificación en tamaño carta">
           <div class="pv-head">
-            <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 17cqw; height: auto; display: block">
-            <span style="font-size: 1.7cqw; color: #5F6B78; text-align: right">{{ cursoNombre }} · San Agustín de Atacama<br>Docente: María Sepúlveda</span>
+            <img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="width: 17cqw; height: auto; display: block">
+            <span style="font-size: 1.7cqw; color: #5F6B78; text-align: right">{{ cursoNombre }} · San Agustín de Atacama<br>Docente: María Sepúlveda Contreras</span>
           </div>
           <h1 class="pv-t">Planificación · Paso&nbsp;{{ pasoNom }} · Día&nbsp;{{ dia.n }}</h1>
           <p class="pv-st">{{ dia.fecha }}</p>
@@ -511,7 +514,7 @@ class Component extends DCLogic {
     const view = st.view || 'resumen';
     const dN = st.dia || diaHoy;
     // Páginas reales de los libros 1° 2027: cada Paso tiene 4 clases de 3 páginas (Guía Docente 2027). Una lámina por Paso: filas = clase, columnas = página.
-    const SPR1 = ['/_blob/8d39accf68c1d58430a0d8fcf2502d65', '/_blob/4338e868e979edc285db988a6d317bd7', '/_blob/23f768d2009db198bbb7547c3145c7fc', '/_blob/a732b5cdde8a56e34dd018c83ab6196e', '/_blob/33e5509eadb782da44f834c8d857b256', '/_blob/6f5d3cc1c6d25dcd2d57fad4a3140c11', '/_blob/caf37ac9a3b76cc82ea55949d788de6b', '/_blob/942c7c6184a5eaef70b105a9610b9290', '/_blob/13ef1793633b42cfc5c30f57215a8262', '/_blob/81a4b7e14d659edd20bb8ae1a8d80714', '/_blob/f967041eabdbe568b22a8d77d8c263c6', '/_blob/c228c7efad2f37e92544ea447d8b59e1', '/_blob/24bb3649aeca9430cdcb9e7f701a38c9', '/_blob/a5911d2470bef3fb119270c6b717c37b', '/_blob/86f3016ed5e67d6b524c48d8b4e84aab', '/_blob/38b5d3867f9d596bc1dd28321668e1b1', '/_blob/263bf7bf0a647694fe3e5136e9c9b17c', '/_blob/2b44bd7d971fc07b12f579eb17735512', '/_blob/3dccc9b3c047d68b2fc6d2e3506a6404', '/_blob/b6aac5b94cd79b79a5021a995a9e88d1'];
+    const SPR1 = ['assets/8d39accf68c1d58430a0d8fcf2502d65.jpg', 'assets/4338e868e979edc285db988a6d317bd7.jpg', 'assets/23f768d2009db198bbb7547c3145c7fc.jpg', 'assets/a732b5cdde8a56e34dd018c83ab6196e.jpg', 'assets/33e5509eadb782da44f834c8d857b256.jpg', 'assets/6f5d3cc1c6d25dcd2d57fad4a3140c11.jpg', 'assets/caf37ac9a3b76cc82ea55949d788de6b.jpg', 'assets/942c7c6184a5eaef70b105a9610b9290.jpg', 'assets/13ef1793633b42cfc5c30f57215a8262.jpg', 'assets/81a4b7e14d659edd20bb8ae1a8d80714.jpg', 'assets/f967041eabdbe568b22a8d77d8c263c6.jpg', 'assets/c228c7efad2f37e92544ea447d8b59e1.jpg', 'assets/24bb3649aeca9430cdcb9e7f701a38c9.jpg', 'assets/a5911d2470bef3fb119270c6b717c37b.jpg', 'assets/86f3016ed5e67d6b524c48d8b4e84aab.jpg', 'assets/38b5d3867f9d596bc1dd28321668e1b1.jpg', 'assets/263bf7bf0a647694fe3e5136e9c9b17c.jpg', 'assets/2b44bd7d971fc07b12f579eb17735512.jpg', 'assets/3dccc9b3c047d68b2fc6d2e3506a6404.jpg', 'assets/b6aac5b94cd79b79a5021a995a9e88d1.jpg'];
     const INI_A = { 1: 21, 2: 35, 3: 49, 4: 63, 5: 77 };
     const pIni = segundo ? 0 : (pasoActual <= 5 ? INI_A[pasoActual] : 1 + 14 * ((pasoActual - 1) % 5));
     const pagsDia = segundo
@@ -547,9 +550,9 @@ class Component extends DCLogic {
     };
     const openDia = (n) => { this.setState({ view: 'dia', dia: n, editDia: null, wave: wave + 1 }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} };
     const recursos = [
-      { t: 'Gimnasia de dedos', d: 'Ejercicios simples, prácticos y entretenidos para preparar las manos de los estudiantes.', img: '/_blob/176fe6419de2ab1261a818b64fa8dd22', dur: 130 },
-      { t: 'Toma correcta del lápiz', d: 'Orientaciones prácticas para enseñar y reforzar el correcto agarre del lápiz.', img: '/_blob/c24fb1091ae91f5fa80d2694b17236b8', dur: 110 },
-      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', img: '/_blob/6bf1aaf446859dd96252359957c74480', dur: 165 }
+      { t: 'Gimnasia de dedos', d: 'Ejercicios simples, prácticos y entretenidos para preparar las manos de los estudiantes.', img: 'assets/176fe6419de2ab1261a818b64fa8dd22.png', dur: 130 },
+      { t: 'Toma correcta del lápiz', d: 'Orientaciones prácticas para enseñar y reforzar el correcto agarre del lápiz.', img: 'assets/c24fb1091ae91f5fa80d2694b17236b8.png', dur: 110 },
+      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', img: 'assets/6bf1aaf446859dd96252359957c74480.png', dur: 165 }
     ];
     const v = st.video != null ? recursos[st.video] : null;
     const zoom = st.zoomLvl || 1;

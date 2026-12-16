@@ -98,7 +98,7 @@ body{margin:0}
   <section class="rc-rise" style="animation-delay: .12s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 18px 14px 18px 14px; box-sizing: border-box">
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 14px 0">
       <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-        <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path></svg></span>{{ titulo }} <span style="font-size: 15px; font-weight: 400; color: #5F6B78">({{ count }})</span></h2>
+        <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15.5l-7-4-7 4V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg></span>{{ titulo }} <span style="font-size: 15px; font-weight: 400; color: #5F6B78">({{ count }})</span></h2>
       </div>
       <div role="group" aria-label="Filtrar por formato" class="alf-seg">
         <sc-for list="{{ formatos }}" as="f" hint-placeholder-count="3">
@@ -168,14 +168,14 @@ class Component extends DCLogic {
     const tagStyle = (l) => ({ l, bg: TAGC[l][0], fg: TAGC[l][1] });
     // pub: fecha de publicación (lo nuevo primero). rec: fecha de la recomendación de la mentora.
     const recursos = [
-      { t: 'Contando sílabas', d: 'Una rutina paso a paso que integra todos los sentidos.', cats: [RU, FA], tipo: 'video', img: '/_blob/f5880dc3d9983ec8eb5a6e677b8b3d7a', poster: '/_blob/7f708d4bd35005c99764c87b27696d07', dur: 150, pub: '2026-11-18', rec: '2026-11-20' },
-      { t: 'Sigue la pista', d: 'Estrategias para monitorear y registrar el progreso en el aula.', cats: [RU, BP], tipo: 'video', img: '/_blob/2f9997e3a2a4a3cf66babd7398a5778b', dur: 180, pub: '2026-09-02' },
-      { t: 'Los dictados', d: 'Actividades prácticas para desarrollar la conciencia fonológica.', cats: [RU, BP], tipo: 'video', img: '/_blob/25fa6abefbd6ddc220d7832f021a2448', dur: 210, pub: '2026-08-14', rec: '2026-10-08' },
-      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', cats: [RU, BP], tipo: 'video', img: '/_blob/6bf1aaf446859dd96252359957c74480', dur: 165, pub: '2026-10-21' },
-      { t: 'Sala de clases', d: 'Cómo organizar la sala para trabajar las rutinas de Alfadeca.', cats: [FA], tipo: 'video', img: '/_blob/dc104af90dbe87c06d2accb86a4d4678', dur: 120, pub: '2026-06-30' },
-      { t: 'Leyendo las palabras de alta frecuencia', d: 'Rutina para practicar la lectura de palabras de alta frecuencia.', cats: [RU], tipo: 'video', img: '/_blob/8e8165f6ecba630bdb51d343f5fe8d47', dur: 200, pub: '2026-07-22' },
-      { t: 'Jugar y reenfocar', d: 'Pausas activas para recuperar la atención del curso.', cats: [BP], tipo: 'video', img: '/_blob/78761bb1849e0253032a12f5d4dc37c4', dur: 140, pub: '2026-05-12' },
-      { t: 'Presentación de una letra', d: 'Pasos para presentar una letra nueva con el libro del paso.', cats: [RU, LI], tipo: 'video', img: '/_blob/6d935d17bcd01333fc36ae56b32ae7b2', dur: 190, pub: '2026-11-25', rec: '2026-11-25' },
+      { t: 'Contando sílabas', d: 'Una rutina paso a paso que integra todos los sentidos.', cats: [RU, FA], tipo: 'video', img: 'assets/f5880dc3d9983ec8eb5a6e677b8b3d7a.png', poster: 'assets/7f708d4bd35005c99764c87b27696d07.png', dur: 150, pub: '2026-11-18', rec: '2026-11-20' },
+      { t: 'Sigue la pista', d: 'Estrategias para monitorear y registrar el progreso en el aula.', cats: [RU, BP], tipo: 'video', img: 'assets/2f9997e3a2a4a3cf66babd7398a5778b.png', dur: 180, pub: '2026-09-02' },
+      { t: 'Los dictados', d: 'Actividades prácticas para desarrollar la conciencia fonológica.', cats: [RU, BP], tipo: 'video', img: 'assets/25fa6abefbd6ddc220d7832f021a2448.png', dur: 210, pub: '2026-08-14', rec: '2026-10-08' },
+      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', cats: [RU, BP], tipo: 'video', img: 'assets/6bf1aaf446859dd96252359957c74480.png', dur: 165, pub: '2026-10-21' },
+      { t: 'Sala de clases', d: 'Cómo organizar la sala para trabajar las rutinas de Alfadeca.', cats: [FA], tipo: 'video', img: 'assets/dc104af90dbe87c06d2accb86a4d4678.png', dur: 120, pub: '2026-06-30' },
+      { t: 'Leyendo las palabras de alta frecuencia', d: 'Rutina para practicar la lectura de palabras de alta frecuencia.', cats: [RU], tipo: 'video', img: 'assets/8e8165f6ecba630bdb51d343f5fe8d47.png', dur: 200, pub: '2026-07-22' },
+      { t: 'Jugar y reenfocar', d: 'Pausas activas para recuperar la atención del curso.', cats: [BP], tipo: 'video', img: 'assets/78761bb1849e0253032a12f5d4dc37c4.png', dur: 140, pub: '2026-05-12' },
+      { t: 'Presentación de una letra', d: 'Pasos para presentar una letra nueva con el libro del paso.', cats: [RU, LI], tipo: 'video', img: 'assets/6d935d17bcd01333fc36ae56b32ae7b2.png', dur: 190, pub: '2026-11-25', rec: '2026-11-25' },
       { t: 'Guía de uso del Libro A', d: 'Orientaciones para trabajar los pasos del Libro A en clase y en casa.', cats: [LI, FA], tipo: 'pdf', pags: 12, pub: '2026-11-28' },
       { t: 'Pauta de rutinas diarias', d: 'Resumen imprimible de las rutinas de lectoescritura de cada día.', cats: [RU], tipo: 'pdf', pags: 4, pub: '2026-10-05' }
     ];
@@ -234,7 +234,7 @@ class Component extends DCLogic {
         delay: (0.05 + i * 0.05).toFixed(2) + 's',
         open: () => this.setState(r.tipo === 'video' ? { video: recursos.indexOf(r) } : { pdf: recursos.indexOf(r) })
       })),
-      emptyImg: searching || tabKey !== 'rec' ? '/_blob/4d5c7ef173229bdb594d245bc6dfa482' : '/_blob/e9513d673627c6f861210f0705286538',
+      emptyImg: searching || tabKey !== 'rec' ? 'assets/4d5c7ef173229bdb594d245bc6dfa482.png' : 'assets/e9513d673627c6f861210f0705286538.png',
       emptyT: searching ? '¡No encontramos resultados!' : (tabKey === 'rec' ? 'No recibiste recomendaciones' : 'Aún no hay recursos aquí'),
       emptyD: searching ? 'No encontramos recursos que coincidan con tu búsqueda. Prueba con otra palabra o explora todos los recursos disponibles.'
         : (tabKey === 'rec' ? 'Tu mentora todavía no te ha recomendado recursos. Mientras tanto, puedes explorar todos los recursos y descubrir nuevas ideas para tus clases.' : 'Pronto encontrarás recursos en esta categoría. Mientras tanto, explora todos los recursos disponibles.'),

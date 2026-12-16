@@ -10,8 +10,16 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Dancing+Script:wght@600;700&amp;display=swap">
 <style>body,button,input,select,textarea,optgroup,option,svg text{font-family:'Inter',system-ui,sans-serif}.rc-eq>*{height:100%}
+@keyframes alfInUp{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes alfInFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes alfWave2{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}30%{transform:rotate(-8deg)}45%{transform:rotate(14deg)}60%{transform:rotate(-4deg)}75%{transform:rotate(8deg)}}
+.alf-in-hero{animation:alfInUp .7s cubic-bezier(.22,1,.36,1) .95s backwards}
+.alf-in-hero .alf-wave{animation:alfWave2 1.1s ease-in-out 1.3s 2}
+.alf-in-qa{animation:alfInUp .6s cubic-bezier(.22,1,.36,1) backwards}
+.alf-in-rest{animation:alfInFade .8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:2.05s!important}
+@media (prefers-reduced-motion:reduce){.alf-in-hero,.alf-in-qa,.alf-in-rest,.alf-in-hero .alf-wave{animation:none!important}}
 </style>
-<style>@font-face{font-family:'Sassoon Infant Line';src:url('/_blob/5b10a31138ad1baab223da7ed847ab44') format('truetype');font-weight:400;font-style:normal;font-display:swap}</style>
+<style>@font-face{font-family:'Sassoon Infant Line';src:url('assets/5b10a31138ad1baab223da7ed847ab44.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}</style>
 <style>
 body{margin:0;background:#EEF2F9}
 a{color:#004676}
@@ -81,6 +89,9 @@ a{color:#004676}
 @keyframes alfMascot{0%{opacity:0;transform:translateY(14px) rotate(-6deg)}60%{opacity:1;transform:translateY(-3px) rotate(2deg)}100%{opacity:1;transform:none}}
 .alf-mascot{animation:alfMascot .9s cubic-bezier(.22,1,.36,1) .35s backwards}
 @media (max-width:720px){.alf-mascot{display:none}}
+.alf-qa-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1180px){.alf-qa-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.alf-qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .alf-qa{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background-color .25s ease,border-color .25s ease}
 .alf-qa:hover,.alf-qa:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);background:#FFFFFF !important;border-color:#DCE3EA !important}
 @property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -373,19 +384,19 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
 <div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #E4ECF5; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
   <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
   <div style="flex: 0 0 {{ sbW }}; width: {{ sbW }}; max-width: 100%; position: sticky; top: 0; height: 100vh; align-self: flex-start; z-index: 5; overflow: hidden; display: flex; flex-direction: column; background: {{ sbBg }}; border-right: 1px solid {{ sbBd }}; transition: flex-basis .55s cubic-bezier(.32,.72,0,1), width .55s cubic-bezier(.32,.72,0,1)">
-    <dc-import name="Sidebar" azul="{{ menuAzul }}" onAzul="{{ setMenuAzul }}" active="{{ navActive }}" sub="{{ navSub }}" collapsed="{{ collapsed }}" onToggle="{{ toggleSb }}" onNavigate="{{ navigate }}" hint-size="280px,900px"></dc-import>
+    <dc-import name="Sidebar" intro="{{ introOn }}" azul="{{ menuAzul }}" onAzul="{{ setMenuAzul }}" active="{{ navActive }}" sub="{{ navSub }}" collapsed="{{ collapsed }}" onToggle="{{ toggleSb }}" onNavigate="{{ navigate }}" hint-size="280px,900px"></dc-import>
   </div>
   </sc-if>
   <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
     <div style="position: relative; z-index: 20">
-      <dc-import name="Topbar" offline="{{ true }}" unread="{{ unread }}" unreadN="{{ unreadN }}" bellOpen="{{ drawerNotif }}" onBell="{{ openNotif }}" onAyuda="{{ goAyuda }}" onSalir="{{ askSalir }}" hint-size="100%,56px"></dc-import>
+      <dc-import name="Topbar" intro="{{ introOn }}" offline="{{ true }}" unread="{{ unread }}" unreadN="{{ unreadN }}" bellOpen="{{ drawerNotif }}" onBell="{{ openNotif }}" onAyuda="{{ goAyuda }}" onSalir="{{ askSalir }}" hint-size="100%,56px"></dc-import>
     </div>
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <header class="alf-mhead">
         <button class="alf-mbtn" onClick="{{ openMob }}" aria-label="Abrir menú" aria-expanded="{{ mobMenuAria }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-        <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="height: 26px; width: auto; display: block; filter: brightness(0) invert(1)">
+        <img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="height: 26px; width: auto; display: block; filter: brightness(0) invert(1)">
         <span style="flex: 1 1 auto"></span>
         <button class="alf-mbtn" onClick="{{ openNotif }}" aria-label="{{ bellAria }}" style="position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #E0455F; color: #FFFFFF; font-size: 15px; font-weight: 800; line-height: 20px; text-align: center">{{ unreadN }}</span></sc-if></button>
       </header>
@@ -416,36 +427,36 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
         <dc-import name="Ayuda" onBack="{{ goInicio }}" hint-size="100%,1100px"></dc-import>
       </sc-if>
       <sc-if value="{{ isApoyo }}" hint-placeholder-val="{{ false }}">
-        <dc-import name="EstudiantesApoyo" onBack="{{ goInicio }}" onMonitoreo="{{ goSetupFromHome }}" onToast="{{ toastFn }}" hint-size="100%,700px"></dc-import>
+        <dc-import name="EstudiantesApoyo" sbW="{{ sbW }}" onBack="{{ goInicio }}" onMonitoreo="{{ goSetupFromHome }}" onToast="{{ toastFn }}" hint-size="100%,700px"></dc-import>
       </sc-if>
       <sc-if value="{{ isCurso }}" hint-placeholder-val="{{ false }}">
-        <dc-import name="EstudiantesApoyo" filtro="{{ filtroLista }}" curso="{{ cursoSel }}" onCurso="{{ setCursoSel }}" onBack="{{ goInicio }}" onMonitoreo="{{ goSetupFromHome }}" onToast="{{ toastFn }}" hint-size="100%,1400px"></dc-import>
+        <dc-import name="EstudiantesApoyo" sbW="{{ sbW }}" filtro="{{ filtroLista }}" curso="{{ cursoSel }}" onCurso="{{ setCursoSel }}" onBack="{{ goInicio }}" onMonitoreo="{{ goSetupFromHome }}" onToast="{{ toastFn }}" hint-size="100%,1400px"></dc-import>
       </sc-if>
       <sc-if value="{{ isFlow }}" hint-placeholder-val="{{ false }}">
         <dc-import name="Stepper" step="{{ step }}" checks="{{ checks }}" labels="{{ stepLabels }}" hint-size="100%,64px"></dc-import>
       </sc-if>
 
       <sc-if value="{{ isInicio }}" hint-placeholder-val="{{ true }}">
-        <section class="alf-rise" style="position: relative; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+        <section class="{{ heroCls }}" style="position: relative; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
           <p style="margin: 0; font-size: 16px; line-height: 20px; color: #5F6B78">Miércoles, 20 May, 2026</p>
           <h1 style="margin: 4px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676"><span class="alf-wave" aria-hidden="true">👋</span> Hola, María. ¿Qué deseas hacer hoy?</h1>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 24px">
+          <div class="alf-qa-grid" style="margin-top: 24px">
             <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
-              <button class="{{ q.cls }}" onClick="{{ q.go }}" aria-disabled="{{ q.dis }}" aria-label="{{ q.aria }}" style="animation-delay: {{ q.delay }}; position: relative; display: flex; align-items: flex-start; gap: 14px; box-sizing: border-box; padding: 14px 16px; border: 1px solid {{ q.bd }}; border-radius: 16px; background: {{ q.cardBg }}; font-family: inherit; text-align: left; cursor: {{ q.cursor }}">
-                <span aria-hidden="true" style="flex: 0 0 auto; width: 52px; height: 52px; border-radius: 12px; background: {{ q.bg }}; display: flex; align-items: center; justify-content: center">
+              <button class="{{ q.cls }}" onClick="{{ q.go }}" aria-disabled="{{ q.dis }}" aria-label="{{ q.aria }}" style="animation-delay: {{ q.delay }}; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 168px; box-sizing: border-box; padding: 16px 16px 18px 16px; border: 1px solid {{ q.bd }}; border-radius: 16px; background: {{ q.cardBg }}; font-family: inherit; text-align: left; cursor: {{ q.cursor }}">
+                <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; background: {{ q.bg }}; display: flex; align-items: center; justify-content: center">
                   <span style="font-size: 26px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; filter: {{ q.emoFilter }}">{{ q.emoji }}</span>
                 </span>
-                <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
                   <sc-if value="{{ q.soon }}" hint-placeholder-val="{{ false }}"><span class="alf-soon-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Próximamente</span></sc-if>
                   <span style="font-size: 20px; line-height: 26px; font-weight: 700; color: {{ q.tFg }}">{{ q.t }}</span>
-                  <span style="font-size: 15px; line-height: 20px; color: {{ q.dFg }}">{{ q.d }}</span>
+                  <span style="min-height: 40px; font-size: 15px; line-height: 20px; color: {{ q.dFg }}">{{ q.d }}</span>
                 </span>
               </button>
             </sc-for>
           </div>
         </section>
 
-        <section class="alf-rise" style="animation-delay: .1s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+        <section class="{{ restCls }}" style="animation-delay: .1s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
             <div class="mc-head">
               <span class="alf-h2ico" aria-hidden="true" style="background: #EEEAF8; color: #5B3FA0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19.5a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M21 19.5a6 6 0 0 0-3.5-5.4"></path></svg></span>
@@ -491,7 +502,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
                   </button>
                   </div>
                   <section class="epm" aria-label="Monitoreo">
-                    <div class="epm-top"><span class="epm-head"><span class="epm-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span><span class="epm-tit">Monitoreo&nbsp;{{ c.mon }}&nbsp;de&nbsp;{{ c.monTot }}</span><span class="epm-chip" style="background: {{ c.monChipBg }}; color: {{ c.monChipFg }}">{{ c.monEstadoTxt }}</span></span><button class="alf-cta" onClick="{{ c.monGo }}" aria-label="{{ c.ariaMon }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg>{{ c.monCta }}</button></div>
+                    <div class="epm-top"><span class="epm-head"><span class="epm-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg></span><span class="epm-tit">Monitoreo&nbsp;{{ c.mon }}&nbsp;de&nbsp;{{ c.monTot }}</span><span class="epm-chip" style="background: {{ c.monChipBg }}; color: {{ c.monChipFg }}">{{ c.monEstadoTxt }}</span></span><button class="alf-cta" onClick="{{ c.monGo }}" aria-label="{{ c.ariaMon }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg>{{ c.monCta }}</button></div>
                     <div class="epm-grid">
                       <div class="epm-col">
                         <span class="epm-kpi"><strong>{{ c.monHechos }}</strong><span class="epm-kpi-de">de&nbsp;{{ c.n }}</span><span class="epm-kpi-u">estudiantes ya monitoreados</span></span>
@@ -516,7 +527,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
           </sc-for>
         </section>
 
-        <section class="alf-rise" style="animation-delay: .18s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+        <section class="{{ restCls }}" style="animation-delay: .18s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
             <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span class="alf-h2ico" aria-hidden="true" style="background: #FDEEE3; color: #A1461F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.2 7.5 21l4.5-2.5 4.5 2.5-1.5-7.8"></path></svg></span>Mi desarrollo profesional</h2>
             <button class="alf-cta" onClick="{{ goPerfil }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Explorar mi desarrollo</button>
@@ -550,7 +561,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
             <div class="dv-side">
               <button class="alf-card alf-card-btn dv-prac" onClick="{{ prac.go }}" aria-label="{{ prac.aria }}">
                 <span style="display: flex; flex-direction: column; gap: 6px">
-                  <span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"></circle><path d="M8.6 13.4 7.5 21l4.5-2.6 4.5 2.6-1.1-7.6"></path></svg></span><span style="font-size: 20px; line-height: 26px; font-weight: 800; color: #1F2A37">Prácticas Súper Profe</span></span>
+                  <span style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.2 7.5 21l4.5-2.5 4.5 2.5-1.5-7.8"></path></svg></span><span style="font-size: 20px; line-height: 26px; font-weight: 800; color: #1F2A37">Prácticas Súper Profe</span></span>
                   <span style="align-self: flex-start; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 700">Prácticas clave · 1 a 10</span>
                 </span>
                 <dc-import name="DonutResumen" items="{{ prac.leyenda }}" hint-size="100%,124px"></dc-import>
@@ -560,9 +571,9 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
           </div>
         </section>
 
-        <section class="alf-rise" style="animation-delay: .26s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
+        <section class="{{ restCls }}" style="animation-delay: .26s; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CFD9E4; border-radius: 16px; padding: 22px 22px 22px 22px">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span class="alf-h2ico" aria-hidden="true" style="background: #FCF6D2; color: #8A6D00"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M10 8.5v7l5.5-3.5z"></path></svg></span>Recursos recomendados</h2>
+            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span class="alf-h2ico" aria-hidden="true" style="background: #FCF6D2; color: #8A6D00"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15.5l-7-4-7 4V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg></span>Recursos recomendados</h2>
             <button class="alf-cta" onClick="{{ goRecursos }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Ver todos los recursos</button>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin-top: 14px" class="rc-eq">
@@ -710,7 +721,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
             <p class="alf-rise" style="animation-delay: .8s; margin: 8px 0 0 0; font-size: 15px; color: #3B4652">{{ alumno.n }}&nbsp;· Camino lector: <strong style="font-weight: 700; color: #004676">{{ nivelFinal }}</strong></p>
           </sc-if>
           <div class="alf-cel-img" style="width: 100%; display: flex; justify-content: center; margin-top: 18px">
-            <img class="alf-cel-float" src="/_blob/af65ad2bea30cf36f5c73fccf866d4f0" alt="Lápices, cuaderno y libro celebrando con confeti" style="width: 100%; max-width: 560px; height: auto; display: block">
+            <img class="alf-cel-float" src="assets/af65ad2bea30cf36f5c73fccf866d4f0.png" alt="Lápices, cuaderno y libro celebrando con confeti" style="width: 100%; max-width: 560px; height: auto; display: block">
           </div>
           <div style="width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 22px">
             <dc-import name="Boton" label="Finalizar e ir al inicio" variant="outline" icon="home" onClick="{{ irInicio }}" hint-size="196px,46px"></dc-import>
@@ -844,7 +855,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
         </sc-if>
         <sc-if value="{{ noNotifs }}" hint-placeholder-val="{{ false }}">
           <div class="alf-rise" style="margin-top: 80px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: #5F6B78">
-            <img src="/_blob/f7e36b431ef9f6fa4ebd71140b61deab" alt="" aria-hidden="true" style="height: 120px; width: auto">
+            <img src="assets/f7e36b431ef9f6fa4ebd71140b61deab.png" alt="" aria-hidden="true" style="height: 120px; width: auto">
             <span style="font-size: 20px; font-weight: 600; color: #1F2A37">No tienes notificaciones</span>
             <span style="font-size: 16px">Te avisaremos cuando haya novedades.</span>
           </div>
@@ -1100,7 +1111,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
 <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ false }}">
   <div class="alf-bye" role="dialog" aria-modal="true" aria-label="Sesión cerrada" style="position: fixed; inset: 0; z-index: 90; background: #EEF2F9; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'Inter', system-ui, sans-serif">
     <div class="alf-rise" style="animation-delay: .15s; width: 420px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 20px 60px rgba(11,58,91,.12)">
-      <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 260px; height: auto; display: block">
+      <img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="width: 260px; height: auto; display: block">
       <h2 style="margin: 18px 0 0 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">Cerraste tu sesión</h2>
       <p style="margin: 6px 0 22px 0; font-size: 16px; line-height: 21px; color: #5F6B78">Tus cambios quedaron guardados. ¡Hasta pronto, María!</p>
       <dc-import name="Boton" label="Volver a ingresar" variant="primary" icon="enter" onClick="{{ reingresar }}" hint-size="200px,46px"></dc-import>
@@ -1127,6 +1138,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
     <span>{{ toast }}</span>
   </div>
 </sc-if>
+<sc-if value="{{ hasPi }}" hint-placeholder-val="{{ false }}"><dc-import name="PopupIndicador" curso="{{ piCurso }}" tipo="{{ piTipo }}" sbW="{{ sbW }}" onClose="{{ cerrarPi }}" hint-size="100%,100%"></dc-import></sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
@@ -1138,11 +1150,12 @@ class Component extends DCLogic {
     if (el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, cur.offsetLeft - el.clientWidth / 2 + cur.offsetWidth / 2);
   }
   componentDidMount() {
+    if (this.props.sinLogin) this.setState({ intro: true });
     setTimeout(() => this._ptScroll(), 60);
     this._onR = () => { const w = window.innerWidth; if (!this.state || this.state.vw !== w) this.setState({ vw: w }); };
     window.addEventListener('resize', this._onR); this._onR();
   }
-  componentDidUpdate() { this._ptScroll(); }
+  componentDidUpdate() { this._ptScroll(); if (this.state && this.state.intro && this.state.screen && this.state.screen !== 'inicio') this.setState({ intro: false }); }
   componentWillUnmount() {
     if (this._onR) window.removeEventListener('resize', this._onR);
     clearTimeout(this._toastT); clearTimeout(this._dT); clearTimeout(this._eT); clearTimeout(this._nT); clearTimeout(this._sT); clearInterval(this._crI);
@@ -1162,6 +1175,7 @@ class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
     const screen = st.screen || 'inicio';
+    const introOn = !!st.intro && screen === 'inicio';
     const vw = st.vw || (typeof window !== 'undefined' && window.innerWidth) || 1440;
     const tier = vw < 768 ? 'mobile' : vw < 1024 ? 'tablet' : 'desktop';
     const colEff = tier === 'tablet' ? !st.tabExpand : !!st.collapsed;
@@ -1239,14 +1253,14 @@ class Component extends DCLogic {
     const CF = ['Segmentación', 'Sílaba inicial', 'Sílaba final', 'Manipulación silábica', 'Eliminar la primera sílaba', 'Sustituir la primera sílaba', 'Síntesis'];
     const esMarzo = setup.periodo === 'Marzo';
     const alumnos = [
-      { n: 'Anderson, Ana', fecha: '28 Abr, 2026', paf: [[1, 9], [2, 6]], letras: 8, voc: 5, fMarzo: '6 Mar, 2026' },
-      { n: 'Barrantes, José Luis', fecha: '27 Abr, 2026', paf: [[1, 4]], letras: 5, voc: 4, fMarzo: '5 Mar, 2026' },
-      { n: 'Castillo, Martina', fecha: '28 Abr, 2026', paf: [[1, 10], [2, 9], [3, 7]], letras: 9, voc: 5, fMarzo: '9 Mar, 2026' },
-      { n: 'Díaz, Tomás', fecha: '29 Abr, 2026', paf: [[1, 3]], letras: 4, voc: 3, fMarzo: '10 Mar, 2026' },
-      { n: 'Espinoza, Sofía', fecha: '28 Abr, 2026', paf: [[1, 9], [2, 8], [3, 6]], letras: 9, voc: 5, fMarzo: '6 Mar, 2026' },
-      { n: 'Fuentes, Benjamín', fecha: '27 Abr, 2026', paf: [[1, 8], [2, 5]], letras: 7, voc: 5, fMarzo: '12 Mar, 2026' },
-      { n: 'González, Isidora', fecha: '30 Abr, 2026', paf: [[1, 10], [2, 9], [3, 8], [4, 9], [5, 7]], letras: 9, voc: 5, fMarzo: '11 Mar, 2026' },
-      { n: 'Muñoz, Joaquín', fecha: '29 Abr, 2026', paf: [[1, 2]], letras: 3, voc: 2, fMarzo: '13 Mar, 2026' }
+      { n: 'Anderson Vargas, Ana', fecha: '28 Abr, 2026', paf: [[1, 9], [2, 6]], letras: 8, voc: 5, fMarzo: '6 Mar, 2026' },
+      { n: 'Barrantes Rojas, José Luis', fecha: '27 Abr, 2026', paf: [[1, 4]], letras: 5, voc: 4, fMarzo: '5 Mar, 2026' },
+      { n: 'Castillo Valenzuela, Martina', fecha: '28 Abr, 2026', paf: [[1, 10], [2, 9], [3, 7]], letras: 9, voc: 5, fMarzo: '9 Mar, 2026' },
+      { n: 'Díaz Morales, Tomás', fecha: '29 Abr, 2026', paf: [[1, 3]], letras: 4, voc: 3, fMarzo: '10 Mar, 2026' },
+      { n: 'Espinoza Pizarro, Sofía', fecha: '28 Abr, 2026', paf: [[1, 9], [2, 8], [3, 6]], letras: 9, voc: 5, fMarzo: '6 Mar, 2026' },
+      { n: 'Fuentes Molina, Benjamín', fecha: '27 Abr, 2026', paf: [[1, 8], [2, 5]], letras: 7, voc: 5, fMarzo: '12 Mar, 2026' },
+      { n: 'González Vargas, Isidora', fecha: '30 Abr, 2026', paf: [[1, 10], [2, 9], [3, 8], [4, 9], [5, 7]], letras: 9, voc: 5, fMarzo: '11 Mar, 2026' },
+      { n: 'Muñoz Gutiérrez, Joaquín', fecha: '29 Abr, 2026', paf: [[1, 2]], letras: 3, voc: 2, fMarzo: '13 Mar, 2026' }
     ];
     const maxAprobado = (lst) => { let m = 0; lst.forEach(([p, ok]) => { if (ok >= 8 && p === m + 1) m = p; }); return m; };
     const nivelDe = (letrasOk, fonemasOk) => fonemasOk ? 'En proceso' : letrasOk ? 'Inicial' : 'No lector';
@@ -1375,15 +1389,15 @@ class Component extends DCLogic {
 
     const drawer = st.drawer || null;
     const actividadesBase = [
-      { t: 'Gimnasia de dedos', d: 'Ejercicios simples, prácticos y entretenidos para preparar las manos de los estudiantes.', img: '/_blob/176fe6419de2ab1261a818b64fa8dd22', dur: 130 },
-      { t: 'Toma correcta del lápiz', d: 'Orientaciones prácticas para enseñar y reforzar el correcto agarre del lápiz.', img: '/_blob/c24fb1091ae91f5fa80d2694b17236b8', dur: 110 },
-      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', img: '/_blob/6bf1aaf446859dd96252359957c74480', dur: 165 }
+      { t: 'Gimnasia de dedos', d: 'Ejercicios simples, prácticos y entretenidos para preparar las manos de los estudiantes.', img: 'assets/176fe6419de2ab1261a818b64fa8dd22.png', dur: 130 },
+      { t: 'Toma correcta del lápiz', d: 'Orientaciones prácticas para enseñar y reforzar el correcto agarre del lápiz.', img: 'assets/c24fb1091ae91f5fa80d2694b17236b8.png', dur: 110 },
+      { t: 'Modelado de lectura', d: 'Cómo modelar la lectura de manera efectiva en el aula.', img: 'assets/6bf1aaf446859dd96252359957c74480.png', dur: 165 }
     ];
     const notifList = st.notifs || [
       { id: 1, tag: 'Sistema', t: 'Monitoreo 3 en curso', d: 'Te faltan 19 estudiantes por monitorear en el Monitoreo 3 (Pasos 3 a 5) de 1° Básico A.', time: 'Hace 1 hora', read: false, act: 'monitoreo', cta: 'Continuar monitoreo' },
-      { id: 6, tag: 'Personal', t: 'Próximo acompañamiento', d: 'Leandro Ávila te acompañará en clase el jueves 28 May, 2026 a las 10:00.', time: 'Hace 3 horas', read: false, act: 'visita', cta: 'Ver detalle del acompañamiento' },
+      { id: 6, tag: 'Personal', t: 'Próximo acompañamiento', d: 'Leandro Ávila Rojas te acompañará en clase el jueves 28 May, 2026 a las 10:00.', time: 'Hace 3 horas', read: false, act: 'visita', cta: 'Ver detalle del acompañamiento' },
       { id: 7, tag: 'Sistema', t: 'Registra la clase de hoy', d: 'El Día 3 del Paso 3 aún no está registrado.', time: 'Hoy a las 08:00', read: false, act: 'avance', cta: 'Registrar clase' },
-      { id: 3, tag: 'Personal', t: 'Recibiste feedback de un acompañamiento', d: 'Leandro Ávila envió feedback del acompañamiento del 14 May, 2026.', time: '14 May, 2026 · 17:10', read: true, act: 'feedback', cta: 'Ver feedback' },
+      { id: 3, tag: 'Personal', t: 'Recibiste feedback de un acompañamiento', d: 'Leandro Ávila Rojas envió feedback del acompañamiento del 14 May, 2026.', time: '14 May, 2026 · 17:10', read: true, act: 'feedback', cta: 'Ver feedback' },
       { id: 2, tag: 'Sistema', t: 'Clase registrada', d: 'Registraste el Día 2 del Paso 3 con 1° Básico A.', time: 'Ayer a las 16:35', read: true },
       { id: 4, tag: 'Personal', t: 'Follow-up', d: 'Tu mentor te pide revisar los comentarios del último acompañamiento.', time: '8 May, 2026 · 14:22', read: true, act: 'feedback', cta: 'Revisar comentarios' }
     ];
@@ -1685,6 +1699,7 @@ class Component extends DCLogic {
         this.showToast((nombres[id] || 'Esta sección') + ': pantalla por diseñar.');
       },
       isInicio: screen === 'inicio',
+      introOn, heroCls: introOn ? 'alf-in-hero' : 'alf-rise', restCls: introOn ? 'alf-in-rest' : 'alf-rise',
       notInicio: screen !== 'inicio',
       isFlow: ['setup', 'alumno', 'resultados'].indexOf(screen) >= 0,
       curso: { pasoActual: 'Paso 3', pasoEsperado: 'Paso 4', libro: 'Libro A', meta: '1 paso de desfase' },
@@ -1757,8 +1772,8 @@ class Component extends DCLogic {
           resRef: c.datos.replace('Datos del ', '').replace(', aplicado en ', ', ').replace(' · actualizado el ', ' · Actualizado el '),
           resSrc: c.datos.replace('Datos del ', '').replace(', aplicado en ', ', ').split(' · ')[0],
           resFecha: 'Actualizado el ' + c.datos.split('actualizado el ')[1],
-          goPaf: () => ir({ screen: 'curso', filtroLista: 'paf' }),
-          goTextos: () => ir({ screen: 'curso', filtroLista: 'textos' }),
+          goPaf: () => this.setState({ pi: { curso: id, tipo: 'paf' } }),
+          goTextos: () => this.setState({ pi: { curso: id, tipo: 'textos' } }),
           monPct: Math.round(c.monHechos / c.n * 100) + '%',
           clDesc: 'Distribución del curso según su nivel lector, con los resultados del último monitoreo. Selecciona un nivel para ver quiénes lo integran.',
           actPct: Math.round(c.activos / c.n * 100) + '%',
@@ -1793,7 +1808,7 @@ class Component extends DCLogic {
           toggle: () => this.setState({ mcOpen: Object.assign({}, st.mcOpen || {}, { [id]: !abierto }) }),
           goLista: (e) => { if (e && e.preventDefault) e.preventDefault(); ir({ screen: 'curso', filtroLista: 'todos' }); },
           goAvance: (e) => { if (e && e.preventDefault) e.preventDefault(); ir({ screen: 'avance' }); },
-          goActivos: () => ir({ screen: 'curso', filtroLista: 'activos' }),
+          goActivos: () => this.setState({ pi: { curso: id, tipo: 'activos' } }),
           goMon: () => ir({ screen: 'setup', setup: Object.assign({}, st.setup, { clase: c.nombre, tipo: 'Monitoreo Mensual', periodo: 'Monitoreo ' + c.mon + ' de ' + c.monTot + ' · En curso' }) })
         });
       }),
@@ -1801,6 +1816,7 @@ class Component extends DCLogic {
       continuarMonitoreo: () => { this.setState({ screen: 'setup', setup: Object.assign({}, st.setup, { tipo: 'Monitoreo Mensual', periodo: 'Monitoreo 3 de 9 · En curso' }) }); this.top(); },
       goMonitoreados: () => { this.setState({ screen: 'curso', filtroLista: 'monitoreados' }); this.top(); },
       goActivos: () => { this.setState({ screen: 'curso', filtroLista: 'activos' }); this.top(); },
+      hasPi: !!st.pi, piCurso: (st.pi || {}).curso || '1A', piTipo: (st.pi || {}).tipo || 'paf', cerrarPi: () => this.setState({ pi: null }),
       goInicio: () => { this.setState({ screen: 'inicio' }); this.top(); },
       goApoyo: () => { this.setState({ screen: 'apoyo' }); this.top(); },
       goAyuda: () => { this.setState({ screen: 'ayuda', drawer: null }); this.top(); },
@@ -1825,7 +1841,7 @@ class Component extends DCLogic {
       confirmSalir: () => { this.setState({ salir: false, salirOut: false, loggedOut: true, drawer: null, evalOpen: false }); },
       loggedOut: !!st.loggedOut,
       enLogin: !st.logueado && !this.props.sinLogin,
-      entrarApp: (d) => { this.setState({ logueado: true, bienvenida: true, nombreDoc: (d && d.nombre) || 'María', screen: 'inicio' }); this.top(); },
+      entrarApp: (d) => { this.setState({ logueado: true, nombreDoc: (d && d.nombre) || 'María', screen: 'inicio', intro: true }); this.top(); clearTimeout(this._introT); this._introT = setTimeout(() => this.setState({ bienvenida: true }), 3000); },
       bienvenida: !!st.bienvenida,
       bienLines: [(/a$/i.test(st.nombreDoc || 'María') ? '¡Bienvenida, ' : '¡Bienvenido, ') + (st.nombreDoc || 'María') + '!', 'Todo listo para comenzar'],
       bienBody: [{ text: 'Desde aquí podrás acompañar el avance de tus estudiantes, registrar el progreso de tus clases y acceder a recursos que te ayudarán en tu trabajo diario.' }],
@@ -1833,15 +1849,16 @@ class Component extends DCLogic {
       reingresar: () => { this.setState({ loggedOut: false, screen: 'inicio' }); this.top(); },
       pendiente: (e) => { if (e && e.preventDefault) e.preventDefault(); this.showToast('Esta pantalla todavía no está en el prototipo.'); },
       quick: [
-        { t: 'Registrar avance', d: 'Marca las clases realizadas', bg: '#E6F3E2', fg: '#2F6B2E', iCheck: true, emoji: '✅', go: 'avance' },
-        { t: 'Iniciar evaluación', d: 'Monitoreo o AlfaRuta', bg: '#FDE7E7', fg: '#C0353F', iList: true, emoji: '📋', go: 'setup' },
-        { t: 'Explorar recursos', d: 'Actividades y materiales', bg: '#FCF6D2', fg: '#8A6D00', iBook: true, emoji: '📚', go: 'recursos' },
-        { t: 'Grupos de apoyo', d: 'Registra el apoyo realizado', bg: '#EEF1F4', fg: '#8E979F', iGroup: true, emoji: '🤝', go: 'soon' }
+        { t: 'Registrar avance', d: 'Marca las clases que has realizado', bg: '#E6F3E2', fg: '#2F6B2E', iCheck: true, emoji: '✅', go: 'avance' },
+        { t: 'Iniciar evaluación', d: 'Aplica un monitoreo o una AlfaRuta', bg: '#FDE7E7', fg: '#C0353F', iList: true, emoji: '📋', go: 'setup' },
+        { t: 'Explorar recursos', d: 'Encuentra actividades y materiales', bg: '#FCF6D2', fg: '#8A6D00', iBook: true, emoji: '📚', go: 'recursos' },
+        { t: 'Grupos de apoyo', d: 'Registra el apoyo a tus estudiantes', bg: '#EEF1F4', fg: '#8E979F', iGroup: true, emoji: '🤝', go: 'soon' },
+        { t: 'Priorización', d: 'Define a quién apoyar primero', bg: '#EEF1F4', fg: '#8E979F', iGroup: true, emoji: '🎯', go: 'soon' }
       ].map((q, i) => Object.assign({ iCheck: false, iList: false, iGroup: false, iBook: false }, q, {
-        delay: (0.08 + i * 0.06).toFixed(2) + 's',
+        delay: (introOn ? 1.2 + i * 0.1 : 0.08 + i * 0.06).toFixed(2) + 's',
         soon: q.go === 'soon',
         dis: q.go === 'soon' ? 'true' : 'false',
-        cls: q.go === 'soon' ? 'alf-qa alf-qa-soon alf-rise' : 'alf-qa alf-rise',
+        cls: 'alf-qa' + (q.go === 'soon' ? ' alf-qa-soon' : '') + (introOn ? ' alf-in-qa' : ' alf-rise'),
         cursor: q.go === 'soon' ? 'not-allowed' : 'pointer',
         bd: q.go === 'soon' ? '#F6F7F9' : '#EEF3FA',
         emoFilter: q.go === 'soon' ? 'grayscale(1) opacity(.55)' : 'none',
@@ -1859,7 +1876,7 @@ class Component extends DCLogic {
           : () => this.showToast('Esta pantalla todavía no está en el prototipo.')
       })),
       plan: {
-        ultimo: '14 May, 2026', mentor: 'Leandro Ávila', proximo: '28 May, 2026',
+        ultimo: '14 May, 2026', mentor: 'Leandro Ávila Rojas', proximo: '28 May, 2026',
         proxSub: st.visitaSol ? 'Cambio de fecha solicitado' : 'Jueves · 10:00', proxFg: st.visitaSol ? '#8A6D00' : '#6B7684',
         acuerdos: ['Cerrar el Libro A a fines de mayo (Paso 5)', 'Apoyar a los 7 estudiantes que aún están en los Pasos 1 y 2'].map((t) => ({ t })),
         aria: 'Plan de acción: último acompañamiento 14 May, 2026; próximo acompañamiento 28 May, 2026; 2 acuerdos vigentes. Ver el plan de acción',
@@ -1881,7 +1898,7 @@ class Component extends DCLogic {
       hasVisita: !!st.visita,
       visitaSol: st.visitaSol || null,
       cerrarVisita: () => this.setState({ visita: false }),
-      enviarVisita: (x) => { this.setState({ visitaSol: x }); this.showToast('Solicitud enviada a Leandro Ávila: proponiste el ' + x.fechaTxt + '.'); },
+      enviarVisita: (x) => { this.setState({ visitaSol: x }); this.showToast('Solicitud enviada a Leandro Ávila Rojas: proponiste el ' + x.fechaTxt + '.'); },
       abrirVisita: () => this.setState({ visita: true }),
       destacarMon: !!st.destacarMon,
       destacarN: st.destacarN || 0,

@@ -79,25 +79,24 @@ body{margin:0}
 .lg-ta:hover{border-color:#5890C8}
 .lg-ta:focus{border-color:#5890C8;box-shadow:0 0 0 3px rgba(79,179,230,.3)}
 .lg-ta-err,.lg-ta-err:hover,.lg-ta-err:focus{border-color:#C0353F;box-shadow:0 0 0 3px rgba(192,53,63,.15)}
-@media (max-width:900px){.lg-root{flex-direction:column;background:#FFFFFF}.lg-hero{flex:0 0 auto;padding:28px 24px;gap:14px}.lg-hero-mid h1{font-size:26px!important;line-height:32px!important}.lg-hero-foot{display:none}.lg-side{padding:28px 20px 40px 20px}}
+@media (max-width:900px){.lg-root{flex-direction:column;background:#FFFFFF}.lg-hero{flex:0 0 auto;padding:28px 24px;gap:14px}.lg-hero-mid h1{font-size:26px!important;line-height:32px!important}.lg-hero-foot{display:none}.lg-logo svg{width:130px!important}.lg-side{padding:28px 20px 40px 20px}}
 @media (max-width:520px){.lg-row{grid-template-columns:1fr}.lg-dlg{padding:22px 20px 20px 22px;border-radius:28px}.lg-dl{grid-template-columns:1fr}.lg-dl>div:nth-last-child(2){border-bottom:1px solid #E3E8EF}.lg-code{width:40px;height:50px}}
 </style>
 </helmet>
 <div class="lg-root">
   <section class="lg-hero" aria-label="Alfadeca">
-    <span aria-hidden="true"></span>
+    <div class="lg-logo" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><span style="font-size: 14px; line-height: 18px; font-weight: 800; letter-spacing: .14em; color: #FFFFFF">PLATAFORMA</span><svg role="img" aria-label="Alfadeca" width="170" style="display: block; height: auto" xmlns="http://www.w3.org/2000/svg" viewBox="186 115 830 290"> <path fill="#FFFFFF" d="m276.9,128.65c-26.47,0-51.02,30.06-51.02,89.07,0,46.33,16.82,73.36,43.02,73.36s49.09-33.09,51.02-88.8l.28-8.27c0-43.02-16.55-65.36-43.3-65.36m50.19,74.46l-.83,61.77c-.27,19.58,5.52,26.47,15.72,26.47,14.06,0,31.16-27.85,37.23-44.4.55-1.66,1.93-2.21,3.31-2.21,2.48,0,4.41,2.21,3.31,4.97-8,20.68-25.37,48.54-43.85,48.81-17.1,0-23.44-13.24-23.16-33.64l.27-15.17c-9.93,30.06-28.13,48.81-50.19,48.81-33.09,0-50.47-34.2-50.47-80.8,0-59.57,25.37-96.52,58.46-96.52s50.47,28.68,50.47,72.81c0,3.03,0,6.07-.28,9.1"/> <path fill="#FFFFFF" d="m385,235.37c11.03-22.89,19.03-49.91,18.75-74.73-.27-22.07-6.89-31.99-13.51-31.99-3.03,0-5.24,1.93-5.24,13.79v92.94Zm0,15.45v17.1c0,22.34,6.34,23.17,9.1,23.17,7.72,0,23.16-11.03,37.23-44.12.55-1.66,1.93-2.21,3.31-2.21,2.21,0,4.69,2.21,3.31,4.97-14.07,33.09-30.89,48.81-43.85,48.81-9.65,0-16.55-7.72-16.55-30.61v-125.48c0-12.69,5.79-20.96,12.68-20.96,14.62,0,20.68,18.75,20.68,39.16.28,24.82-7.44,58.46-25.64,89.62q-.28.28-.28.55"/> <path fill="#FFFFFF" d="m438.23,280.32c-7.17-3.86-13.79-.55-14.89,2.21-4.14,9.65,16.82,12.96,25.1,10.75-2.21-5.51-5.51-10.2-10.2-12.96m-16.27-14.34c16.27-27.3,31.44-82.46,31.44-111.14,0-17.1-6.34-25.65-11.31-25.65-9.65,0-15.17,10.2-16.82,53.77l-3.31,82.73v.28Zm-2.48,66.19c-1.93,50.74,7.17,58.46,13.24,58.46,6.62,0,12.14-16.82,13.51-21.24,4.14-13.51,6.62-31.16,6.62-47.71,0-5.79-.55-13.79-2.48-21.51-2.2.83-4.69,1.1-7.17,1.37-8.27.55-16.82-1.93-22.34-6.62l-1.38,37.23Zm71.15-85.21c.55-1.66,1.93-2.21,3.31-2.21,2.21,0,4.69,2.21,3.31,4.97-7.45,17.93-20.96,39.71-39.98,48.26,2.2,8,2.76,16.82,2.76,23.72,0,11.86-4.69,76.11-27.3,76.11-14.89,0-22.34-18.2-20.41-65.91l5.79-149.2c1.38-39.99,6.07-60.67,23.99-60.67,12.41,0,18.48,16.82,18.48,32.82,0,35.02-18.48,92.66-33.65,116.93,4.41-.83,9.93-.28,14.62,2.2,6.62,3.59,10.76,9.65,13.51,16.82,17.1-8,28.96-27.85,35.58-43.85"/> <path fill="#FFFFFF" d="m527.85,227.92c-15.72,0-34.47,15.72-33.37,37.78.55,14.34,10.76,24.82,24.27,24.82,15.72,0,34.47-16.27,33.37-37.78-.55-14.62-10.76-24.82-24.27-24.82m31.16,35.3v1.1c-1.66,19.3,8.55,27.03,13.24,27.03,7.72,0,22.61-11.31,36.68-44.4.83-1.93,1.93-2.21,3.31-2.21,2.2,0,4.69,2.21,3.31,4.97-14.06,33.37-30.89,48.81-43.85,48.81-8.55,0-16.54-7.45-19.3-19.85-8,11.85-21.51,19.3-33.64,19.3-18.2,0-31.16-14.06-31.99-31.99-1.38-26.47,21.24-45.78,41.09-45.78,18.2,0,31.16,14.34,31.99,32.27,0,3.86-.27,7.17-.83,10.76"/> <path fill="#FFFFFF" d="m646.16,227.65c-15.72,0-34.75,15.99-33.64,38.06.83,14.34,11.03,24.82,24.55,24.82,15.99,0,34.75-15.99,33.64-37.78-.55-14.62-10.76-25.1-24.55-25.1m31.44,30.61c0,24.27,3.03,32.82,12.96,32.82,8,0,23.16-10.76,37.23-44.12.55-1.66,1.93-2.21,3.31-2.21,2.21,0,4.69,2.21,3.31,4.97-14.06,33.09-30.89,48.54-43.85,48.54-10.76,0-17.37-7.72-19.58-20.41-7.72,12.41-21.51,20.13-33.92,20.13-17.93,0-30.89-14.07-31.72-31.99-1.38-26.47,20.96-45.5,40.81-45.5,11.03,0,20.13,5.24,25.65,13.51l5.79-109.21c.28-4.69,7.72-4.41,7.45.55-3.31,61.22-6.62,101.21-7.17,126.86v.28c0,1.93,0,3.86-.28,5.79"/> <path fill="#FFFFFF" d="m718.15,266.53c3.86-6.07,7.17-12.69,9.65-19.58,6.06-16.55.27-19.3-3.59-19.3-9.1,0-8.82,14.89-8.82,20.68,0,4.97,1.1,11.59,2.76,18.2m3.03,8.55c4.14,8.82,9.93,16,18.75,16,11.58,0,26.75-11.03,40.81-44.12.55-1.66,1.93-2.21,3.31-2.21,2.21,0,4.69,2.21,3.31,4.97-14.06,33.37-31.16,48.81-47.43,48.81-22.89,0-31.99-32.27-31.99-50.19,0-10.75,1.66-27.85,16.27-27.85,13.24,0,16.27,12.96,10.2,29.23-4.41,10.2-8.55,18.75-13.24,25.37"/> <path fill="#FFFFFF" d="m819.08,298.25c-29.23,0-41.09-17.65-41.09-36.13,0-20.41,14.34-41.64,35.3-41.64,13.24,0,21.23,4.69,21.23,7.72,0,1.93-1.38,3.58-3.31,3.58-3.31,0-7.17-4.14-17.93-4.14-15.72,0-27.03,17.37-27.03,33.92,0,15.16,9.38,29.51,32.82,29.51,13.51,0,30.89-5.24,46.88-44.12.55-1.66,1.93-2.21,3.31-2.21,2.48,0,4.69,2.76,3.31,4.97-17.1,40.81-36.4,48.54-53.5,48.54"/> <path fill="#FFFFFF" d="m903.19,227.92c-15.72,0-34.47,15.72-33.37,37.78.55,14.34,10.76,24.82,24.27,24.82,15.72,0,34.47-16.27,33.37-37.78-.55-14.62-10.76-24.82-24.27-24.82m31.16,35.3v1.1c-1.66,19.3,8.55,27.03,13.24,27.03,7.72,0,22.61-11.31,36.68-44.4.83-1.93,1.93-2.21,3.31-2.21,2.2,0,4.69,2.21,3.31,4.97-14.06,33.37-30.89,48.81-43.85,48.81-8.55,0-16.54-7.45-19.3-19.85-8,11.85-21.51,19.3-33.64,19.3-18.2,0-31.16-14.06-31.99-31.99-1.38-26.47,21.24-45.78,41.09-45.78,18.2,0,31.16,14.34,31.99,32.27,0,3.86-.27,7.17-.83,10.76"/> <path fill="#FFFFFF" d="m258.1,164.88c-1.09,5.1-4.43,8.72-7.46,8.07-3.03-.65-4.61-5.31-3.53-10.41,1.09-5.1,4.43-8.72,7.47-8.07,3.03.65,4.61,5.31,3.52,10.41"/> <path fill="#FFFFFF" d="m291.78,242.08c-7.9,0-17.4-8.46-18.52-9.48l4.53-4.96c3.85,3.51,10.9,8.23,14.48,7.69.74-.11,1.22-.45,1.65-1.18,1.27-2.14-2.21-7.97-12.86-15.71-2.9-2.11-1.56-4.46-1.25-4.91.82-1.23,2.41-2.32,5.35-.53l.43.26c10.07,6.13,14.52,6.3,16.29,5.87.8-.2,1.32-.58,1.74-1.28.05-.08.06-.11,0-.32-.88-2.71-8.07-7.23-14.22-9.87l2.64-6.18c2.6,1.11,15.7,7.02,17.97,13.96.66,2.03.45,4.05-.61,5.83-1.33,2.23-3.36,3.74-5.89,4.37-1.53.38-3.25.44-5.16.18,2.88,4.43,3.36,8.39,1.36,11.75-1.47,2.47-3.69,3.99-6.44,4.4-.48.07-.98.1-1.48.1"/> <path fill="#FFFFFF" d="m219.69,216.44c-.86,0-1.71-.32-2.36-.97l-24.17-23.94c-.77-.76-1.12-1.84-.96-2.91.17-1.07.84-1.99,1.8-2.48l32.23-16.31c1.65-.84,3.68-.18,4.52,1.48.84,1.66.17,3.68-1.48,4.52l-28.07,14.21,20.86,20.66c1.32,1.31,1.33,3.43.02,4.75-.66.67-1.52,1-2.39,1"/> <path fill="#FFFFFF" d="m220.91,195.57c-.14,0-.29,0-.43-.03l-25.39-3.25c-1.84-.24-3.14-1.92-2.91-3.76.24-1.84,1.93-3.15,3.76-2.91l25.39,3.25c1.84.24,3.14,1.92,2.91,3.76-.22,1.7-1.66,2.93-3.33,2.93"/> <path fill="#FFFFFF" d="m997.04,299.36c-5.2,0-9.44-4.23-9.44-9.44s4.24-9.44,9.44-9.44,9.44,4.24,9.44,9.44-4.24,9.44-9.44,9.44m9.95-13.64c-.54-1.29-1.32-2.44-2.31-3.43-.99-.99-2.15-1.77-3.43-2.32-1.33-.56-2.75-.85-4.2-.85s-2.87.29-4.2.85c-1.28.54-2.44,1.32-3.43,2.32-.99.99-1.77,2.14-2.31,3.43-.56,1.33-.85,2.75-.85,4.2s.29,2.87.85,4.2c.54,1.29,1.32,2.44,2.31,3.43.99.99,2.15,1.77,3.43,2.31,1.33.56,2.75.85,4.2.85s2.87-.29,4.2-.85c1.28-.54,2.44-1.32,3.43-2.31.99-.99,1.77-2.15,2.31-3.43.56-1.33.85-2.74.85-4.2s-.29-2.87-.85-4.2"/> <path fill="#FFFFFF" d="m999.01,288.74c-.43.32-1.11.49-2,.49h-1.72v-3.74c.39-.04.88-.06,1.44-.06,1.95,0,2.9.62,2.9,1.88,0,.64-.2,1.11-.62,1.42m2.08,3.25c-.3-.72-.72-1.3-1.24-1.73,1.18-.66,1.77-1.68,1.77-3.04,0-1.12-.46-2.02-1.36-2.67-.88-.64-2.07-.96-3.54-.96-.97,0-2.07.11-3.3.33l-.19.03v12.31h2.04v-5.26h1.79c1.49,0,2.47,1.71,2.9,5.06l.03.2h2.05l-.04-.26c-.27-1.84-.59-3.19-.94-4.02"/> </svg></div>
     <div class="lg-hero-mid">
       <span class="lg-chip">Módulo docentes</span>
       <h1 style="margin: 0; font-size: 36px; line-height: 44px; font-weight: 700; color: #FFFFFF">Acompañando el aprendizaje lector de niños y niñas en Chile</h1>
       <p style="margin: 0; font-size: 16px; line-height: 22px; color: #DCE7F3">Una plataforma para enseñar, practicar y monitorear la lectoescritura, conectando a docentes, familias y mentores.</p>
     </div>
-    <div class="lg-hero-foot"><img src="/_blob/8a760ed83a596095c0ded927a5f24c32" alt="Fundación Rassmuss" style="width: 150px; height: auto; display: block; filter: brightness(0) invert(1)"></div>
+    <div class="lg-hero-foot"><img src="assets/8a760ed83a596095c0ded927a5f24c32.png" alt="Fundación Rassmuss" style="width: 150px; height: auto; display: block; filter: brightness(0) invert(1)"></div>
   </section>
 
   <section class="lg-side">
     <sc-if value="{{ noPendiente }}" hint-placeholder-val="{{ true }}">
     <form class="lg-form" onSubmit="{{ activar }}" novalidate="">
-      <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 136px; height: auto; display: block; margin-bottom: 4px">
       <div>
         <h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Activar cuenta</h2>
         <p style="margin: 4px 0 0 0; font-size: 16px; line-height: 21px; color: #5F6B78">Ingresa tus datos para comenzar a usar Alfadeca.</p>
@@ -109,7 +108,7 @@ body{margin:0}
         <input id="lg-nom" class="lg-in" type="text" autocomplete="given-name" value="{{ nombre }}" onChange="{{ setNombre }}">
       </div>
       <div class="lg-field">
-        <label class="lg-lbl" for="lg-ape">Apellido/s</label>
+        <label class="lg-lbl" for="lg-ape">Apellidos</label>
         <input id="lg-ape" class="lg-in" type="text" autocomplete="family-name" value="{{ apellido }}" onChange="{{ setApellido }}">
       </div>
       </div>
@@ -147,7 +146,6 @@ body{margin:0}
     </sc-if>
     <sc-if value="{{ isPendiente }}" hint-placeholder-val="{{ false }}">
     <div class="lg-form" role="status" aria-live="polite">
-      <img src="/_blob/878bf87d2faabab65e0f032b3692a55c" alt="Alfadeca" style="width: 136px; height: auto; display: block; margin-bottom: 4px">
       <span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 16px; background: #FFE3BC; color: #8A4A00; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
       <div>
         <h2 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Tu cuenta está en revisión</h2>
@@ -302,7 +300,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const paso = st.paso || 'form';
     const email = 'mariasepulveda@escuela.edu';
-    const nombre = st.nombre ?? 'María', apellido = st.apellido ?? 'Sepúlveda';
+    const nombre = st.nombre ?? 'María', apellido = st.apellido ?? 'Sepúlveda Contreras';
     const code = st.code || ['', '', '', '', '', ''];
     const pwShown = !!st.pwShown;
     const focusId = (id) => { setTimeout(() => { const el = typeof document !== 'undefined' && document.getElementById(id); if (el && el.focus) el.focus(); }, 30); };
@@ -363,7 +361,7 @@ class Component extends DCLogic {
       volverDatos: () => this.setState({ paso: 'datos', err: false }),
       confirmar: () => entrar(),
       corr: st.corr || '', corrCount: (st.corr || '').length,
-      tipos: ['Nombre', 'Apellido', 'RUT', 'Cargo', 'Escuela', 'Cursos', 'Otro'].map((l) => { const on = (st.tipos || []).indexOf(l) >= 0; return { l, sel: on, on: on ? 'true' : 'false', pick: () => { const cur = ((this.state && this.state.tipos) || []).slice(); const i = cur.indexOf(l); if (i >= 0) cur.splice(i, 1); else cur.push(l); this.setState({ tipos: cur, errTipo: false }); } }; }),
+      tipos: ['Nombre', 'Apellidos', 'RUT', 'Cargo', 'Escuela', 'Cursos', 'Otro'].map((l) => { const on = (st.tipos || []).indexOf(l) >= 0; return { l, sel: on, on: on ? 'true' : 'false', pick: () => { const cur = ((this.state && this.state.tipos) || []).slice(); const i = cur.indexOf(l); if (i >= 0) cur.splice(i, 1); else cur.push(l); this.setState({ tipos: cur, errTipo: false }); } }; }),
       errTipo: !!st.errTipo, optsCls: st.errTipo ? 'lg-opts-err' : '',
       tiposSel: (st.tipos || []).map((l) => ({ l })), hayTipos: !!(st.tipos && st.tipos.length),
       setCorr: (e) => { const v = e && e.target ? e.target.value.slice(0, 500) : ''; this.setState({ corr: v, err: st.err && !v.trim() }); },

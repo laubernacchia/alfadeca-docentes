@@ -58,7 +58,7 @@ body{margin:0}
 @keyframes epTrB{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ep-tr{animation-duration:.4s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards;transition:background-color .15s ease}
 .ep-tr:hover{background:#EEF2F9}
-.ep-tr{position:relative;cursor:pointer}
+.ep-tr{position:relative;cursor:pointer;border-radius:12px}
 .ep-rowbtn{display:block;width:100%;padding:11px 10px;border:0;background:transparent;font:inherit;font-weight:700;color:#1F2A37;text-align:left;white-space:nowrap;cursor:pointer;border-radius:10px}
 .ep-rowbtn::after{content:"";position:absolute;inset:0;border-radius:10px}
 .ep-rowbtn:focus-visible{outline:none}
@@ -67,7 +67,7 @@ body{margin:0}
 .ep-chev{width:28px;height:28px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:background-color .2s ease,color .2s ease,transform .3s cubic-bezier(.22,1,.36,1)}
 .ep-tr:hover .ep-chev{background:#004676;color:#FFFFFF;transform:translateX(2px)}
 .ep-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ep-res-row{display:grid;grid-template-columns:minmax(0,1fr) auto 150px;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid #E3E8EF}
+.ep-res-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px;justify-items:start;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid #E3E8EF}
 @media (max-width:560px){.ep-res-row{grid-template-columns:minmax(0,1fr) auto}.ep-res-lvl{grid-column:1/-1}}
 .ep-ico{transition:background-color .2s ease}
 .ep-ico:hover,.ep-ico:focus-visible{z-index:30}
@@ -180,6 +180,7 @@ body{margin:0}
 .dl-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
 </style>
 </helmet>
+<sc-if value="{{ noSolo }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 24px; padding: 12px 6px 40px 6px; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
   <div class="ep-rise" style="position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
     <div style="flex: 1 1 380px">
@@ -225,7 +226,6 @@ body{margin:0}
     <div style="display: flex; flex-direction: column; gap: 24px">
       <section class="ep-rise" style="animation-delay: .18s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
         <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"></circle><path d="M8.5 19h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"></path><path d="M17 3v5"></path><path d="M17 3.5h3.5l-1 1.2 1 1.3H17"></path></svg></span>El Camino Lector</h2></div>
-        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">Distribución del curso según su nivel lector, con&nbsp;{{ per.fuenteCamino }}. Selecciona un nivel para ver quiénes lo integran.</p>
         <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
           <sc-for list="{{ niveles }}" as="lv" hint-placeholder-count="5">
             <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ lv.color }}"></span>{{ lv.l }}</li>
@@ -239,13 +239,12 @@ body{margin:0}
             </button>
           </sc-for>
         </div>
-        <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ caminoNota }}</p>
       </section>
 
       <div class="ep-rise" style="animation-delay: .12s"><dc-import name="MonitoreoSecuencia" actual="{{ msActual }}" total="{{ msTotal }}" monitoreados="{{ msMon }}" curso="{{ cursoId }}" estudiantes="{{ TOT }}" hint-size="100%,290px"></dc-import></div>
 
       <section class="ep-rise epm" aria-label="Monitoreo en curso" style="animation-delay: .08s">
-        <div class="epm-top"><span class="epm-head"><span class="epm-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span><span class="epm-tit">Monitoreo&nbsp;{{ msActual }}&nbsp;de&nbsp;{{ msTotal }}</span><span class="epm-chip">En curso</span></span><button class="epm-cta" onClick="{{ iniciar }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg>Continuar monitoreo</button></div>
+        <div class="epm-top"><span class="epm-head"><span class="epm-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg></span><span class="epm-tit">Monitoreo&nbsp;{{ msActual }}&nbsp;de&nbsp;{{ msTotal }}</span><span class="epm-chip">En curso</span></span><button class="epm-cta" onClick="{{ iniciar }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg>Continuar monitoreo</button></div>
         <div class="epm-grid">
           <div class="epm-col">
             <span class="epm-kpi"><strong>{{ msMon }}</strong><span class="epm-kpi-de">de&nbsp;{{ TOT }}</span><span class="epm-kpi-u">estudiantes ya monitoreados</span></span>
@@ -256,8 +255,8 @@ body{margin:0}
           <div class="epm-col epm-res-col">
             <span class="epm-res-t">Resultados del último monitoreo</span>
             <div class="epm-res-grid">
-              <button class="epm-res" onClick="{{ verResultados }}" aria-label="{{ nPaf }} estudiantes leen PAF. Ver resultados por estudiante" style="background: #EEF2F9; color: #004676"><strong>{{ nPaf }}</strong><span class="epm-res-l">Leen PAF</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
-              <button class="epm-res" onClick="{{ verResultados }}" aria-label="{{ nTextos }} estudiantes leen textos. Ver resultados por estudiante" style="background: #E6F3E2; color: #2F6B2E"><strong>{{ nTextos }}</strong><span class="epm-res-l">Leen textos</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+              <button class="epm-res" onClick="{{ verPaf }}" aria-label="{{ nPaf }} estudiantes leen PAF. Ver lista" style="background: #EEF2F9; color: #004676"><strong>{{ nPaf }}</strong><span class="epm-res-l">Leen PAF</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+              <button class="epm-res" onClick="{{ verTextos }}" aria-label="{{ nTextos }} estudiantes leen textos. Ver lista" style="background: #E6F3E2; color: #2F6B2E"><strong>{{ nTextos }}</strong><span class="epm-res-l">Leen textos</span><span class="epm-res-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
             </div>
           </div>
         </div>
@@ -266,7 +265,6 @@ body{margin:0}
       <sc-if value="{{ es1 }}" hint-placeholder-val="{{ true }}">
       <section class="ep-rise" style="animation-delay: .24s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
         <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4.5-12L13 18M5.7 14h5.6"></path><path d="M15 12.5a2.5 2.5 0 1 1 0 3.2V18m0-5.5V10"></path></svg></span>{{ pafTitulo }}</h2></div>
-        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ pafDesc }}</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
           <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652"><strong style="font-weight: 700; color: #1F2A37">{{ per.pasosEval }}&nbsp;de 20</strong> pasos con monitoreo</span>
           <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652">{{ per.ultChipL }} <strong style="font-weight: 700; color: #1F2A37">{{ per.ultChip }}</strong></span>
@@ -304,14 +302,12 @@ body{margin:0}
             </sc-for>
           </div>
         </div>
-        <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ pafNota }}</p>
       </section>
       </sc-if>
 
 
       <section class="ep-rise" style="animation-delay: .28s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
         <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg></span>Indicadores de lectura</h2></div>
-        <p style="margin: 6px 0 0 0; max-width: 720px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ indSub }}</p>
         <div class="ik-grid">
           <sc-for list="{{ indKpis }}" as="kp" hint-placeholder-count="3">
             <button class="ik-card" onClick="{{ kp.open }}" aria-label="{{ kp.aria }}">
@@ -348,7 +344,6 @@ body{margin:0}
         <div style="position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px">
           <div>
             <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19.5a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M21 19.5a6 6 0 0 0-3.5-5.4"></path></svg></span>Resultado por estudiante</h2>
-            <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ per.tablaSub }}</p>
           </div>
         </div>
         <div style="position: relative; z-index: 4; width: 340px; max-width: 100%; margin-top: 16px"><dc-import name="Select" label="Ordenar por" inline="{{ true }}" value="{{ orden }}" options="{{ ordenes }}" onChange="{{ setOrden }}" hint-size="100%,46px"></dc-import></div>
@@ -358,10 +353,11 @@ body{margin:0}
           </sc-for>
         </ul>
         <div style="margin-top: 16px; overflow-x: auto; padding-top: 34px; margin-top: -18px">
-          <div role="table" aria-label="Resultado por estudiante" style="font-size: 16px; min-width: 960px">
+          <div role="table" aria-label="Resultado por estudiante" style="font-size: 16px; min-width: 1140px">
             <div role="rowgroup">
-              <div role="row" style="display: grid; grid-template-columns: minmax(170px,1.5fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; background: #F4F6F8; border-radius: 10px">
+              <div role="row" style="display: grid; grid-template-columns: minmax(240px,1.7fr) minmax(150px,1fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; background: #F4F6F8; border-radius: 10px">
                 <div role="columnheader" style="text-align: left; padding: 12px 10px;  font-weight: 600; color: #1F2A37">Estudiante</div>
+                <div role="columnheader" style="text-align: left; padding: 10px 10px; font-weight: 600; line-height: 17px">Nivel lector<span style="display: block; font-size: 15px; font-weight: 500; color: #5F6B78">último monitoreo</span></div>
                 <sc-for list="{{ tCols }}" as="tc" hint-placeholder-count="5">
                   <div role="columnheader" style="text-align: left; padding: 10px 10px; font-weight: 600; line-height: 17px">{{ tc.l }}<span style="display: block; font-size: 15px; font-weight: 500; color: #5F6B78">{{ tc.s }}</span></div>
                 </sc-for>
@@ -370,8 +366,9 @@ body{margin:0}
             </div>
             <div role="rowgroup">
               <sc-for list="{{ tabla }}" as="tr" hint-placeholder-count="10">
-                <div role="row" class="ep-tr" style="display: grid; grid-template-columns: minmax(170px,1.5fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; animation-name: {{ tr.anim }}; animation-delay: {{ tr.delay }}">
+                <div role="row" class="ep-tr" style="display: grid; grid-template-columns: minmax(240px,1.7fr) minmax(150px,1fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; animation-name: {{ tr.anim }}; animation-delay: {{ tr.delay }}">
                   <div role="rowheader" style="text-align: left; padding: 0; white-space: nowrap"><button class="ep-rowbtn" onClick="{{ tr.ver }}" aria-label="{{ tr.ariaVer }}">{{ tr.n }}</button></div>
+                  <div role="cell" style="padding: 9px 10px; white-space: nowrap"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ tr.nbg }}; color: {{ tr.nfg }}; font-size: 15px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ tr.ndot }}"></span>{{ tr.nivel }}</span></div>
                   <sc-for list="{{ tr.cells }}" as="ce" hint-placeholder-count="5">
                     <div role="cell" style="padding: 9px 10px; white-space: nowrap"><span title="{{ ce.tip }}" style="display: inline-flex; align-items: center; gap: 6px; min-width: 44px; height: 28px; padding: 0 12px; border-radius: 14px; box-sizing: border-box; border: {{ ce.bd }}; background: {{ ce.bg }}; color: {{ ce.fg }}; font-size: 15px; font-weight: 800">{{ ce.v }}<sc-if value="{{ ce.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 600; opacity: .85">{{ ce.sub }}</span></sc-if></span></div>
                   </sc-for>
@@ -386,7 +383,6 @@ body{margin:0}
       <sc-if value="{{ es2 }}" hint-placeholder-val="{{ false }}">
       <section class="ep-rise" style="animation-delay: .24s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 22px 22px">
         <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4.5-12L13 18M5.7 14h5.6"></path><path d="M15 12.5a2.5 2.5 0 1 1 0 3.2V18m0-5.5V10"></path></svg></span>{{ pafTitulo }}</h2></div>
-        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ pafDesc }}</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
           <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652"><strong style="font-weight: 700; color: #1F2A37">{{ per.pasosEval }}&nbsp;de 20</strong> pasos con monitoreo</span>
           <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #F4F6F8; font-size: 15px; color: #3B4652">{{ per.ultChipL }} <strong style="font-weight: 700; color: #1F2A37">{{ per.ultChip }}</strong></span>
@@ -424,13 +420,11 @@ body{margin:0}
             </sc-for>
           </div>
         </div>
-        <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 19px; color: #5F6B78">{{ pafNota }}</p>
       </section>
       </sc-if>
 
       <section class="ep-rise" style="animation-delay: .36s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 24px 26px 28px 26px">
         <div class="dl-row"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FDEEE3; color: #A1461F; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="6" r="2.2"></circle><path d="M8 18h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"></path></svg></span>Alfaruta</h2></div>
-        <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ alfDesc }}</p>
         <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px">
           <sc-for list="{{ alfGrupos }}" as="ag" hint-placeholder-count="2">
             <div style="padding: 12px 14px 14px 14px; border-radius: 14px; background: #EEF2F9">
@@ -489,6 +483,43 @@ body{margin:0}
     <div class="ep-rise" style="padding: 40px 20px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; text-align: center; color: #5F6B78; font-size: 16px">Progreso de la práctica en casa (App de estudiantes). [Contenido por definir]</div>
   </sc-if>
 </div>
+</sc-if>
+<sc-if value="{{ soloTabla }}" hint-placeholder-val="{{ false }}">
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+<div style="position: relative; z-index: 4; width: 340px; max-width: 100%; margin-top: 0"><dc-import name="Select" label="Ordenar por" inline="{{ true }}" value="{{ orden }}" options="{{ ordenes }}" onChange="{{ setOrden }}" hint-size="100%,46px"></dc-import></div>
+        <ul aria-label="Colores de los resultados" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
+          <sc-for list="{{ tLeyenda }}" as="lg" hint-placeholder-count="6">
+            <li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span aria-hidden="true" style="flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; background: {{ lg.bg }}; border: {{ lg.bd }}"></span>{{ lg.l }}</li>
+          </sc-for>
+        </ul>
+        <div style="margin-top: 16px; overflow-x: auto; padding-top: 34px; margin-top: -18px">
+          <div role="table" aria-label="Resultado por estudiante" style="font-size: 16px; min-width: 1140px">
+            <div role="rowgroup">
+              <div role="row" style="display: grid; grid-template-columns: minmax(240px,1.7fr) minmax(150px,1fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; background: #F4F6F8; border-radius: 10px">
+                <div role="columnheader" style="text-align: left; padding: 12px 10px;  font-weight: 600; color: #1F2A37">Estudiante</div>
+                <div role="columnheader" style="text-align: left; padding: 10px 10px; font-weight: 600; line-height: 17px">Nivel lector<span style="display: block; font-size: 15px; font-weight: 500; color: #5F6B78">último monitoreo</span></div>
+                <sc-for list="{{ tCols }}" as="tc" hint-placeholder-count="5">
+                  <div role="columnheader" style="text-align: left; padding: 10px 10px; font-weight: 600; line-height: 17px">{{ tc.l }}<span style="display: block; font-size: 15px; font-weight: 500; color: #5F6B78">{{ tc.s }}</span></div>
+                </sc-for>
+                <div role="columnheader" style="padding: 0"><span class="ep-sr">Abrir resultado</span></div>
+              </div>
+            </div>
+            <div role="rowgroup">
+              <sc-for list="{{ tabla }}" as="tr" hint-placeholder-count="10">
+                <div role="row" class="ep-tr" style="display: grid; grid-template-columns: minmax(240px,1.7fr) minmax(150px,1fr) repeat(5, minmax(112px,1fr)) 44px; align-items: center; animation-name: {{ tr.anim }}; animation-delay: {{ tr.delay }}">
+                  <div role="rowheader" style="text-align: left; padding: 0; white-space: nowrap"><button class="ep-rowbtn" onClick="{{ tr.ver }}" aria-label="{{ tr.ariaVer }}">{{ tr.n }}</button></div>
+                  <div role="cell" style="padding: 9px 10px; white-space: nowrap"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ tr.nbg }}; color: {{ tr.nfg }}; font-size: 15px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ tr.ndot }}"></span>{{ tr.nivel }}</span></div>
+                  <sc-for list="{{ tr.cells }}" as="ce" hint-placeholder-count="5">
+                    <div role="cell" style="padding: 9px 10px; white-space: nowrap"><span title="{{ ce.tip }}" style="display: inline-flex; align-items: center; gap: 6px; min-width: 44px; height: 28px; padding: 0 12px; border-radius: 14px; box-sizing: border-box; border: {{ ce.bd }}; background: {{ ce.bg }}; color: {{ ce.fg }}; font-size: 15px; font-weight: 800">{{ ce.v }}<sc-if value="{{ ce.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; font-weight: 600; opacity: .85">{{ ce.sub }}</span></sc-if></span></div>
+                  </sc-for>
+                  <div role="cell" aria-hidden="true" style="display: flex; justify-content: center"><span class="ep-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+</div>
+</sc-if>
 
 <sc-if value="{{ hasPopP }}" hint-placeholder-val="{{ false }}">
   <div class="{{ ovlClsP }}" aria-hidden="true" onClick="{{ entendido }}" style="--sb: {{ sb }}"></div>
@@ -558,9 +589,9 @@ body{margin:0}
         <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ actual.bg }}; color: {{ actual.fg }}; font-size: 15px; font-weight: 700">{{ actual.n }}&nbsp;de&nbsp;{{ TOT }}&nbsp;estudiantes</span>
       </div>
       <sc-if value="{{ actual.hay }}" hint-placeholder-val="{{ true }}">
-        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; columns: 3 200px; column-gap: 24px">
           <sc-for list="{{ actual.alumnos }}" as="al" hint-placeholder-count="8">
-            <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px">{{ al.n }}</li>
+            <li class="ep-name" style="break-inside: avoid; animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px" title="{{ al.n }}">{{ al.nc }}</li>
           </sc-for>
         </ul>
       </sc-if>
@@ -597,9 +628,9 @@ body{margin:0}
         <h3 style="margin: 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ pasoSel.actual.l }}</h3>
         <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ pasoSel.actual.bg }}; color: {{ pasoSel.actual.fg }}; font-size: 15px; font-weight: 700">{{ pasoSel.actual.n }}&nbsp;de&nbsp;{{ pasoSel.total }}&nbsp;estudiantes</span>
       </div>
-      <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+      <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; columns: 3 260px; column-gap: 24px">
         <sc-for list="{{ pasoSel.actual.alumnos }}" as="al" hint-placeholder-count="6">
-          <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px"><span>{{ al.n }}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: {{ al.sPad }}; border-radius: 11px; background: {{ al.sBg }}; font-size: 15px; font-weight: {{ al.sW }}; color: {{ al.sFg }}">{{ al.score }}</span></li>
+          <li class="ep-name" style="break-inside: avoid; animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px"><span title="{{ al.n }}" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ al.nc }}</span><span style="flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; height: 24px; padding: {{ al.sPad }}; border-radius: 11px; background: {{ al.sBg }}; font-size: 15px; font-weight: {{ al.sW }}; color: {{ al.sFg }}">{{ al.score }}</span></li>
         </sc-for>
       </ul>
     </div>
@@ -620,7 +651,6 @@ body{margin:0}
         </div>
         <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: #E6F3E2; color: #2F6B2E; font-size: 15px; font-weight: 700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg>{{ ind.metaLinea }}</span>
       </div>
-      <p style="margin: 16px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">Cada columna es un resultado, con la cantidad de estudiantes arriba. Elige una para ver quiénes están ahí. Las marcadas con «Meta» alcanzan la meta.</p>
       <div role="tablist" aria-label="Resultados" class="ik-hist" style="grid-template-columns: {{ ind.histCols }}">
         <sc-for list="{{ ind.hist }}" as="hc" hint-placeholder-count="5">
           <button role="tab" class="ik-col" aria-selected="{{ hc.sel }}" aria-label="{{ hc.aria }}" onClick="{{ hc.pick }}">
@@ -639,9 +669,9 @@ body{margin:0}
       </div>
       <p style="margin: 6px 0 0 0; font-size: 15px; line-height: 20px; color: #3B4652">{{ ind.actual.d }}</p>
       <sc-if value="{{ ind.actual.hay }}" hint-placeholder-val="{{ true }}">
-        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; columns: 3 260px; column-gap: 24px">
           <sc-for list="{{ ind.actual.alumnos }}" as="al" hint-placeholder-count="8">
-            <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px"><span>{{ al.n }}</span><sc-if value="{{ al.hasV }}" hint-placeholder-val="{{ false }}"><strong style="font-weight: 700; color: #1F2A37">{{ al.v }}</strong></sc-if></li>
+            <li class="ep-name" style="break-inside: avoid; animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px"><span title="{{ al.n }}" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ al.nc }}</span><sc-if value="{{ al.hasV }}" hint-placeholder-val="{{ false }}"><strong style="flex: 0 0 auto; white-space: nowrap; font-weight: 700; color: #1F2A37">{{ al.v }}</strong></sc-if></li>
           </sc-for>
         </ul>
       </sc-if>
@@ -674,9 +704,9 @@ body{margin:0}
         <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ alf.actual.bg }}; color: {{ alf.actual.fg }}; font-size: 15px; font-weight: 700">{{ alf.actual.n }}&nbsp;de&nbsp;{{ TOT }}&nbsp;estudiantes</span>
       </div>
       <sc-if value="{{ alf.actual.hay }}" hint-placeholder-val="{{ true }}">
-        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px">
+        <ul style="list-style: none; margin: 12px 0 0 0; padding: 0; columns: 3 200px; column-gap: 24px">
           <sc-for list="{{ alf.actual.alumnos }}" as="al" hint-placeholder-count="8">
-            <li class="ep-name" style="animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px">{{ al.n }}</li>
+            <li class="ep-name" style="break-inside: avoid; animation-name: {{ al.anim }}; animation-delay: {{ al.delay }}; padding: 10px 0; border-bottom: 1px solid #E3E8EF; font-size: 16px" title="{{ al.n }}">{{ al.nc }}</li>
           </sc-for>
         </ul>
       </sc-if>
@@ -686,11 +716,13 @@ body{margin:0}
     </div>
   </div>
 </sc-if>
+<sc-if value="{{ hasPi }}" hint-placeholder-val="{{ false }}"><dc-import name="PopupIndicador" curso="{{ cursoPi }}" tipo="{{ piTipo }}" sbW="{{ sb }}" onClose="{{ cerrarPi }}" hint-size="100%,100%"></dc-import></sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"sbW":{"editor":null},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"onCurso":{"editor":null},"onIniciar":{"editor":null},"onToast":{"editor":null},"onMonitorear":{"editor":null},"$preview":{"width":1160,"height":4300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"sbW":{"editor":null},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"onCurso":{"editor":null},"onIniciar":{"editor":null},"onToast":{"editor":null},"onMonitorear":{"editor":null},"soloTabla":{"editor":"boolean","default":false},"nombres":{"editor":null},"$preview":{"width":1160,"height":4300}}'>
 class Component extends DCLogic {
   componentWillUnmount() { clearTimeout(this._c); clearTimeout(this._c2); clearTimeout(this._c3); clearTimeout(this._c4); clearTimeout(this._c5); }
   renderVals() {
+    const corto = (n) => String(n).replace(/^(\S+) (\S)\S*,/, '$1 $2.,');
     const st = this.state || {};
     const segundo = this.props.curso === '2A';
     const cursoNombre = segundo ? '2° Básico A' : '1° Básico A';
@@ -722,29 +754,29 @@ class Component extends DCLogic {
     ];
     const pIdx = st.pIdx || 0; const PER = PERIODOS[pIdx]; const esMarzo = !!PER.marzo;
     const cursoAbr = {
-      nl: ['Barrantes, José Luis', 'Díaz, Tomás', 'Fuentes, Benjamín', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
-      in: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Gutiérrez, Antonia', 'Herrera, Vicente', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Núñez, Gaspar', 'Toro, Juan Manuel'],
-      ep: ['González, Isidora', 'Reyes, Cristóbal', 'Torres, Felipe'],
-      lp: ['Ortiz, Renata', 'Silva, Amanda'], co: []
+      nl: ['Barrantes Rojas, José Luis', 'Díaz Morales, Tomás', 'Fuentes Molina, Benjamín', 'Muñoz Gutiérrez, Joaquín', 'Pérez Vera, Agustín', 'Rojas Cortés, Valentina', 'Soto Henríquez, Matías', 'Vargas Saavedra, Emilia'],
+      in: ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Contreras Aguilera, Isabella', 'Espinoza Pizarro, Sofía', 'Fernández Alarcón, Lucas', 'Gutiérrez Morales, Antonia', 'Herrera Ramírez, Vicente', 'Jiménez Cárdenas, Florencia', 'López García, Maximiliano', 'Morales Sánchez, Trinidad', 'Núñez Gutiérrez, Gaspar', 'Toro Aravena, Juan Manuel'],
+      ep: ['González Vargas, Isidora', 'Reyes Cárdenas, Cristóbal', 'Torres Garrido, Felipe'],
+      lp: ['Ortiz Figueroa, Renata', 'Silva González, Amanda'], co: []
     };
     const cursoMar = {
-      nl: cursoAbr.nl.concat(['Aguilera, David', 'Contreras, Isabella', 'Fernández, Lucas', 'Herrera, Vicente', 'Jiménez, Florencia', 'Núñez, Gaspar']).sort((a, b) => a.localeCompare(b, 'es')),
-      in: ['Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Morales, Trinidad', 'Reyes, Cristóbal', 'Toro, Juan Manuel', 'Torres, Felipe'],
-      ep: ['Ortiz, Renata', 'Silva, Amanda'], lp: [], co: []
+      nl: cursoAbr.nl.concat(['Aguilera Sánchez, David', 'Contreras Aguilera, Isabella', 'Fernández Alarcón, Lucas', 'Herrera Ramírez, Vicente', 'Jiménez Cárdenas, Florencia', 'Núñez Gutiérrez, Gaspar']).sort((a, b) => a.localeCompare(b, 'es')),
+      in: ['Anderson Vargas, Ana', 'Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Espinoza Pizarro, Sofía', 'González Vargas, Isidora', 'Gutiérrez Morales, Antonia', 'López García, Maximiliano', 'Morales Sánchez, Trinidad', 'Reyes Cárdenas, Cristóbal', 'Toro Aravena, Juan Manuel', 'Torres Garrido, Felipe'],
+      ep: ['Ortiz Figueroa, Renata', 'Silva González, Amanda'], lp: [], co: []
     };
-    const curso = segundo ? (esMarzo ? {"nl": [], "in": ["Ibarra, Vicente", "Bustos, Martín", "Navarro, Joaquín"], "ep": ["Quiroz, Gaspar", "Tapia, Felipe", "Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías"], "lp": ["Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano", "Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia"], "co": ["Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"]} : {"nl": [], "in": ["Ibarra, Vicente"], "ep": ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"], "lp": ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"], "co": ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"]}) : (esMarzo ? cursoMar : cursoAbr);
+    const curso = segundo ? (esMarzo ? {"nl": [], "in": ["Ibarra Pérez, Vicente", "Bustos Gallardo, Martín", "Navarro García, Joaquín"], "ep": ["Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe", "Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías"], "lp": ["Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano", "Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia"], "co": ["Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"]} : {"nl": [], "in": ["Ibarra Pérez, Vicente"], "ep": ["Bustos Gallardo, Martín", "Navarro García, Joaquín", "Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe"], "lp": ["Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano"], "co": ["Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia", "Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"]}) : (esMarzo ? cursoMar : cursoAbr);
     const LOGRO = [
       { k: 'es', l: 'Logrado', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: '8 a 10 palabras correctas. Incluye a quienes ya leen textos.', test: (ok) => ok >= 8 },
       { k: 'de', l: 'En desarrollo', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: '4 a 7 palabras correctas', test: (ok) => ok >= 4 && ok < 8 },
       { k: 'ic', l: 'Requiere apoyo', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDE7E7', fg: '#C0353F', d: '0 a 3 palabras correctas', test: (ok) => ok < 4 }
     ];
     const PAF_ALL = {
-      'Barrantes, José Luis': [4], 'Díaz, Tomás': [3], 'Fuentes, Benjamín': [8, 5], 'Muñoz, Joaquín': [2], 'Pérez, Agustín': [5], 'Rojas, Valentina': [8, 6], 'Soto, Matías': [3], 'Vargas, Emilia': [6],
-      'Aguilera, David': [9, 7], 'Anderson, Ana': [9, 6], 'Araya, María Paz': [8, 8, 6], 'Bravo, Leonardo': [10, 8, 7], 'Castillo, Martina': [10, 9, 7], 'Contreras, Isabella': [7], 'Espinoza, Sofía': [9, 8, 6],
-      'Fernández, Lucas': [8, 6], 'Gutiérrez, Antonia': [9, 9, 5], 'Herrera, Vicente': [6], 'Jiménez, Florencia': [8, 7], 'López, Maximiliano': [10, 8, 8, 6], 'Morales, Trinidad': [9, 8, 6], 'Núñez, Gaspar': [7], 'Toro, Juan Manuel': [8, 7],
-      'González, Isidora': [10, 9, 8, 9, 7], 'Ortiz, Renata': [10, 9, 9], 'Reyes, Cristóbal': [9, 10, 8, 7], 'Silva, Amanda': [10, 9, 9, 9], 'Torres, Felipe': [9, 8, 8, 6]
+      'Barrantes Rojas, José Luis': [4], 'Díaz Morales, Tomás': [3], 'Fuentes Molina, Benjamín': [8, 5], 'Muñoz Gutiérrez, Joaquín': [2], 'Pérez Vera, Agustín': [5], 'Rojas Cortés, Valentina': [8, 6], 'Soto Henríquez, Matías': [3], 'Vargas Saavedra, Emilia': [6],
+      'Aguilera Sánchez, David': [9, 7], 'Anderson Vargas, Ana': [9, 6], 'Araya Guzmán, María Paz': [8, 8, 6], 'Bravo Gutiérrez, Leonardo': [10, 8, 7], 'Castillo Valenzuela, Martina': [10, 9, 7], 'Contreras Aguilera, Isabella': [7], 'Espinoza Pizarro, Sofía': [9, 8, 6],
+      'Fernández Alarcón, Lucas': [8, 6], 'Gutiérrez Morales, Antonia': [9, 9, 5], 'Herrera Ramírez, Vicente': [6], 'Jiménez Cárdenas, Florencia': [8, 7], 'López García, Maximiliano': [10, 8, 8, 6], 'Morales Sánchez, Trinidad': [9, 8, 6], 'Núñez Gutiérrez, Gaspar': [7], 'Toro Aravena, Juan Manuel': [8, 7],
+      'González Vargas, Isidora': [10, 9, 8, 9, 7], 'Ortiz Figueroa, Renata': [10, 9, 9], 'Reyes Cárdenas, Cristóbal': [9, 10, 8, 7], 'Silva González, Amanda': [10, 9, 9, 9], 'Torres Garrido, Felipe': [9, 8, 8, 6]
     };
-    const PAF_BASE = segundo ? {"Ibarra, Vicente": [8, 8, 7, 6, 7], "Bustos, Martín": [9, 8, 8, 9, 8], "Navarro, Joaquín": [10, 9, 8, 8, 9], "Quiroz, Gaspar": [9, 9, 8, 7, 8], "Tapia, Felipe": [10, 8, 9, 8, 8]} : PAF_ALL;
+    const PAF_BASE = segundo ? {"Ibarra Pérez, Vicente": [8, 8, 7, 6, 7], "Bustos Gallardo, Martín": [9, 8, 8, 9, 8], "Navarro García, Joaquín": [10, 9, 8, 8, 9], "Quiroz Parra, Gaspar": [9, 9, 8, 7, 8], "Tapia Guzmán, Felipe": [10, 8, 9, 8, 8]} : PAF_ALL;
     const PAF_CURSO = esMarzo ? {} : PAF_BASE;
     const LIBROS = [{ l: 'Libro A', fg: '#E4032E', bg: '#FFF6F8' }, { l: 'Libro B', fg: '#1B7A3D', bg: '#F3FAF5' }, { l: 'Libro C', fg: '#000000', bg: '#F4F4F4' }, { l: 'Libro D', fg: '#284C9B', bg: '#EEF2FA' }];
     const reparto = (vals) => {
@@ -756,7 +788,7 @@ class Component extends DCLogic {
     };
     // Estudiantes que ya leen textos: dejan de evaluarse con PAF. En la visualización se suman al verde (Logrado),
     // pero NO se registran palabras como evaluadas ni correctas.
-    const LEE_TEXTOS = esMarzo ? [] : segundo ? ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano", "Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"] : ['Ortiz, Renata', 'Silva, Amanda'];
+    const LEE_TEXTOS = esMarzo ? [] : segundo ? ["Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano", "Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia", "Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"] : ['Ortiz Figueroa, Renata', 'Silva González, Amanda'];
     const pasoData = (p) => {
       const paf = Object.keys(PAF_CURSO).filter((n) => PAF_CURSO[n].length >= p).map((n) => ({ n, ok: PAF_CURSO[n][p - 1], textos: false }));
       const extra = paf.length && !segundo ? LEE_TEXTOS.filter((n) => !paf.some((e) => e.n === n)).map((n) => ({ n, ok: null, textos: true })) : [];
@@ -770,9 +802,9 @@ class Component extends DCLogic {
         titulo: 'Calidad', fuente: segundo ? 'Calidad lectora observada en el Monitoreo 2 (Set de inicio: Bongo).' : 'Calidad lectora observada en el Monitoreo 2 (lectura de palabras).',
         nota: segundo ? 'En verde, las categorías que alcanzan la meta de 2° básico (unidades cortas y fluido). Palabra a palabra queda bajo la meta.' : 'En verde, las categorías que alcanzan la meta de 1° básico (palabra a palabra, unidades cortas y fluido).',
         niveles: [
-          { k: 'ini', l: 'Inicial', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDEEE3', fg: '#A1461F', d: 'No sabe leer o reconoce algunas letras aisladamente, sin unir sílabas.', alumnos: ['Barrantes, José Luis', 'Contreras, Isabella', 'Díaz, Tomás', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Muñoz, Joaquín', 'Núñez, Gaspar', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'] },
-          { k: 'sil', l: 'Silábico', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: 'Lee palabras sílaba a sílaba, sin respetar las palabras como unidades (La me/sa es/tá muy su/cia).', alumnos: ['Aguilera, David', 'Anderson, Ana', 'Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'Gutiérrez, Antonia', 'Jiménez, Florencia', 'López, Maximiliano', 'Morales, Trinidad', 'Reyes, Cristóbal', 'Toro, Juan Manuel', 'Torres, Felipe'] },
-          { k: 'pap', l: 'Palabra a palabra', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Lee palabra por palabra sin respetar las unidades de sentido (La / mesa / está / muy / sucia).', alumnos: ['González, Isidora', 'Ortiz, Renata', 'Silva, Amanda'] },
+          { k: 'ini', l: 'Inicial', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDEEE3', fg: '#A1461F', d: 'No sabe leer o reconoce algunas letras aisladamente, sin unir sílabas.', alumnos: ['Barrantes Rojas, José Luis', 'Contreras Aguilera, Isabella', 'Díaz Morales, Tomás', 'Fernández Alarcón, Lucas', 'Fuentes Molina, Benjamín', 'Herrera Ramírez, Vicente', 'Muñoz Gutiérrez, Joaquín', 'Núñez Gutiérrez, Gaspar', 'Pérez Vera, Agustín', 'Rojas Cortés, Valentina', 'Soto Henríquez, Matías', 'Vargas Saavedra, Emilia'] },
+          { k: 'sil', l: 'Silábico', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: 'Lee palabras sílaba a sílaba, sin respetar las palabras como unidades (La me/sa es/tá muy su/cia).', alumnos: ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Espinoza Pizarro, Sofía', 'Gutiérrez Morales, Antonia', 'Jiménez Cárdenas, Florencia', 'López García, Maximiliano', 'Morales Sánchez, Trinidad', 'Reyes Cárdenas, Cristóbal', 'Toro Aravena, Juan Manuel', 'Torres Garrido, Felipe'] },
+          { k: 'pap', l: 'Palabra a palabra', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Lee palabra por palabra sin respetar las unidades de sentido (La / mesa / está / muy / sucia).', alumnos: ['González Vargas, Isidora', 'Ortiz Figueroa, Renata', 'Silva González, Amanda'] },
           { k: 'uc', l: 'Unidades cortas', color: '#2E8B4E', txt: '#FFFFFF', seg: '#2E8B4E', bg: '#D9EDD6', fg: '#2E6E33', d: 'Une algunas palabras formando pequeñas unidades (La mesa / está / muy sucia).', alumnos: [] },
           { k: 'flu', l: 'Fluido', color: '#187A44', txt: '#FFFFFF', seg: '#187A44', bg: '#CFE6D4', fg: '#1F5E2B', d: 'Lee en forma continua (La mesa está muy sucia. El lunes la voy a limpiar).', alumnos: [] }
         ]
@@ -781,9 +813,9 @@ class Component extends DCLogic {
         titulo: 'Comprensión', fuente: segundo ? 'Comprensión grupal del texto Bongo (5 preguntas, Set de inicio).' : 'Comprensión oral: 5 preguntas de la Alfaruta de línea base (marzo).',
         nota: 'Se espera que responda correctamente al menos 4 de 5 preguntas (nivel Comprensivo del Camino lector).',
         niveles: [
-          { k: 'c01', l: '0 a 2 de 5', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDE7E7', fg: '#C0353F', d: 'Responde bien 2 preguntas o menos.', alumnos: ['Barrantes, José Luis', 'Díaz, Tomás', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Soto, Matías', 'Vargas, Emilia'] },
-          { k: 'c23', l: '3 de 5', color: '#F7BD14', txt: '#1F2A37', seg: '#F7BD14', bg: '#FCF6D2', fg: '#8A6D00', d: 'Responde bien 3 de las 5 preguntas.', alumnos: ['Aguilera, David', 'Anderson, Ana', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Jiménez, Florencia', 'Morales, Trinidad', 'Núñez, Gaspar', 'Rojas, Valentina', 'Toro, Juan Manuel', 'Torres, Felipe'] },
-          { k: 'c45', l: '4 a 5 de 5', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Responde bien 4 o 5 de las 5 preguntas.', alumnos: ['Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Ortiz, Renata', 'Reyes, Cristóbal', 'Silva, Amanda'] }
+          { k: 'c01', l: '0 a 2 de 5', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDE7E7', fg: '#C0353F', d: 'Responde bien 2 preguntas o menos.', alumnos: ['Barrantes Rojas, José Luis', 'Díaz Morales, Tomás', 'Muñoz Gutiérrez, Joaquín', 'Pérez Vera, Agustín', 'Soto Henríquez, Matías', 'Vargas Saavedra, Emilia'] },
+          { k: 'c23', l: '3 de 5', color: '#F7BD14', txt: '#1F2A37', seg: '#F7BD14', bg: '#FCF6D2', fg: '#8A6D00', d: 'Responde bien 3 de las 5 preguntas.', alumnos: ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Contreras Aguilera, Isabella', 'Espinoza Pizarro, Sofía', 'Fernández Alarcón, Lucas', 'Fuentes Molina, Benjamín', 'Herrera Ramírez, Vicente', 'Jiménez Cárdenas, Florencia', 'Morales Sánchez, Trinidad', 'Núñez Gutiérrez, Gaspar', 'Rojas Cortés, Valentina', 'Toro Aravena, Juan Manuel', 'Torres Garrido, Felipe'] },
+          { k: 'c45', l: '4 a 5 de 5', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Responde bien 4 o 5 de las 5 preguntas.', alumnos: ['Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'González Vargas, Isidora', 'Gutiérrez Morales, Antonia', 'López García, Maximiliano', 'Ortiz Figueroa, Renata', 'Reyes Cárdenas, Cristóbal', 'Silva González, Amanda'] }
         ]
       }
     };
@@ -798,8 +830,8 @@ class Component extends DCLogic {
       const cal = INDICADORES.calidad.niveles;
       // Meta 2°: solo Unidades cortas y Fluido alcanzan la meta; Palabra a palabra queda bajo la meta.
       Object.assign(cal[2], { color: '#F7BD14', txt: '#1F2A37', seg: '#F7BD14', bg: '#FFE3BC', fg: '#8A4A00' });
-      cal[0].alumnos = []; cal[1].alumnos = ["Ibarra, Vicente"]; cal[2].alumnos = ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"]; cal[3].alumnos = ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano"]; cal[4].alumnos = ["Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"];
-      const com = INDICADORES.comprension.niveles; com[0].alumnos = []; com[1].alumnos = ["Ibarra, Vicente", "Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"]; com[2].alumnos = ["Acevedo, Tomás", "Carrasco, Diego", "Cortés, Antonella", "Donoso, Ignacio", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Guzmán, Alonso", "Lagos, Trinidad", "Maldonado, Benjamín", "Paredes, Lucas", "Pizarro, Amanda", "Saavedra, Cristóbal", "Urrutia, Sofía", "Valdés, Maximiliano", "Alarcón, Javiera", "Cáceres, Florencia", "Escobar, Catalina", "Garrido, Emilia", "Hidalgo, Constanza", "Medina, Agustina", "Olivares, Maite", "Riquelme, Isidora", "Salinas, Renata", "Zúñiga, Antonia"];
+      cal[0].alumnos = []; cal[1].alumnos = ["Ibarra Pérez, Vicente"]; cal[2].alumnos = ["Bustos Gallardo, Martín", "Navarro García, Joaquín", "Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe"]; cal[3].alumnos = ["Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano"]; cal[4].alumnos = ["Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia", "Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"];
+      const com = INDICADORES.comprension.niveles; com[0].alumnos = []; com[1].alumnos = ["Ibarra Pérez, Vicente", "Bustos Gallardo, Martín", "Navarro García, Joaquín", "Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe"]; com[2].alumnos = ["Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano", "Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia", "Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"];
     }
     if (segundo) {
       // Rangos de velocidad de 2° básico (documento «Categorías - Monitoreo», Alfadeca).
@@ -812,22 +844,22 @@ class Component extends DCLogic {
     }
     const ALF = {
       grafema: { t: 'Reconocimiento del grafema', d: 'Reconoce las letras escritas y las asocia con su sonido.', datos: {
-        nr: [], ic: ['Barrantes, José Luis', 'Díaz, Tomás', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Soto, Matías', 'Vargas, Emilia'],
-        de: ['Aguilera, David', 'Anderson, Ana', 'Contreras, Isabella', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Herrera, Vicente', 'Jiménez, Florencia', 'Núñez, Gaspar', 'Rojas, Valentina'],
-        es: ['Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'Espinoza, Sofía', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Morales, Trinidad', 'Ortiz, Renata', 'Reyes, Cristóbal', 'Silva, Amanda', 'Toro, Juan Manuel', 'Torres, Felipe'] } },
+        nr: [], ic: ['Barrantes Rojas, José Luis', 'Díaz Morales, Tomás', 'Muñoz Gutiérrez, Joaquín', 'Pérez Vera, Agustín', 'Soto Henríquez, Matías', 'Vargas Saavedra, Emilia'],
+        de: ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Contreras Aguilera, Isabella', 'Fernández Alarcón, Lucas', 'Fuentes Molina, Benjamín', 'Herrera Ramírez, Vicente', 'Jiménez Cárdenas, Florencia', 'Núñez Gutiérrez, Gaspar', 'Rojas Cortés, Valentina'],
+        es: ['Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'Espinoza Pizarro, Sofía', 'González Vargas, Isidora', 'Gutiérrez Morales, Antonia', 'López García, Maximiliano', 'Morales Sánchez, Trinidad', 'Ortiz Figueroa, Renata', 'Reyes Cárdenas, Cristóbal', 'Silva González, Amanda', 'Toro Aravena, Juan Manuel', 'Torres Garrido, Felipe'] } },
       cf: { t: 'Conciencia fonológica', d: 'Identifica y manipula los sonidos de las palabras (sílabas y fonemas).', datos: {
-        nr: [], ic: ['Barrantes, José Luis', 'Díaz, Tomás', 'Herrera, Vicente', 'Muñoz, Joaquín', 'Pérez, Agustín', 'Rojas, Valentina', 'Soto, Matías', 'Vargas, Emilia'],
-        de: ['Aguilera, David', 'Anderson, Ana', 'Contreras, Isabella', 'Espinoza, Sofía', 'Fernández, Lucas', 'Fuentes, Benjamín', 'Jiménez, Florencia', 'Morales, Trinidad', 'Núñez, Gaspar', 'Toro, Juan Manuel', 'Torres, Felipe'],
-        es: ['Araya, María Paz', 'Bravo, Leonardo', 'Castillo, Martina', 'González, Isidora', 'Gutiérrez, Antonia', 'López, Maximiliano', 'Ortiz, Renata', 'Reyes, Cristóbal', 'Silva, Amanda'] } },
+        nr: [], ic: ['Barrantes Rojas, José Luis', 'Díaz Morales, Tomás', 'Herrera Ramírez, Vicente', 'Muñoz Gutiérrez, Joaquín', 'Pérez Vera, Agustín', 'Rojas Cortés, Valentina', 'Soto Henríquez, Matías', 'Vargas Saavedra, Emilia'],
+        de: ['Aguilera Sánchez, David', 'Anderson Vargas, Ana', 'Contreras Aguilera, Isabella', 'Espinoza Pizarro, Sofía', 'Fernández Alarcón, Lucas', 'Fuentes Molina, Benjamín', 'Jiménez Cárdenas, Florencia', 'Morales Sánchez, Trinidad', 'Núñez Gutiérrez, Gaspar', 'Toro Aravena, Juan Manuel', 'Torres Garrido, Felipe'],
+        es: ['Araya Guzmán, María Paz', 'Bravo Gutiérrez, Leonardo', 'Castillo Valenzuela, Martina', 'González Vargas, Isidora', 'Gutiérrez Morales, Antonia', 'López García, Maximiliano', 'Ortiz Figueroa, Renata', 'Reyes Cárdenas, Cristóbal', 'Silva González, Amanda'] } },
       oral: { t: 'Comprensión oral', d: 'Comprende un texto escuchado y responde preguntas sobre él (5 preguntas).', datos: {
         nr: [], ic: INDICADORES.comprension.niveles[0].alumnos, de: INDICADORES.comprension.niveles[1].alumnos, es: INDICADORES.comprension.niveles[2].alumnos } },
       pseudo: { t: 'Lectura de pseudopalabras', d: 'Lee palabras inventadas aplicando la decodificación.', datos: null },
       lectora: { t: 'Comprensión lectora', d: 'Comprende palabras, oraciones y textos que lee por sí mismo.', datos: null }
     };
     if (segundo) {
-      ALF.grafema.datos = { nr: [], ic: [], de: ['Ibarra, Vicente'], es: ["Bustos, Martín", "Navarro, Joaquín", "Quiroz, Gaspar", "Tapia, Felipe"] };
-      ALF.cf.datos = { nr: [], ic: [], de: ['Ibarra, Vicente', 'Quiroz, Gaspar'], es: ['Bustos, Martín', 'Navarro, Joaquín', 'Tapia, Felipe'] };
-      ALF.oral.datos = { nr: [], ic: [], de: ['Ibarra, Vicente', 'Bustos, Martín'], es: ['Navarro, Joaquín', 'Quiroz, Gaspar', 'Tapia, Felipe'] };
+      ALF.grafema.datos = { nr: [], ic: [], de: ['Ibarra Pérez, Vicente'], es: ["Bustos Gallardo, Martín", "Navarro García, Joaquín", "Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe"] };
+      ALF.cf.datos = { nr: [], ic: [], de: ['Ibarra Pérez, Vicente', 'Quiroz Parra, Gaspar'], es: ['Bustos Gallardo, Martín', 'Navarro García, Joaquín', 'Tapia Guzmán, Felipe'] };
+      ALF.oral.datos = { nr: [], ic: [], de: ['Ibarra Pérez, Vicente', 'Bustos Gallardo, Martín'], es: ['Navarro García, Joaquín', 'Quiroz Parra, Gaspar', 'Tapia Guzmán, Felipe'] };
     }
 
     const raw = NIVELES.map((x) => (curso[x.k].length / total) * 100);
@@ -858,7 +890,7 @@ class Component extends DCLogic {
             aria: I.titulo + ', ' + x.l + ': ' + pc[i] + '%, ' + x.alumnos.length + ' estudiantes. Ver quiénes',
             open: () => { clearTimeout(this._c3); this.setState({ pop3: true, pop3Out: false, ind: key, ind3: x.k, wave: wave + 1 }); }
           })),
-          actual: { l: sel.l, d: sel.d, n: sel.alumnos.length, bg: sel.bg, fg: sel.fg, hay: sel.alumnos.length > 0, vacio: sel.alumnos.length === 0, enMeta: (META_K[key] || []).indexOf(sel.k) >= 0, alumnos: sel.alumnos.slice().sort((a, b) => a.localeCompare(b, 'es')).map((n, j) => ({ n, v: I.valor ? I.valor(n) : '', hasV: !!I.valor, anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) },
+          actual: { l: sel.l, d: sel.d, n: sel.alumnos.length, bg: sel.bg, fg: sel.fg, hay: sel.alumnos.length > 0, vacio: sel.alumnos.length === 0, enMeta: (META_K[key] || []).indexOf(sel.k) >= 0, alumnos: sel.alumnos.slice().sort((a, b) => a.localeCompare(b, 'es')).map((n, j) => ({ n, nc: corto(n), v: I.valor ? I.valor(n) : '', hasV: !!I.valor, anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) },
           metaLinea: key === 'comprension' ? 'Meta: responder bien 4 o 5 de las 5 preguntas.' : key === 'calidad' ? (segundo ? 'Meta de 2° básico: leer en unidades cortas o fluido.' : 'Meta de 1° básico: leer palabra a palabra o mejor.') : 'Meta de 2° básico: 64 palabras por minuto o más (media alta).',
           histCols: 'repeat(' + I.niveles.length + ', minmax(0, 1fr))',
           hist: (() => { const mx = Math.max(1, ...I.niveles.map((x) => x.alumnos.length)); return I.niveles.map((x, i) => { const n = x.alumnos.length; const meta = (META_K[key] || []).indexOf(x.k) >= 0; return {
@@ -996,7 +1028,7 @@ class Component extends DCLogic {
           p, pNom: pafNom(p), total: d.ev.length, lib: LIBROS[Math.min(3, Math.floor((p - 1) / 5))].l, lbg: LIBROS[Math.min(3, Math.floor((p - 1) / 5))].bg, lfg: LIBROS[Math.min(3, Math.floor((p - 1) / 5))].fg,
           totalTxt: (() => { const t = d.ev.filter((e) => e.textos).length; const pf = d.ev.length - t; return pf + ' evaluados con palabras' + (t ? ' + ' + t + ' que ya lee' + (t > 1 ? 'n' : '') + ' textos' : ''); })(),
           niveles: LOGRO.map((x, i) => ({ l: x.l, color: x.color, d: x.d, pct: d.pcts[i] + '%', sel: x.k === k ? 'true' : 'false', cls: x.k === k ? 'ep-lvl ep-lvl-on' : 'ep-lvl', border: x.k === k ? '#004676' : '#DCE3EA', pick: () => this.setState({ nivel2: x.k, wave: wave + 1 }) })),
-          actual: { l: g.l, n: d.grupos[gi].length, bg: g.bg, fg: g.fg, alumnos: d.grupos[gi].map((e, j) => ({ n: e.n, score: e.textos ? 'Ya lee textos' : e.ok + '/10', sBg: e.textos ? '#E6F3E2' : 'transparent', sFg: e.textos ? '#2F6B2E' : '#5F6B78', sW: e.textos ? 700 : 400, sPad: e.textos ? '0 9px' : '0', anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) }
+          actual: { l: g.l, n: d.grupos[gi].length, bg: g.bg, fg: g.fg, alumnos: d.grupos[gi].map((e, j) => ({ n: e.n, nc: corto(e.n), score: e.textos ? 'Lee textos' : e.ok + '/10', sBg: e.textos ? '#E6F3E2' : 'transparent', sFg: e.textos ? '#2F6B2E' : '#5F6B78', sW: e.textos ? 700 : 400, sPad: e.textos ? '0 9px' : '0', anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) }
         };
       })(),
       indTabs: [['comprension', 'Comprensión'], ['calidad', 'Calidad']].map(([k, l]) => ({ l, sel: k === (st.ind || 'calidad') ? 'true' : 'false', cls: k === (st.ind || 'calidad') ? 'ep-tab ep-tab-on' : 'ep-tab', pick: () => this.setState({ ind: k, indWave: (st.indWave || 0) + 1 }) })),
@@ -1045,7 +1077,7 @@ class Component extends DCLogic {
           hover: hvI >= 0 ? { l: ALF_NIV[hvI].l, pct: pc[hvI] + '%', n: counts[hvI] } : { l: '', pct: '', n: 0 },
           filas: ALF_NIV.map((x, i) => ({ l: x.l, color: x.color, pct: pc[i] + '%', cuenta: cuenta(counts[i]), cls: hv === x.k ? 'ep-row ep-row-on' : 'ep-row', cursor: counts[i] ? 'pointer' : 'default', aria: A.t + ', ' + x.l + ': ' + pc[i] + '%, ' + cuenta(counts[i]) + (counts[i] ? '. Ver quiénes' : ''), enter: () => this.setState({ alfHover: counts[i] ? x.k : null }), leave: () => this.setState({ alfHover: null }), open: () => { if (counts[i]) openK(x.k); } })),
           niveles: ALF_NIV.map((x, i) => ({ l: x.l, color: x.color, pct: pc[i] + '%', cuenta: cuenta(counts[i]), sel: x.k === sk ? 'true' : 'false', cls: x.k === sk ? 'ep-lvl ep-lvl-on' : 'ep-lvl', op: counts[i] ? 1 : 0.6, pick: () => this.setState({ alfSel: x.k, wave: wave + 1 }) })),
-          actual: { l: sx.l, n: counts[si], bg: sx.bg, fg: sx.fg, hay: counts[si] > 0, vacio: counts[si] === 0, alumnos: A.datos[sk].map((n, j) => ({ n, anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) }
+          actual: { l: sx.l, n: counts[si], bg: sx.bg, fg: sx.fg, hay: counts[si] > 0, vacio: counts[si] === 0, alumnos: A.datos[sk].map((n, j) => ({ n, nc: corto(n), anim, delay: (0.05 + j * 0.03).toFixed(2) + 's' })) }
         };
       })(),
       hasPop4: !!st.pop4,
@@ -1062,11 +1094,11 @@ class Component extends DCLogic {
         const META_VEL = 64;
         const lvlCurso = (n) => Math.max(0, ['nl', 'in', 'ep', 'lp', 'co'].findIndex((k) => curso[k].indexOf(n) >= 0));
         const LC = NIVELES;
-        const TXT = { l: 'Ya lee textos', bg: '#E6F3E2', fg: '#2F6B2E', color: '#1F9A55' };
+        const TXT = { l: 'Lee textos', bg: '#E6F3E2', fg: '#2F6B2E', color: '#1F9A55' };
         const calK = (n) => (esMarzo ? null : INDICADORES.calidad.niveles.find((x) => x.alumnos.indexOf(n) >= 0)) || SIN;
         const SIN = { l: 'Sin monitoreo', bg: '#FFFFFF', fg: '#6B7684', color: '#C2C9D0', bd: '1px dashed #C2C9D0' };
         const comK = (n) => segundo ? (INDICADORES.comprension.niveles.find((x) => x.alumnos.indexOf(n) >= 0) || SIN) : ALF_NIV[1 + [ALF.oral.datos.ic, ALF.oral.datos.de, ALF.oral.datos.es].findIndex((a) => a.indexOf(n) >= 0)];
-        const NOMBRES = segundo ? ["Acevedo, Tomás", "Alarcón, Javiera", "Bustos, Martín", "Carrasco, Diego", "Cortés, Antonella", "Cáceres, Florencia", "Donoso, Ignacio", "Escobar, Catalina", "Figueroa, Matías", "Fuentealba, Josefa", "Gallardo, Sebastián", "Garrido, Emilia", "Guzmán, Alonso", "Hidalgo, Constanza", "Ibarra, Vicente", "Lagos, Trinidad", "Maldonado, Benjamín", "Medina, Agustina", "Navarro, Joaquín", "Olivares, Maite", "Paredes, Lucas", "Pizarro, Amanda", "Quiroz, Gaspar", "Riquelme, Isidora", "Saavedra, Cristóbal", "Salinas, Renata", "Tapia, Felipe", "Urrutia, Sofía", "Valdés, Maximiliano", "Zúñiga, Antonia"] : Object.keys(PAF_ALL);
+        const NOMBRES = segundo ? ["Acevedo Vergara, Tomás", "Alarcón Núñez, Javiera", "Bustos Gallardo, Martín", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Cáceres Morales, Florencia", "Donoso Saavedra, Ignacio", "Escobar Saavedra, Catalina", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Garrido Figueroa, Emilia", "Guzmán Gutiérrez, Alonso", "Hidalgo Saavedra, Constanza", "Ibarra Pérez, Vicente", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Medina Valenzuela, Agustina", "Navarro García, Joaquín", "Olivares Cortés, Maite", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Quiroz Parra, Gaspar", "Riquelme Cárdenas, Isidora", "Saavedra Álvarez, Cristóbal", "Salinas Olivares, Renata", "Tapia Guzmán, Felipe", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano", "Zúñiga Tapia, Antonia"] : Object.keys(PAF_ALL);
         const VEL2 = { in: 38, ep: 50, lp: 62, co: 78 };
         const rows = NOMBRES.map((n) => {
           const arr = PAF_CURSO[n] || []; const last = arr[arr.length - 1]; const textos = LEE_TEXTOS.indexOf(n) >= 0;
@@ -1085,7 +1117,7 @@ class Component extends DCLogic {
           // PAF: color por último paso monitoreado, con su número.
           // 2° básico (Alix, 10 dic): se monitorean solo las PAF de 1°; las de 2° quedan para la app de práctica en casa.
           // Si las lee bien, check verde, sin conteo ni nombre de paso.
-          const cPaf = segundo ? (!arr.length && !textos ? sinDato('Sin monitoreo de PAF de 1° básico') : textos || last >= 8 ? cell('✓', 'verde', 'Lee bien las PAF de 1° básico') : cell('Por reforzar', 'amar', 'Aún no lee bien las PAF de 1° básico')) : !arr.length && !textos ? sinDato('Sin monitoreo de PAF') : textos ? cell('10', 'verde', 'Ya lee textos', '· ' + (segundo ? nomP(5) : 'P' + (arr.length || 5))) : cell(last, last >= 8 ? 'verde' : last >= 4 ? 'amar' : 'rosa', 'Palabras correctas en el último paso monitoreado', '· ' + (segundo ? nomP(arr.length) : 'P' + arr.length));
+          const cPaf = segundo ? (!arr.length && !textos ? sinDato('Sin monitoreo de PAF de 1° básico') : textos || last >= 8 ? cell('✓', 'verde', 'Lee bien las PAF de 1° básico') : cell('Por reforzar', 'amar', 'Aún no lee bien las PAF de 1° básico')) : !arr.length && !textos ? sinDato('Sin monitoreo de PAF') : textos ? cell('10', 'verde', 'Lee textos', '· ' + (segundo ? nomP(5) : 'P' + (arr.length || 5))) : cell(last, last >= 8 ? 'verde' : last >= 4 ? 'amar' : 'rosa', 'Palabras correctas en el último paso monitoreado', '· ' + (segundo ? nomP(arr.length) : 'P' + arr.length));
           // Calidad por rangos, distinto en 1° y 2°.
           const CAL1 = { ini: 'rosa', sil: 'amar', pap: 'verde', uc: 'verde', flu: 'verdeF' }, CAL2 = { ini: 'rosa', sil: 'rosa', pap: 'amar', uc: 'verde', flu: 'verdeF' };
           const CALAB = { ini: 'NL', sil: 'Silábico', pap: 'Pal. a pal.', uc: 'U. cortas', flu: 'Fluido' };
@@ -1099,8 +1131,10 @@ class Component extends DCLogic {
           const cf = 8 + lv * 3 + h % 4;
           const cCf = lv === 0 && h % 3 === 0 ? sinDato('Sin toma de conciencia fonológica') : cell(cf, 'neutro', 'Última toma');
           const cells = segundo ? [cell(letras, cLetras, 'Letras conocidas (acumulado)', '/ 27'), cPaf, cCal, cVel, cCom] : [cCf, cell(letras, cLetras, 'Letras conocidas (acumulado)', '/ 27'), cPaf, cCal, cCom];
-          return { n, paso: segundo ? (textos ? 5 : arr.length) : arr.length, pcpm, lvl: lv, pafRank: LOGRO.indexOf(paf), cells };
+          return { n, paso: segundo ? (textos ? 5 : arr.length) : arr.length, pcpm, lvl: lv, pafRank: LOGRO.indexOf(paf), cells, nivel: lc.l, nbg: lc.bg, nfg: lc.fg, ndot: lc.color, ndesc: lc.d };
         });
+        const SOLO = Array.isArray(this.props.nombres) ? this.props.nombres : null;
+        if (SOLO) { for (let i = rows.length - 1; i >= 0; i--) if (SOLO.indexOf(rows[i].n) < 0) rows.splice(i, 1); }
         const ord = st.orden || 'Necesidad de apoyo';
         if (ord === 'Apellido (A-Z)') rows.sort((a, b) => a.n.localeCompare(b.n, 'es'));
         else if (ord === 'Apellido (Z-A)') rows.sort((a, b) => b.n.localeCompare(a.n, 'es'));
@@ -1123,7 +1157,7 @@ class Component extends DCLogic {
       actual: {
         l: selN.l, n: curso[selK].length, bg: selN.bg, fg: selN.fg,
         hay: curso[selK].length > 0, vacio: curso[selK].length === 0,
-        alumnos: curso[selK].map((n, i) => ({ n, anim, delay: (0.05 + i * 0.03).toFixed(2) + 's' }))
+        alumnos: curso[selK].map((n, i) => ({ n, nc: corto(n), anim, delay: (0.05 + i * 0.03).toFixed(2) + 's' }))
       }
     };
     // Descargas de gráficos (PNG) y del resultado del estudiante (PDF), con la fecha de los datos.
@@ -1131,6 +1165,9 @@ class Component extends DCLogic {
     const CURSO_N = segundo ? '2° Básico A' : '1° Básico A';
     const dl = (t, fmt) => () => { if (this.props.onToast) this.props.onToast('Descargando «' + t + '» de ' + CURSO_N + ' con fecha ' + FECHA + ' (' + (fmt || 'PNG') + ').'); };
     R.fechaDatos = FECHA;
+    R.soloTabla = !!this.props.soloTabla; R.noSolo = !this.props.soloTabla;
+    R.hasPi = !!st.piTipo; R.piTipo = st.piTipo || 'paf'; R.cursoPi = segundo ? '2A' : '1A';
+    R.verPaf = () => this.setState({ piTipo: 'paf' }); R.verTextos = () => this.setState({ piTipo: 'textos' }); R.cerrarPi = () => this.setState({ piTipo: null });
     R.toastFn = (m) => { if (this.props.onToast) this.props.onToast(m); };
     R.descargarInforme = () => { if (this.props.onToast) this.props.onToast('Descargando el informe de ' + CURSO_N + ' (' + (esMarzo ? 'Monitoreo 1' : 'Monitoreo 2') + ', todas las secciones) con fecha ' + FECHA + ' (PDF).'); };
     R.dlCamino = dl('El Camino Lector'); R.dlPaf = dl(R.pafTitulo); R.dlInd = dl('Indicadores de lectura'); R.dlAlf = dl('Alfaruta');
@@ -1145,7 +1182,7 @@ class Component extends DCLogic {
       n: fila.n,
       mon: esMarzo ? 'Monitoreo 1 · diagnóstico de marzo' : segundo ? 'Monitoreo 2 · Set de inicio: Bongo' : 'Monitoreo 2 · Pasos 1 y 2',
       fecha: esMarzo ? 'aplicado en marzo' : 'aplicado en abril',
-      res: fila.cells.map((c, i) => Object.assign({}, c, { l: R.tCols[i].l, s: R.tCols[i].s, delay: (0.08 + i * 0.05).toFixed(2) + 's' }))
+      res: [{ l: 'Nivel lector', tip: fila.ndesc, v: fila.nivel, hasSub: false, sub: '', bg: fila.nbg, fg: fila.nfg, bd: '0', nivel: '', dot: 'transparent', delay: '0.05s' }].concat(fila.cells.map((c, i) => Object.assign({}, c, { l: R.tCols[i].l, s: R.tCols[i].s, delay: (0.11 + i * 0.05).toFixed(2) + 's' })))
     } : { n: '', mon: '', fecha: '', res: [] };
     return R;
   }
