@@ -121,12 +121,26 @@ body{margin:0}
         <span class="sb-label">Acerca de Alfadeca</span>
       </a>
     </li>
+    <sc-if value="{{ movil }}" hint-placeholder-val="{{ false }}">
+      <li>
+        <a href="#" class="{{ ayudaCls }}" aria-current="{{ ayudaCurrent }}" onClick="{{ ayuda }}">
+          <span class="sb-tile" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"></path><path d="M12 17v.01"></path></svg></span>
+          <span class="sb-label">Ayuda</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="sb-item" onClick="{{ salir }}">
+          <span class="sb-tile" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"></path><path d="M14 8l4 4-4 4"></path><path d="M18 12H9"></path></svg></span>
+          <span class="sb-label">Salir de la plataforma</span>
+        </a>
+      </li>
+    </sc-if>
   </ul>
   <div style="height: 1px; background: {{ divBg }}; margin: 14px 0 14px 0"></div>
   <div class="sb-foot" style="padding: 0 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><img src="assets/8a760ed83a596095c0ded927a5f24c32.png" alt="Fundación Rassmuss" style="width: 128px; height: auto; display: block; align-self: center"></div>
 </nav>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["inicio","avance","evaluaciones","perfil","recursos","acerca"],"default":"evaluaciones"},"collapsed":{"editor":"boolean","default":false},"azul":{"editor":"boolean","default":true},"onAzul":{"editor":null},"onToggle":{"editor":null},"onNavigate":{"editor":null},"intro":{"editor":"boolean","default":false},"$preview":{"width":280,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["inicio","avance","evaluaciones","perfil","recursos","acerca"],"default":"evaluaciones"},"collapsed":{"editor":"boolean","default":false},"azul":{"editor":"boolean","default":true},"onAzul":{"editor":null},"onToggle":{"editor":null},"onNavigate":{"editor":null},"intro":{"editor":"boolean","default":false},"movil":{"editor":"boolean","default":false},"enAyuda":{"editor":"boolean","default":false},"onAyuda":{"editor":null},"onSalir":{"editor":null},"$preview":{"width":280,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
@@ -167,6 +181,10 @@ class Component extends DCLogic {
         subCls: 'sb-sub' + (this.props.sub === 'monitoreo' ? ' sb-sub-on' : ''), subCurrent: this.props.sub === 'monitoreo' ? 'page' : 'false',
         subPick: go('monitoreo')
       })),
+      movil: !!this.props.movil,
+      ayudaCls: 'sb-item' + (this.props.enAyuda ? ' sb-on' : ''), ayudaCurrent: this.props.enAyuda ? 'page' : 'false',
+      ayuda: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onAyuda) this.props.onAyuda(); },
+      salir: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onSalir) this.props.onSalir(); },
       about: { cls: 'sb-item' + (active === 'acerca' ? ' sb-on' : ''), current: active === 'acerca' ? 'page' : 'false', tip: collapsed ? 'Acerca de Alfadeca' : '', pick: go('acerca') }
     };
   }

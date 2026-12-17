@@ -404,7 +404,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
     <sc-if value="{{ mobMenu }}" hint-placeholder-val="{{ false }}">
       <div class="alf-mback" onClick="{{ closeMob }}" aria-hidden="true"></div>
       <div class="alf-mdrawer" role="dialog" aria-modal="true" aria-label="Menú">
-        <dc-import name="Sidebar" azul="{{ menuAzul }}" onAzul="{{ setMenuAzul }}" active="{{ navActive }}" sub="{{ navSub }}" collapsed="{{ false }}" onToggle="{{ closeMob }}" onNavigate="{{ navigate }}" hint-size="300px,900px"></dc-import>
+        <dc-import name="Sidebar" azul="{{ menuAzul }}" onAzul="{{ setMenuAzul }}" active="{{ navActive }}" sub="{{ navSub }}" collapsed="{{ false }}" onToggle="{{ closeMob }}" onNavigate="{{ navigate }}" movil="{{ true }}" enAyuda="{{ enAyuda }}" onAyuda="{{ mobAyuda }}" onSalir="{{ mobSalir }}" hint-size="300px,900px"></dc-import>
       </div>
     </sc-if>
     <main class="alf-main" style="display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 40px 24px">
@@ -1099,10 +1099,10 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
         </button>
       </div>
-      <p style="margin: 0; padding: 20px 24px 0 24px; font-size: 16px; line-height: 23px; color: #6B7684">Estás a punto de cerrar tu cuenta.<br>¿Seguro quieres continuar?</p>
+      <p style="margin: 0; padding: 20px 24px 0 24px; font-size: 16px; line-height: 23px; color: #6B7684">Estás a punto de cerrar sesión.<br>¿Seguro quieres continuar?</p>
       <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 30px 22px 22px 22px">
         <dc-import name="Boton" label="No, quedarme" variant="ghost" icon="shieldCheck" onClick="{{ cancelSalir }}" hint-size="170px,46px"></dc-import>
-        <dc-import name="Boton" label="Si, salir" variant="danger" icon="logout" onClick="{{ confirmSalir }}" hint-size="140px,46px"></dc-import>
+        <dc-import name="Boton" label="Sí, salir" variant="danger" icon="logout" onClick="{{ confirmSalir }}" hint-size="140px,46px"></dc-import>
       </div>
     </div>
   </div>
@@ -1471,7 +1471,7 @@ class Component extends DCLogic {
         this.setState({ idx: i < 0 ? 0 : i, sec: null, paso: null, log: [], acc: {}, monWave: (st.monWave || 0) + 1 });
       },
       puntoLabel: paso,
-      puntos: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => 'Paso ' + x),
+      puntos: Array.from({ length: secKey === 'letras' ? 10 : 20 }, (_, k) => 'Paso ' + (k + 1)),
       setPunto: (v) => { const m = /Paso (\d+)/.exec(v); this.setState({ paso: m ? Number(m[1]) : 1 }); },
       puntoSub: subEval,
       puntoFijo: secKey === 'cf' || secKey === 'vocales',
@@ -1678,6 +1678,9 @@ class Component extends DCLogic {
       mobMenu: tier === 'mobile' && !!st.mobMenu, mobMenuAria: st.mobMenu ? 'true' : 'false',
       openMob: () => this.setState({ mobMenu: true }),
       closeMob: () => this.setState({ mobMenu: false }),
+      enAyuda: screen === 'ayuda',
+      mobAyuda: () => { this.setState({ mobMenu: false, screen: 'ayuda', drawer: null }); this.top(); },
+      mobSalir: () => { clearTimeout(this._sT); this.setState({ mobMenu: false, salir: true, salirOut: false }); },
       bellAria: 'Notificaciones' + (notifList.filter((x) => !x.read).length ? ' (' + notifList.filter((x) => !x.read).length + ' sin leer)' : ''),
       menuAzul: true,
       setMenuAzul: (v) => this.setState({ menuAzul: !!v }),

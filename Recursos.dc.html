@@ -200,6 +200,7 @@ class Component extends DCLogic {
     // Lo nuevo primero: en Recomendados manda la fecha de la recomendación; en el resto, la de publicación.
     list.sort((x, y) => ((tabKey === 'rec' ? y.rec : y.pub) > (tabKey === 'rec' ? x.rec : x.pub) ? 1 : -1));
     if (fmt !== 'todos') list = list.filter((r) => r.tipo === fmt);
+    if (cat !== 'todas') list = list.filter((r) => r.cats.indexOf(cat) >= 0);
     if (q.trim()) list = list.filter((r) => norm(r.t).indexOf(norm(q.trim())) >= 0);
     const wave = st.wave || 0;
     const anim = wave % 2 ? 'rcRiseB' : 'rcRiseA';

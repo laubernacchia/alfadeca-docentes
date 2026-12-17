@@ -152,7 +152,7 @@ body{margin:0}
     <section id="sp-ultimo" class="{{ ultCls }}" style="animation-delay: .12s; flex: 1 1 340px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 24px 24px 24px 24px">
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
         <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8.5 10.5l2.2 2.2 4.5-4.5"></path></svg></span>Último acompañamiento</h2>
-        <button class="sp-lnk" onClick="{{ openLista }}" aria-label="Ver todos los monitoreos" style="display: inline-flex; align-items: center; gap: 4px; font-size: 16px; min-height: 30px">Ver todos<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+        <button class="sp-lnk" onClick="{{ openLista }}" aria-label="Ver todos los acompañamientos" style="display: inline-flex; align-items: center; gap: 4px; font-size: 16px; min-height: 30px">Ver todos<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
       </div>
       <div style="display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; padding-bottom: 18px; border-bottom: 1px solid #EEF1F4">
         <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: #EEF2F9; color: #004676; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">LA</span>
@@ -239,11 +239,11 @@ body{margin:0}
 
 <sc-if value="{{ hasDrawer }}" hint-placeholder-val="{{ false }}">
   <div class="{{ ovlCls }}" aria-hidden="true" onClick="{{ closeDrawer }}" style="--sb: {{ sb }}"></div>
-  <aside class="{{ drawerCls }}" role="dialog" aria-modal="true" aria-label="Monitoreos" style="font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
+  <aside class="{{ drawerCls }}" role="dialog" aria-modal="true" aria-label="Acompañamientos" style="font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
     <div class="sp-track" style="transform: {{ trackX }}">
       <div class="sp-pane" aria-hidden="{{ listaHidden }}" style="padding: 24px 22px 28px 22px">
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
-          <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FDE7E7; color: #C0353F; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1"></path><path d="M9 13l2 2 4-4.5"></path></svg></span>Monitoreos</h2>
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8.5 10.5l2.2 2.2 4.5-4.5"></path></svg></span>Acompañamientos</h2>
           <button class="sp-x" aria-label="Cerrar" onClick="{{ closeDrawer }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin: -4px -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
         </div>
         <div style="position: relative; z-index: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px">
@@ -273,7 +273,7 @@ body{margin:0}
       <div class="sp-pane" aria-hidden="{{ detalleHidden }}" style="padding: 24px 22px 28px 22px">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
           <span style="display: flex; align-items: center; gap: 6px">
-            <button class="sp-back" aria-label="Volver a la lista de monitoreos" onClick="{{ volverLista }}" style="width: 38px; height: 38px; margin-left: -8px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button>
+            <button class="sp-back" aria-label="Volver a la lista de acompañamientos" onClick="{{ volverLista }}" style="width: 38px; height: 38px; margin-left: -8px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button>
             <span style="display: flex; flex-direction: column"><span style="font-size: 15px; color: #5F6B78">Acompañamiento ·&nbsp;{{ sel.mentor }}</span><span style="font-size: 23px; line-height: 28px; font-weight: 500">{{ sel.fecha }}</span></span>
           </span>
           <button class="sp-x" aria-label="Cerrar" onClick="{{ closeDrawer }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 50%; background: transparent; color: #004676; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
@@ -413,7 +413,7 @@ class Component extends DCLogic {
       filtrado: !!(desde || hasta),
       limpiar: () => this.setState({ desde: '', hasta: '' }),
       vacia: filtrada.length === 0,
-      lista: filtrada.map((m, i) => ({ fecha: m.fecha, mentor: m.mentor, aria: 'Ver monitoreo del ' + m.fecha, delay: (0.25 + i * 0.06).toFixed(2) + 's', open: () => this.setState({ sel: monitoreos.indexOf(m), lastSel: monitoreos.indexOf(m) }) })),
+      lista: filtrada.map((m, i) => ({ fecha: m.fecha, mentor: m.mentor, aria: 'Ver acompañamiento del ' + m.fecha, delay: (0.25 + i * 0.06).toFixed(2) + 's', open: () => this.setState({ sel: monitoreos.indexOf(m), lastSel: monitoreos.indexOf(m) }) })),
       hasSel: !!shown,
       sel: shown || { fecha: '', mentor: '', tip: '', fortalezas: [], metas: [], comentario: '' },
 

@@ -318,6 +318,9 @@ body{margin:0}
                 </div>
               </sc-for>
             </div>
+            <sc-if value="{{ planVacia }}" hint-placeholder-val="{{ false }}">
+              <p role="alert" style="margin: 16px 0 0 0; display: flex; align-items: flex-start; justify-content: flex-end; gap: 6px; font-size: 15px; line-height: 20px; color: #C0353F"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>Escribe al menos un momento de la clase para guardar la planificación.</p>
+            </sc-if>
             <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 18px">
               <sc-if value="{{ puedeCancelar }}" hint-placeholder-val="{{ false }}">
                 <dc-import name="Boton" label="Cancelar" variant="text" icon="none" onClick="{{ cancelarEdicion }}" hint-size="110px,46px"></dc-import>
@@ -546,7 +549,7 @@ class Component extends DCLogic {
       const v = e && e.target ? e.target.value.slice(0, 65) : '';
       const all = Object.assign({}, (this.state && this.state.drafts) || {});
       all[dN] = Object.assign({}, all[dN] || {}, { [k]: v });
-      this.setState({ drafts: all });
+      this.setState({ drafts: all, planVacia: null });
     };
     const openDia = (n) => { this.setState({ view: 'dia', dia: n, editDia: null, wave: wave + 1 }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} };
     const recursos = [
@@ -689,11 +692,13 @@ class Component extends DCLogic {
           };
         })
       })),
+      planVacia: st.planVacia === dN && editing,
       guardarPlan: () => {
+        if (!Object.keys(draft).some((k) => k !== 'el' && String(draft[k] || '').trim())) { this.setState({ planVacia: dN }); return; }
         const p = Object.assign({}, (this.state && this.state.planes) || {});
         p[dN] = Object.assign({}, draft, { el: '20 may, ' + (planes[dN] ? '20:10' : '19:30') });
         const dr = Object.assign({}, (this.state && this.state.drafts) || {}); delete dr[dN];
-        this.setState({ planes: p, drafts: dr, editDia: null, wave: wave + 1 });
+        this.setState({ planes: p, drafts: dr, editDia: null, planVacia: null, wave: wave + 1 });
         this.toastMe('Planificación guardada', 'Día ' + dN + ' del Paso ' + nomP(pasoActual) + ' quedó planificado.');
       },
       cancelarEdicion: () => { const dr = Object.assign({}, (this.state && this.state.drafts) || {}); delete dr[dN]; this.setState({ editDia: null, drafts: dr }); },
