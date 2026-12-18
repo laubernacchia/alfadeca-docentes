@@ -25,7 +25,7 @@ body{margin:0}
 @keyframes apPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.98)}}
 @keyframes apLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes apNode{0%{opacity:0;transform:scale(.5)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
-@keyframes apToast{from{opacity:0;transform:translate(-50%,20px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes apToast{from{opacity:0;transform:translate(16px,8px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes apPulse{0%{box-shadow:0 0 0 0 rgba(79,179,230,.55)}100%{box-shadow:0 0 0 12px rgba(79,179,230,0)}}
 @keyframes apSpark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(15deg)}}
 .ap-rise{animation:apRiseA .6s cubic-bezier(.22,1,.36,1) backwards}
@@ -111,6 +111,10 @@ body{margin:0}
 .alf-seg button:hover{background:#EEF2F9 !important}
 .alf-seg button[aria-selected="true"],.alf-seg button[aria-checked="true"],.alf-seg button[aria-pressed="true"]{background:#004676 !important;color:#FFFFFF !important}
 .alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+.ap-headrow{flex-wrap:nowrap}
+.ap-headrow>:first-child{flex:1 1 auto}
+.ap-headrow>:last-child{flex:0 0 auto}
+@media (max-width:560px){.ap-headrow{flex-wrap:wrap}}
 .ap-soon2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:stretch}
 .ap-soon2>*{height:100%}
 </style>
@@ -133,7 +137,7 @@ body{margin:0}
 
 
       <section class="ap-rise" style="animation-delay: .06s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 16px 22px">
-        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 24px">
+        <div class="ap-headrow" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px">
           <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
             <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px"><strong style="font-size: 32px; line-height: 36px; font-weight: 800; color: #1F2A37">Paso&nbsp;{{ pasoNom }}</strong><span style="display: inline-flex; align-items: baseline; gap: 6px; color: #1F2A37"><span style="font-size: 20px; font-weight: 700">{{ pasoDe }}</span></span><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-size: 15px; align-self: center; font-weight: 700; white-space: nowrap">{{ libro.l }}</span></span>
             <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; line-height: 20px">
@@ -157,8 +161,8 @@ body{margin:0}
           </div>
         </div>
         <div class="ap-panel" style="margin-top: 24px">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
-          <span style="display: flex; align-items: center; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Planificación del Paso&nbsp;{{ pasoNom }}</strong></span></span>
+        <div class="ap-headrow" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px">
+          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: -7px; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Planificación del Paso&nbsp;{{ pasoNom }}</strong></span></span>
           <dc-import name="Boton" label="Planifica tu clase" variant="primary" icon="pencil" onClick="{{ planificarHoy }}" hint-size="200px,46px"></dc-import>
         </div>
         <ol aria-label="Días del paso" style="margin: 14px auto 0 auto; padding: 0; list-style: none; max-width: 760px; display: flex">
@@ -173,7 +177,7 @@ body{margin:0}
                   <sc-if value="{{ d.isPend }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: #C7CDD3"></span></sc-if>
                 </span>
                 <span style="font-size: 16px; font-weight: 700; color: #1F2A37">Día&nbsp;{{ d.n }}</span>
-                <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 600; color: {{ d.tagFg }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{ d.tagDot }}"></span>{{ d.tag }}</span>
+                <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 400; color: {{ d.tagFg }}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{ d.tagDot }}"></span>{{ d.tag }}</span>
                 <span class="ap-dlink">{{ d.cta }}</span>
               </button>
             </li>
@@ -181,8 +185,8 @@ body{margin:0}
         </ol>
         </div>
         <div class="ap-panel" style="margin-top: 16px">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 4px">
-          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Avance del año</strong><span style="max-width: 680px; font-size: 16px; line-height: 20px; color: #5F6B78">¿Tu curso va más adelantado? Toca un paso en la línea para marcarlo como completado.</span></span></span>
+        <div class="ap-headrow" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; margin-bottom: 4px">
+          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: -7px; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Avance del año</strong><span style="max-width: 680px; font-size: 16px; line-height: 20px; color: #5F6B78">¿Tu curso va más adelantado? Toca un paso en la línea para marcarlo como completado.</span></span></span>
           <dc-import name="Boton" label="Actualizar avance de pasos" variant="primary" icon="pencil" onClick="{{ openUp }}" hint-size="270px,46px"></dc-import>
         </div>
         <dc-import name="PaceTracker" onPick="{{ pickPaso }}" curso="{{ cursoId }}" actual="{{ pasoActual }}" esperado="{{ pasoEsperado }}" embebido="{{ embebido }}" monitoreos="{{ marcas }}" monActual="{{ monActual }}" hint-size="100%,200px"></dc-import>
@@ -204,7 +208,7 @@ body{margin:0}
         </div>
       </div>
 
-      <div class="ap-rise" style="animation-delay: .05s; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px">
+      <div class="ap-rise" style="animation-delay: .05s; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px 14px">
       <div role="tablist" aria-label="Días del paso" class="alf-seg">
         <sc-for list="{{ pills }}" as="pl" hint-placeholder-count="4">
           <button role="tab" aria-selected="{{ pl.sel }}" class="{{ pl.cls }}" onClick="{{ pl.pick }}" style="display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border-radius: 16px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">
@@ -212,13 +216,13 @@ body{margin:0}
           </button>
         </sc-for>
       </div>
+      <span style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 700; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg>{{ dia.fecha }}</span>
       </div>
-      <p class="ap-rise" style="animation-delay: .07s; margin: -4px 0 0 0; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; color: #3B4652"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>{{ dia.fecha }}</p>
 
       <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
         <section class="ap-rise" style="animation-name: {{ diaAnim }}; animation-delay: .1s; flex: 1 1 280px; max-width: 420px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 18px 18px 20px 18px">
-          <div style="display: flex; align-items: center; gap: 10px">
-            <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span>Páginas del libro</h2>
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px">
+            <h2 style="margin: 0; display: flex; align-items: flex-start; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: -5px; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v11a2.6 2.6 0 0 0-2.6-2.6H3z"></path><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v11a2.6 2.6 0 0 1 2.6-2.6H21z"></path></svg></span>Páginas del libro</h2>
             <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-size: 15px; font-weight: 700">{{ libro.l }}</span>
           </div>
           <p style="margin: 4px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">{{ pagsTxt }}</p>
@@ -245,7 +249,7 @@ body{margin:0}
 
         <section class="ap-rise" style="animation-name: {{ diaAnim }}; animation-delay: .16s; flex: 2 1 420px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 18px 18px 20px 18px">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
-            <span style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-width: 0"><h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"></path></svg></span>Planificación de la clase</h2><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ estado.bg }}; color: {{ estado.fg }}; font-size: 15px; font-weight: 700">{{ estado.l }}</span></span>
+            <span style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-width: 0"><h2 style="margin: 0; display: flex; align-items: flex-start; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: -5px; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"></path></svg></span>Planificación de la clase</h2><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ estado.bg }}; color: {{ estado.fg }}; font-size: 15px; font-weight: 700">{{ estado.l }}</span></span>
             <sc-if value="{{ guardada }}" hint-placeholder-val="{{ true }}"><dc-import name="Boton" label="Editar" variant="outline" icon="pencil" onClick="{{ editar }}" hint-size="110px,46px"></dc-import></sc-if>
           </div>
           <p style="margin: 4px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">{{ estado.d }}</p>
@@ -439,7 +443,7 @@ body{margin:0}
 </sc-if>
 
 <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
-  <div role="status" class="ap-toast" style="position: fixed; left: 50%; bottom: 28px; z-index: 90; display: flex; align-items: center; gap: 14px; width: min(480px, calc(100% - 48px)); box-sizing: border-box; padding: 14px 20px; border-radius: 6px; background: #004676; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; box-shadow: 0 14px 36px rgba(11,58,91,.35)">
+  <div role="status" class="ap-toast" style="position: fixed; right: 28px; bottom: 28px; z-index: 90; display: flex; align-items: center; gap: 14px; width: min(480px, calc(100% - 48px)); box-sizing: border-box; padding: 14px 20px; border-radius: 6px; background: #004676; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; box-shadow: 0 14px 36px rgba(11,58,91,.35)">
     <svg class="ap-spark" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true" style="flex: 0 0 auto"><path d="M10 2.5l1.6 4.9L16.5 9l-4.9 1.6L10 15.5l-1.6-4.9L3.5 9l4.9-1.6z"></path><path d="M18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"></path></svg>
     <span style="display: flex; flex-direction: column; font-size: 16px; line-height: 21px"><span style="font-weight: 700">{{ toast.a }}</span><span>{{ toast.b }}</span></span>
   </div>

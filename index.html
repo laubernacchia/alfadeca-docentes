@@ -32,7 +32,7 @@ a{color:#004676}
 @keyframes alfDialogOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.98)}}
 @keyframes alfTileA{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes alfTileB{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
-@keyframes alfToastIn{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes alfToastIn{from{opacity:0;transform:translate(16px,8px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes alfConfeti{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),105vh,0) rotate(var(--rot))}}
 @keyframes alfPopIn{0%{opacity:0;transform:scale(.4)}70%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
 @keyframes alfCelebrate{0%{opacity:0;transform:translateY(18px) scale(.88)}55%{opacity:1;transform:translateY(-6px) scale(1.03)}100%{opacity:1;transform:none}}
@@ -199,8 +199,12 @@ a{color:#004676}
 .mc-row2>.mc-mini{height:auto}
 @media (max-width:1180px){.mc-row2{grid-template-columns:minmax(0,1fr)}}
 .epm{container-type:inline-size}
-@container (max-width:620px){.epm-top .alf-cta{width:100%}.epm-grid{grid-template-columns:minmax(0,1fr)}.epm-res-col{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid #E3E8EF}}
-.epm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+@container (max-width:420px){.epm-top .alf-cta{width:100%}}
+@container (max-width:620px){.epm-grid{grid-template-columns:minmax(0,1fr)}.epm-res-col{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid #E3E8EF}}
+.epm-top{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:12px 16px}
+.epm-top>:first-child{min-width:0;flex:1 1 auto}
+.epm-top>:last-child{flex:0 0 auto}
+@container (max-width:420px){.epm-top{flex-wrap:wrap}}
 .epm{display:flex;flex-direction:column;gap:16px;padding:20px 24px;border:1px solid #CFD9E4;border-radius:16px;background:#FFFFFF}
 .epm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 28px;align-items:stretch}
 .epm-col{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -249,8 +253,9 @@ a{color:#004676}
 .mc-hoy-cta>:nth-child(2){grid-row:2;align-self:center}
 .mc-hoy-cta .alf-cta{gap:10px}
 .mc-plan{container-type:inline-size}
-@container (max-width:720px){.mc-hoy{display:flex;flex-direction:column;align-items:stretch;gap:16px}.mc-hoy-izq{display:flex;flex-direction:column;gap:10px}.mc-hoy-cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:16px;border-top:1px solid #E3E8EF}.mc-hoy-cta>*{justify-self:auto}.mc-hoy-cta>span:last-child{text-align:left !important}}
-@media (max-width:767px){.mc-hoy-cta .alf-cta{width:100%;justify-content:center}.mc-hoy-cta>span{max-width:none !important}}
+@container (max-width:720px){.mc-hoy-cta>:nth-child(2){grid-column:1;grid-row:4;justify-self:start !important}}
+@container (max-width:460px){.mc-hoy{display:flex;flex-direction:column;align-items:stretch;gap:16px}.mc-hoy-izq{display:flex;flex-direction:column;gap:10px}.mc-hoy-cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:16px;border-top:1px solid #E3E8EF}.mc-hoy-cta>*{justify-self:auto}.mc-hoy-cta>span:last-child{text-align:left !important}}
+@container (max-width:460px){.mc-hoy-cta .alf-cta{width:100%;justify-content:center}.mc-hoy-cta>span{max-width:none !important}}
 .mc-plan-main{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);align-items:center;gap:12px 28px}
 @media (max-width:767px){.mc-plan-main{display:flex;flex-wrap:wrap;justify-content:space-between}}
 .mc-plan-info{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
@@ -269,7 +274,8 @@ a{color:#004676}
 .mc-ref-foot .mc-lnk{margin-left:auto}
 .mc-ref-alert{display:inline-flex;align-items:center;gap:5px;padding-left:40px;font-size:15px;line-height:20px}
 .mc-ref-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding-left:40px;font-size:15px;line-height:20px;color:#5F6B78}
-.mc-mini-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.mc-mini-head{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;min-width:0}
+.mc-mini-head .mc-lbl{min-width:0}
 .mc-ico-md{width:40px;height:40px;border-radius:12px}
 .mc-kpi{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#1F2A37}
 .mc-kpi strong{font-size:32px;line-height:36px;font-weight:800}
@@ -334,7 +340,15 @@ a{color:#004676}
 
 .alf-cta:active{transform:scale(.98)}
 .alf-cta:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
-.alf-h2ico{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.alf-h2ico{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:-5px}
+h2:has(> .alf-h2ico){align-items:flex-start !important}
+/* Ícono centrado con la primera línea del título: si el título ocupa 2 líneas, el ícono queda arriba (18 dic 2026) */
+.mc-plan-h,.mc-mini-head{align-items:flex-start !important}
+.mc-plan-h>.mc-ico,.mc-mini-head>.mc-ico{margin-top:-7px}
+.epm-head{align-items:flex-start !important}
+.epm-head>.epm-ico{margin-top:-7px}
+/* Los chips nunca se parten en 2 líneas */
+body span[style*="height: 28px"][style*="border-radius: 14px"],body span[style*="height: 26px"][style*="border-radius: 13px"]{white-space:nowrap;flex-shrink:0}
 .alf-ctx{margin-top:auto;padding-top:8px;align-self:flex-end;display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:20px;font-weight:700;color:#004676;white-space:nowrap}
 .alf-ctx-arr{width:24px;height:24px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
 body :is(.alf-card,.sp-card,.ea-card,.mc-mini,.ap-card,.mc-plan,.rc-card,.dv-plan,.dv-prac):hover .alf-ctx-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
@@ -508,7 +522,7 @@ body :is(.ik-card:not(.ik-off),.sp-st-btn,.epm-res,.mc-res,.ap-page,.alf-tile):h
                   </div>
                   </div>
                   <button class="alf-card mc-mini" onClick="{{ c.goActivos }}" aria-label="{{ c.ariaActivos }}">
-                    <span class="mc-mini-head"><span class="mc-ico mc-ico-md" aria-hidden="true" style="background: #FDEEE3; color: #A1461F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5h-6v5.5H5.5A1.5 1.5 0 0 1 4 19z"></path></svg></span><span class="mc-lbl">Activos en la App · en casa</span></span>
+                    <span class="mc-mini-head"><span class="mc-ico mc-ico-md" aria-hidden="true" style="background: #FDEEE3; color: #A1461F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5h-6v5.5H5.5A1.5 1.5 0 0 1 4 19z"></path></svg></span><span class="mc-lbl">Activos en la App</span></span>
                     <span class="mc-kpi"><strong>{{ c.activos }}</strong><span class="mc-kpi-de">de&nbsp;{{ c.n }}</span><span class="mc-kpi-u">estudiantes</span></span>
                     <span class="mc-bar" aria-hidden="true"><span style="width: {{ c.actPct }}; background: #F5901F"></span></span>
                     <span class="mc-foot"><span class="mc-sub">Ingresaron esta semana</span><span class="alf-ctx" aria-hidden="true">Ver estudiantes<span class="alf-ctx-arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span></span>
@@ -1145,7 +1159,7 @@ body :is(.ik-card:not(.ik-off),.sp-st-btn,.epm-res,.mc-res,.ap-page,.alf-tile):h
 </sc-if>
 
 <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
-  <div role="status" class="alf-toast" style="position: fixed; left: 50%; bottom: 28px; z-index: 140; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #004676; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 600; box-shadow: 0 10px 30px rgba(11,58,91,.3); max-width: calc(100% - 48px)">
+  <div role="status" class="alf-toast" style="position: fixed; right: 28px; bottom: 28px; max-width: calc(100% - 56px); box-sizing: border-box; z-index: 140; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #004676; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 600; box-shadow: 0 10px 30px rgba(11,58,91,.3); max-width: calc(100% - 48px)">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EEF2F9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
     <span>{{ toast }}</span>
   </div>

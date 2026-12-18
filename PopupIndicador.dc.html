@@ -91,7 +91,7 @@ class Component extends DCLogic {
     const D = {
       paf: { t: 'Leen PAF', sub: cursoN + ' · último monitoreo', si: todos.filter((n) => TEXTOS.indexOf(n) < 0), sl: 'Leen PAF', sd: 'Su último resultado fue en palabras de alta frecuencia.', nl: 'Leen textos', nd: 'Pasaron a la lectura de textos.' },
       textos: { t: 'Leen textos', sub: cursoN + ' · último monitoreo', si: TEXTOS.slice().sort((a, b) => a.localeCompare(b, 'es')), sl: 'Leen textos', sd: 'Leen textos en el último monitoreo.', nl: 'Aún leen PAF', nd: 'Todavía trabajan palabras de alta frecuencia.' },
-      activos: { t: 'Activos en la App', sub: cursoN + ' · en casa, esta semana', si: todos.filter((n) => NO_ACTIVOS.indexOf(n) < 0), sl: 'Ingresaron', sd: 'Usaron la App en casa esta semana.', nl: 'No ingresaron', nd: 'No han usado la App esta semana.' },
+      activos: { t: 'Activos en la App', sub: cursoN + ' · esta semana', si: todos.filter((n) => NO_ACTIVOS.indexOf(n) < 0), sl: 'Ingresaron', sd: 'Usaron la App en casa esta semana.', nl: 'No ingresaron', nd: 'No han usado la App esta semana.' },
       monitoreados: { t: 'Monitoreo 3', sub: cursoN + ' · en curso', si: todos.filter((n) => MONITOREADOS.indexOf(n) >= 0), sl: 'Ya monitoreados', sd: 'Tienen registrado el Monitoreo 3.', nl: 'Faltan', nd: 'Aún no se les aplica el Monitoreo 3.' }
     }[tipo];
     const no = todos.filter((n) => D.si.indexOf(n) < 0);
