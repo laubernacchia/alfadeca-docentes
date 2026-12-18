@@ -35,10 +35,10 @@ body{margin:0}
 .sp-st-btn:hover{border-color:#5890C8;box-shadow:0 8px 18px rgba(11,58,91,.10);transform:translateY(-2px)}
 .sp-st-btn:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
 .sp-st-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
-.sp-st-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sp-st-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
 .sp-st-l{font-size:15px;line-height:20px;color:#3B4652}
 .sp-st-b{font-size:24px;line-height:30px;font-weight:800;color:#1F2A37}
-.sp-st-sub{font-size:15px;line-height:20px}
+.sp-st-sub{font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp-st-arr{position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#EEF2F9;color:#004676;display:flex;align-items:center;justify-content:center;transition:transform .3s ease,background-color .2s ease,color .2s ease}
 .sp-st-btn:hover .sp-st-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
 .sp-stat-link{transition:border-color .3s ease}
@@ -131,7 +131,7 @@ body{margin:0}
             <sc-if value="{{ s.iChat }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8.5 10.5l2.2 2.2 4.5-4.5"></path></svg></sc-if>
             <sc-if value="{{ s.iCal }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"></rect><path d="M8 3.5v4M16 3.5v4M4 10h16"></path></svg></sc-if>
           </span>
-          <span class="sp-st-txt"><span class="sp-st-l">{{ s.l }}</span><strong class="sp-st-b">{{ s.b }}{{ s.r }}</strong><span class="sp-st-sub" style="color: {{ s.subFg }}">{{ s.sub }}</span></span>
+          <span class="sp-st-txt"><span class="sp-st-l">{{ s.l }}</span><strong class="sp-st-b">{{ s.b }}{{ s.r }}</strong><span class="sp-st-sub" title="{{ s.subTip }}" style="color: {{ s.subFg }}">{{ s.sub }}</span></span>
         </div>
       </sc-if>
       <sc-if value="{{ s.click }}" hint-placeholder-val="{{ false }}">
@@ -141,7 +141,7 @@ body{margin:0}
             <sc-if value="{{ s.iChat }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8.5 10.5l2.2 2.2 4.5-4.5"></path></svg></sc-if>
             <sc-if value="{{ s.iCal }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"></rect><path d="M8 3.5v4M16 3.5v4M4 10h16"></path></svg></sc-if>
           </span>
-          <span class="sp-st-txt"><span class="sp-st-l">{{ s.l }}</span><strong class="sp-st-b">{{ s.b }}{{ s.r }}</strong><span class="sp-st-sub" style="color: {{ s.subFg }}">{{ s.sub }}</span></span>
+          <span class="sp-st-txt"><span class="sp-st-l">{{ s.l }}</span><strong class="sp-st-b">{{ s.b }}{{ s.r }}</strong><span class="sp-st-sub" title="{{ s.subTip }}" style="color: {{ s.subFg }}">{{ s.sub }}</span></span>
           <span class="sp-st-arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
         </button>
       </sc-if>
@@ -355,9 +355,9 @@ class Component extends DCLogic {
       sb: this.props.sbW || '280px',
       stats: [
         { l: 'Tiempo en Alfadeca', b: '7 meses', r: '', sub: 'Desde el 20 Oct, 2025', ico: 'clock' },
-        { l: 'Último acompañamiento', b: monitoreos[0].fecha, r: '', sub: 'Feedback de ' + monitoreos[0].mentor, ico: 'chat' },
-        { l: 'Próximo acompañamiento', b: '28 May, 2026', r: '', ico: 'cal', sub: this.props.visitaSol ? 'Cambio de fecha solicitado' : 'Jueves · 10:00 con Leandro Ávila Rojas', subFg: this.props.visitaSol ? '#8A6D00' : '#5F6B78', aria: 'Próximo acompañamiento, 28 May, 2026. Ver detalle o solicitar cambio de fecha', go: () => { if (this.props.onVisita) this.props.onVisita(); } }
-      ].map((d) => Object.assign({ subFg: '#5F6B78' }, d, {
+        { l: 'Último acompañamiento', b: monitoreos[0].fecha, r: '', sub: 'Retroalimentación de ' + monitoreos[0].mentor.split(' ').slice(0, 2).join(' '), subTip: 'Retroalimentación de ' + monitoreos[0].mentor, ico: 'chat' },
+        { l: 'Próximo acompañamiento', b: '28 May, 2026', r: '', ico: 'cal', sub: this.props.visitaSol ? 'Cambio de fecha solicitado' : 'Jueves · 10:00 · Leandro Ávila', subTip: this.props.visitaSol ? 'Cambio de fecha solicitado' : 'Jueves · 10:00 con Leandro Ávila Rojas', subFg: this.props.visitaSol ? '#8A6D00' : '#5F6B78', aria: 'Próximo acompañamiento, 28 May, 2026. Ver detalle o solicitar cambio de fecha', go: () => { if (this.props.onVisita) this.props.onVisita(); } }
+      ].map((d) => Object.assign({ subFg: '#5F6B78', subTip: d.sub }, d, {
         fija: !d.go, click: !!d.go,
         iClock: d.ico === 'clock', iChat: d.ico === 'chat', iCal: d.ico === 'cal',
         icoBg: d.ico === 'clock' ? '#EEEAF8' : d.ico === 'chat' ? '#E6F3E2' : '#EEF2F9', icoFg: d.ico === 'clock' ? '#5B3FA0' : d.ico === 'chat' ? '#2F6B2E' : '#004676',

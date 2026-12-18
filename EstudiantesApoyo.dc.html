@@ -178,7 +178,7 @@ class Component extends DCLogic {
       'Inicial': { nbg: '#FDEEE3', nfg: '#A1461F', bar: '#E0455F' },
       'En proceso': { nbg: '#FCF6D2', nfg: '#8A6D00', bar: '#F5901F' },
       'Lector primario': { nbg: '#E6F3E2', nfg: '#2F6B2E', bar: '#1F9A55' },
-      'Comprensivo': { nbg: '#CFE6D4', nfg: '#1F5E2B', bar: '#1B6B35' }
+      'Lector comprensivo': { nbg: '#CFE6D4', nfg: '#1F5E2B', bar: '#1B6B35' }
     };
     const base = [
       { n: 'Anderson Vargas, Ana', nivel: 'Inicial', paso: 2, clase: '1A' },
@@ -193,7 +193,7 @@ class Component extends DCLogic {
       ['Aguilera Sánchez, David','Inicial',2],['Anderson Vargas, Ana','Inicial',2],['Araya Guzmán, María Paz','Inicial',3],['Bravo Gutiérrez, Leonardo','Inicial',3],['Castillo Valenzuela, Martina','Inicial',3],['Contreras Aguilera, Isabella','Inicial',1],['Espinoza Pizarro, Sofía','Inicial',3],['Fernández Alarcón, Lucas','Inicial',2],['Gutiérrez Morales, Antonia','Inicial',3],['Herrera Ramírez, Vicente','Inicial',1],['Jiménez Cárdenas, Florencia','Inicial',2],['López García, Maximiliano','Inicial',4],['Morales Sánchez, Trinidad','Inicial',3],['Núñez Gutiérrez, Gaspar','Inicial',1],['Toro Aravena, Juan Manuel','Inicial',2],
       ['González Vargas, Isidora','En proceso',5],['Ortiz Figueroa, Renata','Lector primario',6],['Reyes Cárdenas, Cristóbal','En proceso',4],['Silva González, Amanda','Lector primario',7],['Torres Garrido, Felipe','En proceso',4]]
       .map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '1A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
-    const TODOS2 = [["Ibarra Pérez, Vicente", "Inicial", 3], ["Bustos Gallardo, Martín", "En proceso", 4], ["Navarro García, Joaquín", "En proceso", 4], ["Quiroz Parra, Gaspar", "En proceso", 5], ["Tapia Guzmán, Felipe", "En proceso", 4], ["Acevedo Vergara, Tomás", "Lector primario", 5], ["Carrasco Muñoz, Diego", "Lector primario", 5], ["Cortés Aravena, Antonella", "Lector primario", 5], ["Donoso Saavedra, Ignacio", "Lector primario", 5], ["Figueroa Olivares, Matías", "Lector primario", 5], ["Fuentealba Contreras, Josefa", "Lector primario", 5], ["Gallardo Valenzuela, Sebastián", "Lector primario", 5], ["Guzmán Gutiérrez, Alonso", "Lector primario", 5], ["Lagos Guzmán, Trinidad", "Lector primario", 5], ["Maldonado Ramírez, Benjamín", "Lector primario", 5], ["Paredes Castillo, Lucas", "Lector primario", 5], ["Pizarro Carrasco, Amanda", "Lector primario", 5], ["Saavedra Álvarez, Cristóbal", "Lector primario", 5], ["Urrutia Vergara, Sofía", "Lector primario", 5], ["Valdés Cárdenas, Maximiliano", "Lector primario", 5], ["Alarcón Núñez, Javiera", "Comprensivo", 5], ["Cáceres Morales, Florencia", "Comprensivo", 6], ["Escobar Saavedra, Catalina", "Comprensivo", 5], ["Garrido Figueroa, Emilia", "Comprensivo", 5], ["Hidalgo Saavedra, Constanza", "Comprensivo", 6], ["Medina Valenzuela, Agustina", "Comprensivo", 5], ["Olivares Cortés, Maite", "Comprensivo", 5], ["Riquelme Cárdenas, Isidora", "Comprensivo", 6], ["Salinas Olivares, Renata", "Comprensivo", 5], ["Zúñiga Tapia, Antonia", "Comprensivo", 5]].map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '2A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+    const TODOS2 = [["Ibarra Pérez, Vicente", "Inicial", 3], ["Bustos Gallardo, Martín", "En proceso", 4], ["Navarro García, Joaquín", "En proceso", 4], ["Quiroz Parra, Gaspar", "En proceso", 5], ["Tapia Guzmán, Felipe", "En proceso", 4], ["Acevedo Vergara, Tomás", "Lector primario", 5], ["Carrasco Muñoz, Diego", "Lector primario", 5], ["Cortés Aravena, Antonella", "Lector primario", 5], ["Donoso Saavedra, Ignacio", "Lector primario", 5], ["Figueroa Olivares, Matías", "Lector primario", 5], ["Fuentealba Contreras, Josefa", "Lector primario", 5], ["Gallardo Valenzuela, Sebastián", "Lector primario", 5], ["Guzmán Gutiérrez, Alonso", "Lector primario", 5], ["Lagos Guzmán, Trinidad", "Lector primario", 5], ["Maldonado Ramírez, Benjamín", "Lector primario", 5], ["Paredes Castillo, Lucas", "Lector primario", 5], ["Pizarro Carrasco, Amanda", "Lector primario", 5], ["Saavedra Álvarez, Cristóbal", "Lector primario", 5], ["Urrutia Vergara, Sofía", "Lector primario", 5], ["Valdés Cárdenas, Maximiliano", "Lector primario", 5], ["Alarcón Núñez, Javiera", "Lector comprensivo", 5], ["Cáceres Morales, Florencia", "Lector comprensivo", 6], ["Escobar Saavedra, Catalina", "Lector comprensivo", 5], ["Garrido Figueroa, Emilia", "Lector comprensivo", 5], ["Hidalgo Saavedra, Constanza", "Lector comprensivo", 6], ["Medina Valenzuela, Agustina", "Lector comprensivo", 5], ["Olivares Cortés, Maite", "Lector comprensivo", 5], ["Riquelme Cárdenas, Isidora", "Lector comprensivo", 6], ["Salinas Olivares, Renata", "Lector comprensivo", 5], ["Zúñiga Tapia, Antonia", "Lector comprensivo", 5]].map(([n, nivel, paso]) => ({ n, nivel, paso, clase: '2A' })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
     const segundo = this.props.curso === '2A';
     const PASOS2 = ['ABC', 'Ave', 'Barco', 'Cangrejo', 'Dinosaurio', 'Elefante', 'Flecha', 'Gato', 'Hombre', 'Isla', 'Jabón', 'Koala', 'Lámpara', 'Montaña', 'Nudo', 'Ñandú', 'Ojo', 'Pato', 'Queso', 'Rama', 'Serpiente', 'Torre', 'Unicornio', 'Vaca'];
     const PORL = segundo ? 6 : 5;
@@ -204,7 +204,7 @@ class Component extends DCLogic {
     const LISTA = segundo ? TODOS2 : TODOS;
     const BASE = segundo ? TODOS2.filter((e) => e.nivel === 'Inicial' || e.nivel === 'En proceso') : base;
     const NTEX = segundo ? 25 : 2;
-    const RK = { 'No lector': 0, 'Inicial': 1, 'En proceso': 2, 'Lector primario': 3, 'Comprensivo': 4 };
+    const RK = { 'No lector': 0, 'Inicial': 1, 'En proceso': 2, 'Lector primario': 3, 'Lector comprensivo': 4 };
     const porNivel = LISTA.slice().sort((x, y) => RK[y.nivel] - RK[x.nivel] || y.paso - x.paso || x.n.localeCompare(y.n, 'es'));
     const TEXTOS = porNivel.slice(0, NTEX).map((e) => e.n);
     const fuente = filtro === 'textos' ? LISTA.filter((e) => TEXTOS.indexOf(e.n) >= 0) : filtro === 'paf' ? LISTA.filter((e) => TEXTOS.indexOf(e.n) < 0) : filtro === 'todos' ? LISTA : filtro === 'activos' ? LISTA.filter((e) => NO_ACTIVOS.indexOf(e.n) < 0) : filtro === 'monitoreados' ? LISTA.filter((e) => MONITOREADOS.indexOf(e.n) >= 0) : BASE;
@@ -213,7 +213,7 @@ class Component extends DCLogic {
     const q = st.q || '';
     const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const list = fuente.filter((e) => e.clase === clase && (!q.trim() || norm(e.n).indexOf(norm(q.trim())) >= 0));
-    const RANK = { 'No lector': 0, 'Inicial': 1, 'En proceso': 2, 'Lector primario': 3, 'Comprensivo': 4 };
+    const RANK = { 'No lector': 0, 'Inicial': 1, 'En proceso': 2, 'Lector primario': 3, 'Lector comprensivo': 4 };
     const orden = st.orden || (filtro === 'apoyo' ? 'Necesidad de apoyo' : 'Apellido (A-Z)');
     const az = (a, b) => a.n.localeCompare(b.n, 'es');
     list.sort(orden === 'Apellido (Z-A)' ? (a, b) => -az(a, b)

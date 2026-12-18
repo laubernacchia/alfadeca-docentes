@@ -69,7 +69,7 @@ class Component extends DCLogic {
       return {
         n, done, num: !done && !HITOS[n], notFirst: i > 0,
         hito: !!HITOS[n], hitoL: HITOS[n] || '', h: HITOS[n] ? '44px' : '34px', pad: HITOS[n] ? '0 14px' : '0',
-        fecha: FECHAS[i] || '',
+        fecha: MESES[i] || '',
         cls: now ? 'ms-node ms-now' : 'ms-node',
         delay: (0.1 + i * 0.06).toFixed(2) + 's', lineDelay: (0.05 + i * 0.06).toFixed(2) + 's',
         line: n <= A ? '#1F9A55' : '#DCE1E6',

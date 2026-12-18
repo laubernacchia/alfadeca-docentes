@@ -17,7 +17,7 @@ body{margin:0}
 .alf-btn:focus-visible{outline:2px solid #5890C8;outline-offset:3px}
 .alf-btn .alf-btn-ico{transition:transform .22s cubic-bezier(.22,1,.36,1)}
 .alf-btn.alf-v-primary{background:#004676;color:#FFFFFF;border:1.5px solid #004676}
-.alf-btn.alf-v-primary:hover{background:#EEF2F9;border-color:#004676;color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.18)}
+
 .alf-btn.alf-v-secondary,.alf-btn.alf-v-outline,.alf-btn.alf-v-ghost{background:#FFFFFF;color:#004676;border:1.5px solid #004676}
 .alf-btn.alf-v-secondary:hover,.alf-btn.alf-v-outline:hover,.alf-btn.alf-v-ghost:hover{color:#004676;background:#EEF2F9;border-color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.12)}
 .alf-btn.alf-v-text{background:transparent;color:#004676;border:1.5px solid transparent}
@@ -26,11 +26,17 @@ body{margin:0}
 .alf-btn.alf-v-danger:hover{color:#004676;background:#EEF2F9;border-color:#E84C64;box-shadow:0 6px 16px rgba(232,76,100,.18)}
 .alf-btn.alf-v-danger .alf-btn-ico{color:#E84C64}
 .alf-btn.alf-v-success{background:#004676;color:#FFFFFF;border:1.5px solid #004676}
-.alf-btn.alf-v-success:hover{color:#004676;background:#EEF2F9;border-color:#004676;box-shadow:0 6px 16px rgba(0,70,118,.14)}
+
 .alf-btn:hover .alf-btn-ico{transform:translateX(2px)}
 .alf-btn.alf-v-text:hover .alf-btn-ico,.alf-btn.alf-v-ghost:hover .alf-btn-ico{transform:translateX(-2px)}
 @keyframes alfPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
 .alf-rec-dot{animation:alfPulse 1.2s ease-out infinite}
+
+/* Botones azules: hover con relleno de izquierda a derecha (18 dic 2026) */
+.alf-btn.alf-v-primary,.alf-btn.alf-v-success{background-image:linear-gradient(90deg,#1A6AA6,#1A6AA6) !important;background-repeat:no-repeat !important;background-position:left center !important;background-size:0% 100% !important;transition:background-size .55s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,transform .35s cubic-bezier(.22,1,.36,1),border-color .35s ease !important}
+.alf-btn.alf-v-primary:hover,.alf-btn.alf-v-success:hover,.alf-btn.alf-v-primary:focus-visible,.alf-btn.alf-v-success:focus-visible{background-color:#004676 !important;background-size:100% 100% !important;border-color:#1A6AA6 !important;color:#FFFFFF !important;box-shadow:0 8px 20px rgba(0,70,118,.25) !important;transform:translateY(-1px)}
+.alf-btn.alf-v-primary:active,.alf-btn.alf-v-success:active{transform:translateY(0) scale(.98)}
+@media (prefers-reduced-motion:reduce){.alf-btn.alf-v-primary,.alf-btn.alf-v-success{transition:none !important}}
 </style>
 </helmet>
 <div style="display: inline-flex; font-family: 'Inter', system-ui, sans-serif">

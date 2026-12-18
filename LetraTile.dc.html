@@ -26,8 +26,8 @@ body{margin:0}
 <button class="{{ cls }}" aria-pressed="{{ pressed }}" aria-label="{{ aria }}" onClick="{{ toggle }}" style="position: relative; width: {{ w }}; min-height: {{ h }}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: {{ r }}; font-family: 'Inter', system-ui, sans-serif; font-size: {{ fs }}; font-weight: {{ fw }}; cursor: pointer">
   <sc-if value="{{ plano }}" hint-placeholder-val="{{ false }}"><span>{{ label }}</span></sc-if>
   <sc-if value="{{ lectura }}" hint-placeholder-val="{{ true }}">
-    <span aria-hidden="true" style="font-family: {{ ff }}; font-weight: 400; font-size: {{ fsL }}; line-height: {{ lh }}; padding: {{ pad }}; letter-spacing: 0; text-align: center; font-feature-settings: 'calt' 1, 'liga' 1">
-      <sc-for list="{{ chars }}" as="ch" hint-placeholder-count="2"><span style="color: {{ ch.color }}">{{ ch.c }}</span></sc-for>
+    <span aria-hidden="true" style="font-family: {{ ff }}; font-weight: 400; font-size: {{ fsL }}; line-height: {{ lh }}; padding: {{ pad }}; letter-spacing: 0; text-align: center; font-feature-settings: 'calt' 1, 'liga' 1; margin-right: {{ mr }}">
+      <sc-for list="{{ chars }}" as="ch" hint-placeholder-count="2"><span style="color: {{ ch.color }}; white-space: {{ ch.ws }}">{{ ch.c }}</span></sc-for>
     </span>
   </sc-if>
   <sc-if value="{{ on }}" hint-placeholder-val="{{ false }}">
@@ -55,7 +55,11 @@ class Component extends DCLogic {
       fsL: lg ? (lig ? '44px' : '40px') : wide ? (lig ? '30px' : '26px') : (lig ? '24px' : '22px'),
       lh: wide ? '1.25' : '1',
       pad: wide ? '6px 12px 8px 12px' : '0 0 6px 0',
-      chars: label.split('').map((c) => ({ c, color: 'aeiouáéíóúü'.indexOf(c.toLowerCase()) >= 0 ? '#D12D3E' : '#1D3C8F' })),
+      // Sassoon Joined: su regla 'calt' solo cierra bien la última letra si después viene un espacio;
+      // sin él, la «e» final sale con el trazo de enlace hacia arriba. Se agrega un espacio al final
+      // (mismo tramo de texto) y se compensa su ancho para que la palabra siga centrada.
+      chars: label.split('').map((c, i, a) => ({ c: lig && i === a.length - 1 ? c + ' ' : c, ws: lig && i === a.length - 1 ? 'pre' : 'normal', color: 'aeiouáéíóúü'.indexOf(c.toLowerCase()) >= 0 ? '#D12D3E' : '#1D3C8F' })),
+      mr: lig ? '-0.236em' : '0',
       w: wide ? '230px' : lg ? '150px' : '148px',
       h: wide ? '72px' : lg ? '92px' : '62px',
       r: wide ? '10px' : lg ? '8px' : '6px',

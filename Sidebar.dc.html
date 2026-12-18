@@ -48,7 +48,7 @@ body{margin:0}
 .sb-ind-off{opacity:0}
 .sb-logo{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding-left:6px;transition:opacity .35s ease,transform .5s var(--ease)}
 .sb-col .sb-logo-l{opacity:0;transform:translateX(-10px)}
-.sb-logo-s{opacity:0;transform:scale(.8)}
+.sb-logo-s{opacity:0;transform:scale(.8);padding-left:3px}
 .sb-col .sb-logo-s{opacity:1;transform:none}
 .sb-toggle{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#5F6B78;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s ease,color .2s ease}
 .sb-toggle:hover{background:#EEF2F9;color:#004676}
@@ -64,7 +64,7 @@ body{margin:0}
 .sb-blue .sb-toggle{color:#DCE7F2}
 .sb-blue .sb-toggle:hover{background:rgba(255,255,255,.16);color:#FFFFFF}
 .sb-blue .sb-item:focus-visible,.sb-blue .sb-toggle:focus-visible,.sb-blue .sb-try:focus-visible{outline-color:#FFCD00}
-.sb-blue .sb-logo img,.sb-blue .sb-foot img{filter:brightness(0) invert(1)}
+.sb-blue .sb-logo-s img,.sb-blue .sb-foot img{filter:brightness(0) invert(1)}
 .sb-try{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;border:1px dashed currentColor;border-radius:10px;background:transparent;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#5F6B78}
 .sb-blue .sb-try{color:#DCE7F2}
 .sb-try:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
@@ -80,14 +80,14 @@ body{margin:0}
 </helmet>
 <nav aria-label="Menú principal" class="{{ navCls }}" style="position: relative; height: 100vh; min-height: 560px; box-sizing: border-box; display: flex; flex-direction: column; padding: 16px 20px 18px 20px; background: {{ navBg }}; font-family: 'Inter', system-ui, sans-serif; color: #004676; overflow: hidden">
   <div style="position: relative; height: 76px; display: flex; align-items: center; justify-content: flex-end">
-    <span class="sb-logo sb-logo-l" aria-hidden="{{ expHidden }}"><img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="width: 196px; height: auto; display: block"></span>
+    <span class="sb-logo sb-logo-l" aria-hidden="{{ expHidden }}"><img src="{{ logoSrc }}" alt="Alfadeca Plataforma" style="width: 196px; height: auto; display: block"></span>
     <span class="sb-logo sb-logo-s" aria-hidden="{{ colHidden }}"><img src="assets/bd1621cbe975e03c89f37f5609fc433c.svg" alt="" style="height: 46px; width: auto; display: block"></span>
   </div>
   <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
-    <button class="sb-toggle" aria-label="Contraer menú" aria-expanded="true" onClick="{{ toggle }}" style="margin: 8px 0 0 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5v15"></path><path d="M15.5 10l-2 2 2 2"></path></svg></button>
+    <button class="sb-toggle" aria-label="Contraer menú" aria-expanded="true" onClick="{{ toggle }}" style="margin: 8px 0 0 4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5v15"></path><path d="M15.5 10l-2 2 2 2"></path></svg></button>
   </sc-if>
   <sc-if value="{{ collapsedOn }}" hint-placeholder-val="{{ false }}">
-    <button class="sb-toggle" aria-label="Expandir menú" aria-expanded="false" onClick="{{ toggle }}" style="margin: 8px 0 0 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5v15"></path><path d="M13.5 10l2 2-2 2"></path></svg></button>
+    <button class="sb-toggle" aria-label="Expandir menú" aria-expanded="false" onClick="{{ toggle }}" style="margin: 8px 0 0 4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><path d="M9.5 4.5v15"></path><path d="M13.5 10l2 2-2 2"></path></svg></button>
   </sc-if>
 
   <ul style="position: relative; list-style: none; margin: 18px 0 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
@@ -150,8 +150,8 @@ class Component extends DCLogic {
     const collapsed = controlled ? !!this.props.collapsed : (st.collapsed ?? !!this.props.collapsed);
     const defs = [
       { id: 'inicio', label: 'Inicio', icon: 'home' },
-      { id: 'avance', label: 'Avance de Pasos', icon: 'book' },
-      { id: 'evaluaciones', label: 'Evaluaciones y Progreso', icon: 'chart' },
+      { id: 'avance', label: 'Avance de pasos', icon: 'book' },
+      { id: 'evaluaciones', label: 'Evaluaciones y progreso', icon: 'chart' },
       { id: 'perfil', label: 'Perfil Súper Profe', icon: 'user' },
       { id: 'recursos', label: 'Recursos', icon: 'bookmark' }
     ];
@@ -181,6 +181,7 @@ class Component extends DCLogic {
         subCls: 'sb-sub' + (this.props.sub === 'monitoreo' ? ' sb-sub-on' : ''), subCurrent: this.props.sub === 'monitoreo' ? 'page' : 'false',
         subPick: go('monitoreo')
       })),
+      logoSrc: azul ? 'assets/65f32f2e0881e0c5cfa44b99cc96795e.svg' : 'assets/7a6d9cc30d621ae4b9aeb79364028838.svg',
       movil: !!this.props.movil,
       ayudaCls: 'sb-item' + (this.props.enAyuda ? ' sb-on' : ''), ayudaCurrent: this.props.enAyuda ? 'page' : 'false',
       ayuda: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.onAyuda) this.props.onAyuda(); },

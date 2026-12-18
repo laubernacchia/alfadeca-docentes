@@ -66,20 +66,18 @@ body{margin:0}
   </div>
 
   <div>
-    <div role="tablist" aria-label="Vistas" class="alf-seg">
-      <sc-for list="{{ vistas }}" as="vt" hint-placeholder-count="3">
-        <button role="tab" aria-selected="{{ vt.sel }}" class="{{ vt.cls }}" onClick="{{ vt.pick }}">{{ vt.l }}</button>
-      </sc-for>
-    </div>
     <div class="fl-chart" style="animation-name: {{ anim }}">
-      <h3 style="margin: 18px 0 0 0; font-size: 20px; font-weight: 700; color: #1F2A37; line-height: 26px">{{ g.titulo }}</h3>
-      <p style="margin: 4px 0 0 0; font-size: 15px; font-weight: 700; color: #1F2A37">{{ g.sub }}</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px">
+      <sc-if value="{{ esCurso }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px">
         <sc-for list="{{ g.leyenda }}" as="lg" hint-placeholder-count="3">
           <button class="{{ lg.cls }}" onClick="{{ lg.toggle }}" aria-pressed="{{ lg.on }}" disabled="{{ lg.fija }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 6px; margin: 0 -6px; border-radius: 8px; font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 400; color: #1F2A37; cursor: {{ lg.cursor }}">
             <sc-if value="{{ lg.punto }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ lg.color }}"></span></sc-if><sc-if value="{{ lg.linea }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 18px; height: 0; border-top: 2.5px {{ lg.dash }} {{ lg.color }}"></span></sc-if>{{ lg.l }}
           </button>
         </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 10px; font-size: 15px; line-height: 20px; color: #3B4652">
+        <span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: inline-flex; width: 14px; height: 18px; border-radius: 3px; overflow: hidden; flex-direction: column"><span style="flex: 1; background: #F5901F"></span><span style="flex: 1; background: #E0455F"></span></span>Barra izquierda: {{ cursoTxt }}</span>
+        <span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: inline-flex; width: 14px; height: 18px; border-radius: 3px; overflow: hidden; flex-direction: column; opacity: .45"><span style="flex: 1; background: #F5901F"></span><span style="flex: 1; background: #E0455F"></span></span>Barra derecha (más clara): Promedio Alfadeca</span>
       </div>
       <div style="position: relative; margin-top: 10px; padding-left: 40px; box-sizing: border-box">
         <div style="position: relative; container-type: inline-size; ">
@@ -95,7 +93,7 @@ body{margin:0}
             <sc-if value="{{ ex.futuro }}" hint-placeholder-val="{{ false }}"><line vector-effect="non-scaling-stroke" x1="{{ ex.x }}" x2="{{ ex.x }}" y1="20" y2="260" stroke="#E3E8EF" stroke-dasharray="3 4"></line></sc-if>
           </sc-for>
           <sc-for list="{{ g.cols }}" as="co" hint-placeholder-count="3">
-            <rect class="fl-col" x="{{ co.x }}" y="{{ co.y }}" width="{{ co.w }}" height="{{ co.h }}" fill="{{ co.color }}" rx="3" style="animation-delay: {{ co.delay }}"></rect>
+            <rect class="fl-col" x="{{ co.x }}" y="{{ co.y }}" width="{{ co.w }}" height="{{ co.h }}" fill="{{ co.color }}" fill-opacity="{{ co.op }}" rx="3" style="animation-delay: {{ co.delay }}"></rect>
             
           </sc-for>
           <sc-for list="{{ g.lineas }}" as="ln" hint-placeholder-count="2">
@@ -103,13 +101,23 @@ body{margin:0}
           </sc-for>
           
         </svg>
-        <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{ g.ejeY }}" as="ey" hint-placeholder-count="6"><span style="position: absolute; left: calc(40 * 100% / 900); top: calc({{ ey.y }} * 100% / 310); transform: translate(-100%, -50%); transform-origin: 100% 50%; white-space: nowrap; line-height: 1; font-size: 15px; font-weight: 400; color: #6B7684">{{ ey.l }}</span></sc-for><span style="position: absolute; left: -30px; top: calc(135 * 100% / 310); transform: translate(-50%, -50%) rotate(-90deg); transform-origin: 50% 50%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #3B4652">{{ g.ejeTitulo }}</span><span style="position: absolute; left: calc(475 * 100% / 900); top: calc(306 * 100% / 310); transform: translate(-50%, -80%); white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #3B4652">{{ g.ejeXTitulo }}</span><sc-for list="{{ g.ejeX }}" as="ex" hint-placeholder-count="8"><span style="position: absolute; left: calc({{ ex.x }} * 100% / 900); top: calc(282 * 100% / 310); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: {{ ex.w }}; color: {{ ex.color }}">{{ ex.l }}</span></sc-for><sc-for list="{{ g.cols }}" as="co" hint-placeholder-count="3"><span style="position: absolute; left: calc({{ co.tx }} * 100% / 900); top: calc({{ co.ty }} * 100% / 310); transform: translate(-50%, -50%); transform-origin: 50% 50%; white-space: nowrap; line-height: 1; font-size: 15px; font-weight: 700; color: {{ co.txt }}">{{ co.label }}</span></sc-for><span style="position: absolute; left: calc(475 * 100% / 900); top: calc(304 * 100% / 310); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #004676">{{ g.bandLabel }}</span></div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{ g.ejeY }}" as="ey" hint-placeholder-count="6"><span style="position: absolute; left: calc(40 * 100% / 900); top: calc({{ ey.y }} * 100% / 310); transform: translate(-100%, -50%); transform-origin: 100% 50%; white-space: nowrap; line-height: 1; font-size: 15px; font-weight: 400; color: #6B7684">{{ ey.l }}</span></sc-for><span style="position: absolute; left: -30px; top: calc(135 * 100% / 310); transform: translate(-50%, -50%) rotate(-90deg); transform-origin: 50% 50%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #3B4652">{{ g.ejeTitulo }}</span><span style="position: absolute; left: calc(475 * 100% / 900); top: calc(306 * 100% / 310); transform: translate(-50%, -80%); white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #3B4652">{{ g.ejeXTitulo }}</span><sc-for list="{{ g.ejeX }}" as="ex" hint-placeholder-count="8"><span style="position: absolute; left: calc({{ ex.x }} * 100% / 900); top: calc(282 * 100% / 310); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: {{ ex.w }}; color: {{ ex.color }}">{{ ex.l }}</span></sc-for><sc-for list="{{ g.cols }}" as="co" hint-placeholder-count="3"><span style="position: absolute; left: calc({{ co.tx }} * 100% / 900); top: calc({{ co.ty }} * 100% / 310); transform: translate(-50%, -50%); transform-origin: 50% 50%; white-space: nowrap; line-height: 1; font-size: clamp(11px, 1.6cqw, 15px); font-weight: 700; letter-spacing: -0.2px; color: {{ co.txt }}">{{ co.label }}</span></sc-for><span style="position: absolute; left: calc(475 * 100% / 900); top: calc(304 * 100% / 310); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: 16px; font-weight: 700; color: #004676">{{ g.bandLabel }}</span></div>
                 <sc-for list="{{ g.puntos }}" as="pt" hint-placeholder-count="2"><span class="fl-dot" onMouseEnter="{{ pt.enter }}" onMouseLeave="{{ pt.leave }}" style="position: absolute; z-index: 2; left: calc({{ pt.x }} * 100% / 900); top: calc({{ pt.y }} * 100% / 310); width: {{ pt.d }}; height: {{ pt.d }}; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; border: 2.5px solid {{ pt.color }}; margin: {{ pt.m }} 0 0 {{ pt.m }}; animation-delay: {{ pt.delay }}"></span></sc-for>
         <sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}">
           <span class="fl-tip" role="tooltip" style="left: {{ tip.left }}; top: {{ tip.top }}; transform: {{ tip.tx }}"><strong style="display: block; font-weight: 700">{{ tip.a }}</strong>{{ tip.b }}</span>
         </sc-if>
 </div>
       </div>
+      </sc-if>
+      <sc-if value="{{ esAlumno }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 6px; overflow-x: auto">
+          <table style="width: 100%; min-width: 760px; table-layout: fixed; border-collapse: collapse; font-size: 15px; line-height: 20px">
+            <thead><tr><th scope="col" style="width: 170px; text-align: left; padding: 10px 12px; border-bottom: 1px solid #DCE3EA; font-weight: 700; color: #3B4652; white-space: nowrap">Monitoreo mensual</th><sc-for list="{{ tablaAl }}" as="ta" hint-placeholder-count="9"><th scope="col" style="text-align: center; padding: 10px 6px; border-bottom: 1px solid #DCE3EA; font-weight: {{ ta.w }}; color: {{ ta.c }}; white-space: nowrap">{{ ta.mes }}</th></sc-for></tr></thead>
+            <tbody><tr><th scope="row" style="text-align: left; padding: 12px; font-weight: 700; color: #1F2A37; white-space: nowrap">Calidad lectora</th><sc-for list="{{ tablaAl }}" as="ta" hint-placeholder-count="9"><td style="text-align: center; padding: 12px 4px"><span title="{{ ta.tip }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 10px; border-radius: 14px; background: {{ ta.bg }}; color: {{ ta.fg }}; border: {{ ta.bd }}; font-size: 15px; font-weight: 700; white-space: nowrap; box-sizing: border-box">{{ ta.v }}</span></td></sc-for></tr></tbody>
+          </table>
+        </div>
+        <p style="margin: 10px 0 0 0; font-size: 15px; line-height: 20px; color: #5F6B78">La calidad lectora se informa como una categoría en cada monitoreo. Los meses sin dato aún no se monitorean.</p>
+      </sc-if>
     </div>
   </div>
 </section>
@@ -154,7 +162,7 @@ class Component extends DCLogic {
     // Velocidad lectora (PCPM) se mide solo en 2° básico; en 1° se informa calidad y comprensión.
     // La velocidad lectora tiene su propio bloque (VelocidadLectora); aquí solo la evolución de la calidad.
     const modo = 'cal';
-    const vista = st.vista === 'comp' ? 'evo' : (st.vista || 'evo');
+    const vista = 'evo';
     const alumno = st.alumno || 'Promedio del curso';
     const esAlumno = alumno !== 'Promedio del curso';
     const ocultas = st.ocultas || {};
@@ -182,7 +190,7 @@ class Component extends DCLogic {
       META.forEach((v, i) => { if (!ocultas.meta) puntos.push({ x: xAt(i).toFixed(1), y: yAt(v).toFixed(1), r: 3.5, color: '#E0455F', delay: (0.2 + i * 0.04).toFixed(2) + 's', enter: tipSet('Meta del grado · ' + TOMAS[i], v + ' PCPM', xAt(i), yAt(v)), leave: tipOff }); });
     }
     if (vista === 'evo' || vista === 'tray') {
-      titulo = vista === 'evo' ? 'Evolución por toma' : 'Trayectoria por año';
+      titulo = 'Evolución de la calidad lectora';
       if (modo === 'vel') {
         const val = esAlumno ? pcpm(alumno) : promA;
         serie('main', esAlumno ? alumno : 'Promedio del curso', esAlumno ? '#1F2A37' : '#004676', val, { r: 7 });
@@ -202,19 +210,26 @@ class Component extends DCLogic {
         if (esAlumno) {
           tomasCal.forEach(([mes, ti, , fn], q) => {
             const k = CAL_NIV[Math.max(0, fn(alumno))]; const i0 = xAt(ti) - 22;
-            cols.push({ x: i0.toFixed(1), y: yAt(100).toFixed(1), w: 44, h: (yAt(0) - yAt(100)).toFixed(1), color: k.color, txt: k.txt, label: '', tx: xAt(ti), ty: yAt(50), delay: (0.2 + q * 0.15).toFixed(2) + 's' });
+            cols.push({ op: 1, x: i0.toFixed(1), y: yAt(100).toFixed(1), w: 44, h: (yAt(0) - yAt(100)).toFixed(1), color: k.color, txt: k.txt, label: '', tx: xAt(ti), ty: yAt(50), delay: (0.2 + q * 0.15).toFixed(2) + 's' });
             puntos.push({ x: xAt(ti).toFixed(1), y: yAt(50).toFixed(1), r: 7, color: '#1F2A37', delay: (0.4 + q * 0.15).toFixed(2) + 's', enter: tipSet(alumno + ' · ' + mes, k.l, xAt(ti), yAt(100)), leave: tipOff });
           });
           leyenda = CAL_NIV.map((x) => ({ k: x.k, l: x.l, color: x.dot, dash: 'solid', fija: true, punto: true }));
           desc = 'Nivel de calidad lectora de ' + alumno + ' en cada toma.';
         } else {
-          tomasCal.forEach(([mes, ti, CX], q) => {
-            let acc = 0; const i0 = xAt(ti) - 22;
+          // Promedio Alfadeca (datos de ejemplo, por confirmar con Alfadeca): % de estudiantes del grado en cada nivel.
+          const ALF_PROM = segundo ? [{ ini: 5, sil: 15, pap: 35, uc: 40, flu: 5 }, { ini: 3, sil: 10, pap: 30, uc: 47, flu: 10 }] : [{ ini: 60, sil: 30, pap: 10, uc: 0, flu: 0 }, { ini: 45, sil: 38, pap: 15, uc: 2, flu: 0 }];
+          const pushStack = (pcts, ti, q, dx, op, txtFn) => {
+            let acc = 0; const i0 = xAt(ti) + dx;
             CAL_NIV.forEach((x, j) => {
-              const n = CX[x.k].length; if (!n) return;
-              const p = (n / TOT) * 100; const yTop = yAt(acc + p), yBot = yAt(acc); acc += p;
-              cols.push({ x: i0.toFixed(1), y: yTop.toFixed(1), w: 44, h: (yBot - yTop - 1.5).toFixed(1), color: x.dot, txt: ((x.dot === '#F7BD14' || x.dot === '#F5901F' || x.dot === '#5DBE7C') ? '#1F2A37' : '#FFFFFF'), label: p >= 7 ? Math.round(p) + '%' : '', tx: xAt(ti), ty: ((yTop + yBot) / 2).toFixed(1), delay: (0.2 + q * 0.2 + j * 0.08).toFixed(2) + 's' });
+              const p = pcts[x.k] || 0; if (!p) return;
+              const yTop = yAt(acc + p), yBot = yAt(acc); acc += p;
+              cols.push({ x: i0.toFixed(1), y: yTop.toFixed(1), w: 40, h: (yBot - yTop - 1.5).toFixed(1), color: x.dot, op, txt: txtFn(x), label: p >= 10 ? Math.round(p) + '%' : '', tx: (i0 + 20).toFixed(1), ty: ((yTop + yBot) / 2).toFixed(1), delay: (0.2 + q * 0.2 + j * 0.08).toFixed(2) + 's' });
             });
+          };
+          tomasCal.forEach(([mes, ti, CX], q) => {
+            const pc = {}; CAL_NIV.forEach((x) => { pc[x.k] = (CX[x.k].length / TOT) * 100; });
+            pushStack(pc, ti, q, -42, 1, (x) => ((x.dot === '#F7BD14' || x.dot === '#F5901F' || x.dot === '#5DBE7C') ? '#1F2A37' : '#FFFFFF'));
+            pushStack(ALF_PROM[ti], ti, q, 2, 0.45, () => '#1F2A37');
           });
           leyenda = CAL_NIV.map((x) => ({ k: x.k, l: x.l, color: x.dot, dash: 'solid', fija: true, punto: true }));
           desc = 'Distribución del curso por nivel de calidad en cada toma.';
@@ -224,7 +239,21 @@ class Component extends DCLogic {
       if (vista === 'tray') { bandX = 60; bandW = 830; bandFill = 'transparent'; ejeX.forEach((e) => { e.l = e.l; }); }
     }
     // Vista docente: solo su curso (promedio del curso y cada estudiante). La comparación con otros cursos y con el grado queda para directivos, mentoras y SLEP.
-    const vistasList = [['evo', 'Evolución por toma'], ['tray', 'Trayectoria por año']];
+    const MESES_L = ['marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre'];
+    const tablaAl = (() => {
+      if (!esAlumno) return [];
+      const ORD = CAL_NIV.map((x) => x.k);
+      const hashN = (n) => [...n].reduce((t, ch) => t + ch.charCodeAt(0), 0);
+      const vAbr = ORD.findIndex((k) => CAL[k].indexOf(alumno) >= 0);
+      const vMar = vAbr > 0 && hashN(alumno) % 3 !== 0 ? vAbr - 1 : vAbr;
+      const CHIP = { ini: ['#FDE7E7', '#C0353F'], sil: ['#FCF6D2', '#8A6D00'], pap: segundo ? ['#FFE3BC', '#8A4A00'] : ['#E6F3E2', '#2F6B2E'], uc: ['#D9EDD6', '#2E6E33'], flu: ['#CFE6D4', '#1F5E2B'] };
+      return TOMAS.map((t, i) => {
+        const v = i === 0 ? vMar : i === 1 ? vAbr : -1;
+        if (v < 0) return { mes: MESES_L[i], w: 500, c: '#6B7684', v: '—', tip: 'Monitoreo ' + (i + 1) + ' · aún no se aplica', bg: '#FFFFFF', fg: '#6B7684', bd: '1px dashed #C2C9D0' };
+        const k = CAL_NIV[v]; const ch = CHIP[k.k];
+        return { mes: MESES_L[i], w: 700, c: '#1F2A37', v: k.l, tip: 'Monitoreo ' + (i + 1) + ' · ' + MESES_L[i] + ': ' + k.l, bg: ch[0], fg: ch[1], bd: '0' };
+      });
+    })();
     return {
       fechaTxt: this.props.fecha || '30 Abr, 2026',
       descargar: () => { if (this.props.onToast) this.props.onToast('Descargando «' + titulo + '» (' + sub + ') con fecha ' + (this.props.fecha || '30 Abr, 2026') + ' (PNG).'); },
@@ -234,12 +263,12 @@ class Component extends DCLogic {
       alumnoSel: alumno,
       opcionesAlumno: ['Promedio del curso'].concat(nombres),
       setAlumno: (v) => this.setState({ alumno: v, wave: wave + 1, tip: null }),
-      vistas: vistasList.map(([k, l]) => ({ l, sel: k === vista ? 'true' : 'false', cls: k === vista ? 'alf-pill alf-pill-on' : 'alf-pill', pick: () => this.setState({ vista: k, wave: wave + 1, tip: null }) })),
+      esCurso: !esAlumno, esAlumno, tablaAl, cursoTxt: CURSO,
       anim: wave % 2 ? 'flRiseB' : 'flRiseA',
       g: {
         titulo, desc, nota, sub,
         aria: titulo + '. ' + sub,
-        ejeTitulo: modo === 'vel' ? 'PCPM' : '% del curso', ejeXTitulo: vista === 'tray' ? '' : 'Mes de la toma',
+        ejeTitulo: modo === 'vel' ? 'PCPM' : '% del curso', ejeXTitulo: 'Monitoreo mensual',
         ejeY, ejeX, lineas, puntos: puntos.map((q) => Object.assign({}, q, { d: (q.r * 2 + 2) + 'px', m: (-(q.r + 1)) + 'px' })), cols, bandX, bandW, bandFill,
         bandLabel: vista === 'tray' ? '2026 · ' + GRADO : '',
         leyenda: leyenda.map((x) => ({ l: x.l, color: x.color, dash: x.dash, fija: x.fija, punto: !!x.punto, linea: !x.punto, on: ocultas[x.k] ? 'false' : 'true', cursor: x.fija ? 'default' : 'pointer', cls: 'fl-chip' + (ocultas[x.k] ? ' fl-chip-off' : ''), toggle: () => { if (x.fija) return; const o = Object.assign({}, st.ocultas || {}); o[x.k] = !o[x.k]; this.setState({ ocultas: o, tip: null }); } }))

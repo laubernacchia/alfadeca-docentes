@@ -105,11 +105,11 @@ class Component extends DCLogic {
     const corto = (n) => String(n).replace(/^(\S+) (\S)\S*,/, '$1 $2.,');
     const st = this.state || {};
     const NIVELES = [
-      { k: 'nl', l: 'No lector', color: '#8995A2', txt: '#FFFFFF', seg: '#8995A2', bg: '#EEF1F4', fg: '#4B5866', d: 'Aún no reconoce las 5 vocales y 4 consonantes.' },
-      { k: 'in', l: 'Inicial', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDEEE3', fg: '#A1461F', d: 'Conoce las 5 vocales y 4 consonantes.' },
-      { k: 'ep', l: 'En proceso', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: 'Conoce 15 fonemas.' },
-      { k: 'lp', l: 'Lector primario', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Conoce el código y puede leer palabras de hasta 3 sílabas.' },
-      { k: 'co', l: 'Comprensivo', color: '#187A44', txt: '#FFFFFF', seg: '#187A44', bg: '#CFE6D4', fg: '#1F5E2B', d: 'Contesta correctamente 4 de 5 preguntas de comprensión.' }
+      { k: 'nl', l: 'No lector', color: '#8995A2', txt: '#FFFFFF', seg: '#8995A2', bg: '#EEF1F4', fg: '#4B5866', d: 'Aún no reconoce las vocales y las primeras consonantes.' },
+      { k: 'in', l: 'Inicial', color: '#E0455F', txt: '#FFFFFF', seg: '#E0455F', bg: '#FDEEE3', fg: '#A1461F', d: 'Reconoce las vocales y 4 consonantes, y las relaciona con sus sonidos.' },
+      { k: 'ep', l: 'En proceso', color: '#F5901F', txt: '#1F2A37', seg: '#F5901F', bg: '#FCF6D2', fg: '#8A6D00', d: 'Conoce 15 fonemas y lee palabras y frases.' },
+      { k: 'lp', l: 'Lector primario', color: '#1F9A55', txt: '#FFFFFF', seg: '#1F9A55', bg: '#E6F3E2', fg: '#2F6B2E', d: 'Conoce todo el código y lee oraciones simples.' },
+      { k: 'co', l: 'Lector comprensivo', color: '#187A44', txt: '#FFFFFF', seg: '#187A44', bg: '#CFE6D4', fg: '#1F5E2B', d: 'Lee de forma autónoma y entiende lo que lee.' }
     ];
     const segundo = this.props.curso === '2A';
     const C2 = {"nl": [], "in": ["Ibarra Pérez, Vicente"], "ep": ["Bustos Gallardo, Martín", "Navarro García, Joaquín", "Quiroz Parra, Gaspar", "Tapia Guzmán, Felipe"], "lp": ["Acevedo Vergara, Tomás", "Carrasco Muñoz, Diego", "Cortés Aravena, Antonella", "Donoso Saavedra, Ignacio", "Figueroa Olivares, Matías", "Fuentealba Contreras, Josefa", "Gallardo Valenzuela, Sebastián", "Guzmán Gutiérrez, Alonso", "Lagos Guzmán, Trinidad", "Maldonado Ramírez, Benjamín", "Paredes Castillo, Lucas", "Pizarro Carrasco, Amanda", "Saavedra Álvarez, Cristóbal", "Urrutia Vergara, Sofía", "Valdés Cárdenas, Maximiliano"], "co": ["Alarcón Núñez, Javiera", "Cáceres Morales, Florencia", "Escobar Saavedra, Catalina", "Garrido Figueroa, Emilia", "Hidalgo Saavedra, Constanza", "Medina Valenzuela, Agustina", "Olivares Cortés, Maite", "Riquelme Cárdenas, Isidora", "Salinas Olivares, Renata", "Zúñiga Tapia, Antonia"]};
@@ -136,7 +136,7 @@ class Component extends DCLogic {
       desc: this.props.desc || 'Distribución del curso según su nivel lector. Selecciona un nivel para ver quiénes lo integran.',
       titulo: this.props.titulo || 'El Camino Lector',
       corte: segundo ? 'Monitoreo 2 · Bongo' : 'Monitoreo 2',
-      nota: segundo ? 'En 2° básico la categoría se define con los rangos de calidad y velocidad lectora, y la comprensión.' : 'Comprensivo se alcanza más adelante en el año (Libros C y D).',
+      nota: segundo ? 'En 2° básico la categoría se define con los rangos de calidad y velocidad lectora, y la comprensión.' : 'Lector comprensivo se alcanza más adelante en el año (Libros C y D).',
       totalN: total,
       niveles: NIVELES.map((x) => ({
         l: x.l, color: x.color, d: x.d, pct: pctK[x.k],

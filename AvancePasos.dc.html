@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Alfadeca · Avance de Pasos</title>
+<title>Alfadeca · Avance de pasos</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -121,8 +121,8 @@ body{margin:0}
     <div style="display: flex; flex-direction: column; gap: 16px">
       <div class="ap-rise" style="position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
         <div>
-          <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Avance de Pasos</span></nav>
-          <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Avance de Pasos</h1>
+          <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Avance de pasos</span></nav>
+          <h1 style="margin: 20px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Avance de pasos</h1>
           <p style="margin: 4px 0 0 0; max-width: 640px; font-size: 16px; line-height: 22px; color: #1F2A37">Revisa qué corresponde trabajar hoy y registra el avance del curso.</p>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -135,22 +135,16 @@ body{margin:0}
       <section class="ap-rise" style="animation-delay: .06s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px 22px 16px 22px">
         <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 24px">
           <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-            <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Progreso y planificación</span>
-            <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ pasoNom }}</strong><span style="font-size: 16px; color: #5F6B78">{{ pasoDe }}</span></span>
+            <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px"><strong style="font-size: 32px; line-height: 36px; font-weight: 800; color: #1F2A37">Paso&nbsp;{{ pasoNom }}</strong><span style="display: inline-flex; align-items: baseline; gap: 6px; color: #1F2A37"><span style="font-size: 20px; font-weight: 700">{{ pasoDe }}</span></span><span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-size: 15px; align-self: center; font-weight: 700; white-space: nowrap">{{ libro.l }}</span></span>
             <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; line-height: 20px">
               <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ ritmo.bg }}; color: {{ ritmo.fg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ ritmo.dot }}"></span>{{ ritmo.l }}</span>
-              <span style="color: #3B4652">Esperado a esta fecha: <strong style="font-weight: 700; color: #1F2A37">Paso&nbsp;{{ espNom }}</strong></span><sc-if value="{{ alertaMentora }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FFF1DC; color: #8A4A00; font-size: 15px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg>Se avisó a tu mentora del desfase</span></sc-if>
-            </div>
-            <div style="margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; line-height: 20px">
-              <span style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-weight: 700; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg>Semana 3 · 18 al 21 May, 2026</span>
-              <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ libro.bg }}; color: {{ libro.fg }}; font-weight: 700; white-space: nowrap">{{ libro.l }}</span>
+              <span style="color: #3B4652">Esperado a esta fecha: <strong style="font-weight: 700; color: #1F2A37">Paso&nbsp;{{ espNom }}</strong></span>
             </div>
           </div>
           <div style="display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: flex-end; gap: 10px">
             <sc-if value="{{ hoyPendiente }}" hint-placeholder-val="{{ true }}">
               <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
                 <dc-import name="Boton" label="Registrar clase de hoy" variant="primary" icon="checkCircle" onClick="{{ askRegistrar }}" hint-size="220px,46px"></dc-import>
-                <span style="max-width: 260px; text-align: right; font-size: 15px; line-height: 20px; color: #3B4652">Marca el Día&nbsp;{{ diaHoy }} como enseñado y libera su contenido en la app de casa.</span>
               </span>
             </sc-if>
             <sc-if value="{{ hoyHecho }}" hint-placeholder-val="{{ false }}">
@@ -164,7 +158,7 @@ body{margin:0}
         </div>
         <div class="ap-panel" style="margin-top: 24px">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
-          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Planificación del Paso&nbsp;{{ pasoNom }}</strong><span style="max-width: 680px; font-size: 16px; line-height: 20px; color: #5F6B78">Elige un día para ver o preparar su clase.</span></span></span>
+          <span style="display: flex; align-items: center; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #EEF2F9; color: #004676; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Planificación del Paso&nbsp;{{ pasoNom }}</strong></span></span>
           <dc-import name="Boton" label="Planifica tu clase" variant="primary" icon="pencil" onClick="{{ planificarHoy }}" hint-size="200px,46px"></dc-import>
         </div>
         <ol aria-label="Días del paso" style="margin: 14px auto 0 auto; padding: 0; list-style: none; max-width: 760px; display: flex">
@@ -188,30 +182,13 @@ body{margin:0}
         </div>
         <div class="ap-panel" style="margin-top: 16px">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 4px">
-          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Avance del año</strong><span style="max-width: 680px; font-size: 16px; line-height: 20px; color: #5F6B78">¿Tu curso va más adelantado que lo registrado? Actualiza el paso en el que están.</span></span></span>
+          <span style="display: flex; align-items: flex-start; gap: 12px; min-width: 0"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #E6F3E2; color: #2F6B2E; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.2 2.4 4.3H5.5"></path></svg></span><span style="display: flex; flex-direction: column; gap: 0"><strong style="font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Avance del año</strong><span style="max-width: 680px; font-size: 16px; line-height: 20px; color: #5F6B78">¿Tu curso va más adelantado? Toca un paso en la línea para marcarlo como completado.</span></span></span>
           <dc-import name="Boton" label="Actualizar avance de pasos" variant="primary" icon="pencil" onClick="{{ openUp }}" hint-size="270px,46px"></dc-import>
         </div>
-        <dc-import name="PaceTracker" curso="{{ cursoId }}" actual="{{ pasoActual }}" esperado="{{ pasoEsperado }}" embebido="{{ embebido }}" monitoreos="{{ marcas }}" monActual="{{ monActual }}" hint-size="100%,200px"></dc-import>
+        <dc-import name="PaceTracker" onPick="{{ pickPaso }}" curso="{{ cursoId }}" actual="{{ pasoActual }}" esperado="{{ pasoEsperado }}" embebido="{{ embebido }}" monitoreos="{{ marcas }}" monActual="{{ monActual }}" hint-size="100%,200px"></dc-import>
+        <div style="margin-top: 18px"><dc-import name="BannerCTA" emoji="🎯" title="Priorización curricular" text="Si tu curso se atrasa, podrás trabajar algunos pasos en 3 días en vez de 4 para ponerte al día." badge="Próximamente" hint-size="100%,110px"></dc-import></div>
         </div>
       </section>
-
-
-      <section class="ap-rise" style="animation-delay: .18s; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 20px">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-          <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 30px; font-weight: 700; color: #004676"><span aria-hidden="true" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #FCF6D2; color: #8A6D00; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v15.5l-7-4-7 4V5a1.5 1.5 0 0 1 1.5-1.5z"></path></svg></span>Recursos recomendados</h2>
-          <button class="ap-lnk" onClick="{{ verRecursos }}" style="font-size: 16px; min-height: 32px; text-decoration: underline; text-underline-offset: 3px">Ver todos los recursos</button>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin-top: 16px" class="rc-eq">
-          <sc-for list="{{ actividades }}" as="ac" hint-placeholder-count="2">
-            <dc-import name="RecursoCard" titulo="{{ ac.t }}" desc="{{ ac.d }}" tema="{{ ac.cat }}" tipo="video" dur="{{ ac.dur }}" img="{{ ac.img }}" rec="{{ false }}" onOpen="{{ ac.open }}" hint-size="100%,380px"></dc-import>
-          </sc-for>
-        </div>
-      </section>
-
-      <div class="ap-rise ap-soon2" style="animation-delay: .24s">
-        <dc-import name="BannerCTA" emoji="🤝" iconBg="#EEF2F9" title="Grupos de apoyo" text="Crea grupos de apoyo y trabaja las habilidades que tus estudiantes necesitan reforzar." badge="Próximamente" hint-size="100%,96px"></dc-import>
-        <dc-import name="BannerCTA" emoji="🎯" iconBg="#EEF2F9" title="Priorización" text="Define qué estudiantes apoyar primero según sus resultados y su avance." badge="Próximamente" hint-size="100%,96px"></dc-import>
-      </div>
     </div>
   </sc-if>
 
@@ -219,7 +196,7 @@ body{margin:0}
     <div style="display: flex; flex-direction: column; gap: 14px">
       <div class="ap-rise">
           <nav aria-label="Ruta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; color: #6B7684; margin: -6px 0 0 0"><button class="alf-back" onClick="{{ volver }}" aria-label="Volver"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>Volver</button><span class="alf-back-sep" aria-hidden="true"></span>
-            <span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><button class="ap-crumb" onClick="{{ volver }}" style="font-size: 14px">Avance de Pasos</button><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Planificación</span>
+            <span>Escuela San Agustín de Atacama</span><span aria-hidden="true">›</span><span>{{ cursoNombre }}</span><span aria-hidden="true">›</span><button class="ap-crumb" onClick="{{ volver }}" style="font-size: 14px">Avance de pasos</button><span aria-hidden="true">›</span><span aria-current="page" style="font-weight: 600; color: #1F2A37">Planificación</span>
           </nav>
         <div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 14px">
           <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Planificación Paso&nbsp;{{ pasoNom }}</h1>
@@ -367,7 +344,7 @@ body{margin:0}
       <div class="pv-scroll">
         <article class="pv-page" aria-label="Planificación en tamaño carta">
           <div class="pv-head">
-            <img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="width: 17cqw; height: auto; display: block">
+            <img src="assets/7a6d9cc30d621ae4b9aeb79364028838.svg" alt="Alfadeca Plataforma" style="width: 17cqw; height: auto; display: block">
             <span style="font-size: 1.7cqw; color: #5F6B78; text-align: right">{{ cursoNombre }} · San Agustín de Atacama<br>Docente: María Sepúlveda Contreras</span>
           </div>
           <h1 class="pv-t">Planificación · Paso&nbsp;{{ pasoNom }} · Día&nbsp;{{ dia.n }}</h1>
@@ -565,7 +542,7 @@ class Component extends DCLogic {
       isDia: view === 'dia',
       libro,
       alertaMentora: pasoEsperado > pasoActual, pasoActual, pasoEsperado, diaHoy, pasoNom: nomP(pasoActual), espNom: nomP(pasoEsperado), totalP: TOTALP,
-      pasoDe: segundo ? '(' + pasoActual + ' de ' + TOTALP + ' pasos del año)' : 'de 20 pasos del año', hayLetras: !segundo && !!LET1[pasoActual],
+      pasoDe: segundo ? '(' + pasoActual + ' de ' + TOTALP + ')' : 'de 20', hayLetras: !segundo && !!LET1[pasoActual],
       letrasVal: segundo ? '' : (LET1[pasoActual] ? LET1[pasoActual] : ''),
       letrasPaso: segundo ? '' : (LET1[pasoActual] ? 'Letras ' + LET1[pasoActual] : ''),
       av: (function (a, e, lib) {
@@ -598,6 +575,7 @@ class Component extends DCLogic {
       setUpHasta: (v) => { const nm = String(v).replace('Paso ', ''); const ix = segundo ? PASOS2.indexOf(nm) + 1 : Number(nm); this.setState({ upHasta: ix }); },
       upTxt: !st.upHasta ? 'Elige hasta qué paso llegó tu curso para ver qué se marcará como completado.' : st.upHasta === pasoActual ? 'Se marcará como completado el Paso ' + nomP(pasoActual) + '.' : 'Se marcarán como completados los pasos ' + nomP(pasoActual) + ' al ' + nomP(st.upHasta) + '.',
       openUp: () => { clearTimeout(this._u); this.setState({ up: true, upOut: false, upHasta: null }); },
+      pickPaso: (p) => { clearTimeout(this._u); this.setState({ up: true, upOut: false, upHasta: p }); },
       closeUp: () => { this.setState({ upOut: true }); clearTimeout(this._u); this._u = setTimeout(() => this.setState({ up: false, upOut: false }), 240); },
       confirmUp: () => {
         const h = st.upHasta;

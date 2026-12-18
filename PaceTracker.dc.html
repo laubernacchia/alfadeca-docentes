@@ -24,6 +24,10 @@ body{margin:0}
 .ptk-line{transform-origin:left center;animation:ptkLine .45s cubic-bezier(.22,1,.36,1) backwards}
 .ptk-chip{animation:ptkChip .45s cubic-bezier(.22,1,.36,1) backwards}
 .ptk-band{animation:ptkBand .5s cubic-bezier(.22,1,.36,1) backwards}
+button.ptk-node{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+button.ptk-node:disabled{opacity:1}
+button.ptk-node:not(:disabled):hover{border-color:#1F9A55 !important;box-shadow:0 0 0 4px #CDEBD8;transform:scale(1.08)}
+button.ptk-node:focus-visible{outline:2px solid #5890C8;outline-offset:3px}
 .ptk-scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
 .ptk-head{container-type:inline-size}
 .ptk-c{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}
@@ -43,7 +47,7 @@ body{margin:0}
     <div class="ptk-c">
       <div class="ptk-c-main" style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
         <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Avance del curso</span>
-        <span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ actual }}</strong><span style="font-size: 16px; color: #5F6B78">de&nbsp;{{ total }} pasos del año</span></span>
+        <span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ actual }}</strong><span style="font-size: 16px; color: #5F6B78">de&nbsp;{{ total }}</span></span>
         <span role="img" aria-label="{{ aria }}" style="position: relative; display: block; height: 8px; border-radius: 4px; background: #EEF1F4; margin-top: 4px; max-width: 360px">
           <span class="ptk-fill" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ pctActual }}; border-radius: 4px; background: #1F9A55"></span>
           <span aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: {{ pctEsp }}; width: 2px; border-radius: 1px; background: #F5901F"></span>
@@ -66,7 +70,7 @@ body{margin:0}
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px">
       <div style="display: flex; flex-direction: column; gap: 2px">
         <span style="font-size: 15px; font-weight: 600; color: #5F6B78">Avance del curso</span>
-        <span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ actual }}</strong><span style="font-size: 16px; color: #5F6B78">de&nbsp;{{ total }} pasos del año</span></span>
+        <span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Paso&nbsp;{{ actual }}</strong><span style="font-size: 16px; color: #5F6B78">de&nbsp;{{ total }}</span></span>
       </div>
       <div class="ptk-metrics" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px 20px">
         <div style="display: flex; flex-direction: column; gap: 4px">
@@ -95,13 +99,13 @@ body{margin:0}
           <li id="{{ nd.id }}" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px">
             <sc-if value="{{ nd.chip }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; bottom: calc(100% + 2px); left: 50%; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: {{ nd.chipLine }}"></span><span class="ptk-chip" style="animation-delay: {{ nd.chipDelay }}; position: absolute; bottom: calc(100% + 12px); left: 50%; transform: {{ nd.chipX }}; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid {{ nd.chipBd }}; background: {{ nd.chipBg }}; color: {{ nd.chipFg }}; font-size: 15px; font-weight: 800; white-space: nowrap; box-sizing: border-box"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ nd.chipDot }}"></span>{{ nd.chipL }}</span></sc-if>
             <sc-if value="{{ nd.notFirst }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 14px; right: 50%; width: 100%; height: 4px; border-radius: 2px; background: #E6EAEE; overflow: hidden"><span class="ptk-line" style="animation-delay: {{ nd.lineDelay }}; display: block; height: 100%; background: {{ nd.line }}"></span></span></sc-if>
-            <span class="{{ nd.cls }}" style="animation-delay: {{ nd.delay }}; position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{ nd.bg }}; border: 3px solid {{ nd.ring }}; color: {{ nd.ic }}">
+            <button type="button" class="{{ nd.cls }}" onClick="{{ nd.pick }}" disabled="{{ nd.noPick }}" title="{{ nd.pickTip }}" aria-label="{{ nd.pickAria }}" style="animation-delay: {{ nd.delay }}; position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{ nd.bg }}; border: 3px solid {{ nd.ring }}; color: {{ nd.ic }}; padding: 0; font: inherit; cursor: {{ nd.cursor }}">
               <sc-if value="{{ nd.check }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
               <sc-if value="{{ nd.pin }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 5 3 3H7l3-3z"></path><path d="M12 12v8"></path></svg></sc-if>
               <sc-if value="{{ nd.flag }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M5 4h11l-2 4 2 4H5"></path></svg></sc-if>
               <sc-if value="{{ nd.dot }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #C7CDD3"></span></sc-if>
-            </span>
-            <span style="text-align: center; font-size: 15px; line-height: 20px; font-weight: {{ nd.fw }}; color: {{ nd.fg }}; white-space: pre-line">{{ nd.label }}</span>
+            </button>
+            <span title="{{ nd.tip }}" style="box-sizing: border-box; width: calc(100% + 12px); margin: 0 -6px; padding: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 15px; line-height: 20px; font-weight: {{ nd.fw }}; color: {{ nd.fg }}"><span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ nd.l1 }}</span><sc-if value="{{ nd.has2 }}" hint-placeholder-val="{{ false }}"><span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ nd.l2 }}</span></sc-if></span>
           </li>
         </sc-for>
       </ol>
@@ -128,7 +132,7 @@ body{margin:0}
   </sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"actual":{"editor":"number","default":6},"esperado":{"editor":"number","default":5},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"compact":{"editor":"boolean","default":false},"dia":{"editor":"number","default":3},"diasTotal":{"editor":"number","default":4},"diaRegistrado":{"editor":"boolean","default":false},"embebido":{"editor":"boolean","default":false},"monitoreos":{"editor":"boolean","default":true},"monActual":{"editor":"number","default":3},"$preview":{"width":1100,"height":250}}'>
+<script type="text/x-dc" data-dc-script data-props='{"actual":{"editor":"number","default":6},"esperado":{"editor":"number","default":5},"curso":{"editor":"enum","options":["1A","2A"],"default":"1A"},"compact":{"editor":"boolean","default":false},"dia":{"editor":"number","default":3},"diasTotal":{"editor":"number","default":4},"diaRegistrado":{"editor":"boolean","default":false},"onPick":{"editor":null},"embebido":{"editor":"boolean","default":false},"monitoreos":{"editor":"boolean","default":true},"monActual":{"editor":"number","default":3},"$preview":{"width":1100,"height":250}}'>
 class Component extends DCLogic {
   componentDidMount() { this._t = setTimeout(() => this.centrar(), 80); }
   componentWillUnmount() { clearTimeout(this._t); }
@@ -158,7 +162,7 @@ class Component extends DCLogic {
       const esp = n.t === 'paso' && n.p === E; const espPend = esp && !done && !now;
       const lineOn = i > 0 && isDone(raw[i - 1]) && (done || now);
       return {
-        id: now ? this._sid + '-now' : this._sid + '-' + i, notFirst: i > 0, label: n.label,
+        id: now ? this._sid + '-now' : this._sid + '-' + i, notFirst: i > 0, label: n.label, l1: n.label.split('\n')[0], l2: n.label.split('\n')[1] || '', has2: n.label.includes('\n'), tip: n.label.replace('\n', ' '),
         check: done, pin: now, flag: !done && !now && (n.t === 'alf' || esp), dot: !done && !now && n.t === 'paso' && !esp,
         cls: now ? 'ptk-node ptk-now' : espPend ? 'ptk-node ptk-esp' : 'ptk-node',
         bg: done ? '#1F9A55' : now ? '#5890C8' : espPend ? '#F5901F' : n.t === 'alf' ? '#EEF2F9' : '#FFFFFF',
@@ -168,6 +172,7 @@ class Component extends DCLogic {
         chip: esp || now, isNow: now, chipL: now && esp ? 'Actual y esperado' : now ? 'Actual' : 'Esperado',
         chipBg: now ? '#EEF2F9' : '#FFF1DC', chipFg: now ? '#004676' : '#8A4A00', chipBd: now ? '#5890C8' : '#F5901F', chipDot: now ? '#5890C8' : '#F5901F', chipLine: now ? '#5890C8' : '#F5901F',
         chipX: (A === E || Math.abs(A - E) > 1) ? 'translateX(-50%)' : (now ? (A > E ? 'translateX(-12px)' : 'translateX(calc(-100% + 12px))') : (E < A ? 'translateX(calc(-100% + 12px))' : 'translateX(-12px)')),
+        ...(() => { const ok = !!this.props.onPick && n.t === 'paso' && n.p >= A; const nom = nombrePaso(n.p || 0); return { noPick: !ok, cursor: ok ? 'pointer' : 'default', pickTip: ok ? 'Marcar como completado hasta el ' + nom : '', pickAria: ok ? 'Marcar como completado hasta el ' + nom : n.label.replace('\n', ' ') + (done ? ', completado' : now ? ', paso actual' : ''), pick: () => { if (ok) this.props.onPick(n.p); } }; })(),
         fw: n.t === 'alf' || done || now ? 700 : 600,
         fg: n.t === 'alf' ? '#004676' : (done || now) ? '#1F2A37' : '#6B7684',
         delay: (0.1 + i * 0.035).toFixed(3) + 's', lineDelay: (0.08 + i * 0.035).toFixed(3) + 's', chipDelay: (0.5 + i * 0.035).toFixed(3) + 's'
@@ -206,7 +211,7 @@ class Component extends DCLogic {
       dia: Number(this.props.dia ?? 3), diasTotal: Number(this.props.diasTotal ?? 4),
       diaAria: 'Día ' + (this.props.dia ?? 3) + ' de ' + (this.props.diasTotal ?? 4) + ' del Paso ' + A,
       diasSegs: Array.from({ length: Number(this.props.diasTotal ?? 4) }, (_, i) => { const d = Number(this.props.dia ?? 3); const reg = !!this.props.diaRegistrado; return i + 1 < d || (i + 1 === d && reg) ? { bg: '#1F9A55', bd: '0' } : i + 1 === d ? { bg: '#5890C8', bd: '0' } : { bg: '#EEF1F4', bd: '0' }; }),
-      minW: segundo ? '1560px' : '1180px',
+      minW: segundo ? '1800px' : '1180px',
       actual: A, esperado: E, total: TOTAL, cols: raw.length, nodos, bandas, mons, conMon: this.props.monitoreos !== false, leyendaMon: segundo ? 'M = Monitoreo mensual · se aplica en la fecha planificada' : 'M = Monitoreo · se aplica al completar el paso marcado', scrollId: this._sid,
       libro: { l: lib[0], bg: lib[1], fg: lib[2] },
       ritmo: d < 0 ? { l: -d === 1 ? '1 paso por delante' : -d + ' pasos por delante', bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' } : d === 0 ? { l: 'Al día', bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' } : { l: d === 1 ? '1 paso de desfase' : d + ' pasos de desfase', bg: '#FFF1DC', fg: '#8A4A00', dot: '#F5901F' },

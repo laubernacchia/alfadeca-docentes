@@ -73,7 +73,7 @@
     </svg>
     <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{ yTicks }}" as="t" hint-placeholder-count="6"><span style="position: absolute; left: calc(60 * 100% / 900); top: calc({{ t.ty }} * 100% / 300); transform: translate(-100%, -80%); transform-origin: 100% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: 400; color: #5F6B78">{{ t.l }}</span></sc-for><sc-for list="{{ xTicks }}" as="x" hint-placeholder-count="8"><span style="position: absolute; left: calc({{ x.x }} * 100% / 900); top: calc(272 * 100% / 300); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: {{ x.w }}; color: {{ x.c }}">{{ x.l }}</span><span style="position: absolute; left: calc({{ x.x }} * 100% / 900); top: calc(288 * 100% / 300); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: calc(15 * 100cqw / 900); font-weight: 400; color: #6B7684">{{ x.m }}</span></sc-for><span style="position: absolute; left: calc(866 * 100% / 900); top: calc({{ metaTy }} * 100% / 300); transform: translate(-100%, -80%); transform-origin: 100% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: 700; color: #C0353F">Meta&nbsp;{{ meta }}&nbsp;PPM</span><sc-for list="{{ evoPts }}" as="p" hint-placeholder-count="2"><span style="position: absolute; left: calc({{ p.x }} * 100% / 900); top: calc({{ p.ty }} * 100% / 300); transform: translate(-50%, -80%); transform-origin: 50% 80%; white-space: nowrap; line-height: 1; font-size: calc(16 * 100cqw / 900); font-weight: 700; color: #004676">{{ p.v }}</span></sc-for></div>
     </div>
-    <p aria-hidden="true" style="margin: 6px 0 0 0; text-align: center; font-size: 15px; line-height: 20px; font-weight: 700; color: #3B4652">Monitoreo</p>
+    <p aria-hidden="true" style="margin: 6px 0 0 0; text-align: center; font-size: 15px; line-height: 20px; font-weight: 700; color: #3B4652">Monitoreo mensual</p>
   </div>
 
   <div style="height: 1px; background: #E3E8EF; margin: 22px 0"></div>
@@ -84,11 +84,7 @@
         <h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Velocidad lectora por estudiante</h3>
         <p style="margin: 6px 0 0 0; max-width: 680px; font-size: 16px; line-height: 22px; color: #5F6B78">{{ indSub }}</p>
       </div>
-      <div role="radiogroup" aria-label="Monitoreo" class="alf-seg">
-        <sc-for list="{{ tomas }}" as="tm" hint-placeholder-count="2">
-          <button role="radio" aria-checked="{{ tm.sel }}" class="{{ tm.cls }}" onClick="{{ tm.pick }}" style="height: 34px; padding: 0 14px; border-radius: 999px; font-size: 15px">{{ tm.l }}</button>
-        </sc-for>
-      </div>
+      <div style="width: min(260px, 100%); position: relative; z-index: 6"><dc-import name="Select" label="Monitoreo" value="{{ tomaSel }}" options="{{ tomasOpts }}" onChange="{{ setToma }}" hint-size="100%,76px"></dc-import></div>
     </div>
     <ul aria-hidden="true" style="list-style: none; margin: 20px 0 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px">
       <sc-for list="{{ rangos }}" as="rg" hint-placeholder-count="6"><li style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; color: #1F2A37"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ rg.c }}"></span>{{ rg.l }}</li></sc-for>
@@ -165,7 +161,9 @@ class Component extends DCLogic {
       evoPath: pts.map((p, i) => (i ? 'L ' : 'M ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' '),
       evoPts: pts.map((p, i) => ({ x: p.x.toFixed(1), y: p.y.toFixed(1), ty: (p.y - 14).toFixed(1), v: p.v, d: (0.4 + i * 0.25).toFixed(2) + 's', tip: p.l + ' · Promedio del curso: ' + p.v + ' PPM · Meta: ' + META + ' PPM' })),
       evoAria: 'Promedio del curso: ' + pts.map((p) => p.l + ' ' + p.v + ' PPM').join(', ') + '. Meta del grado ' + META + ' PPM.',
-      tomas: [['M1', 'Monitoreo 1 · Mar'], ['M2', 'Monitoreo 2 · Abr']].map(([k, l]) => ({ l, sel: k === toma ? 'true' : 'false', cls: k === toma ? 'vl-seg vl-seg-on' : 'vl-seg', pick: () => this.setState({ toma: k, wave: (st.wave || 0) + 1 }) })),
+      tomaSel: toma === 'M1' ? 'Monitoreo 1 · marzo' : 'Monitoreo 2 · abril',
+      tomasOpts: ['Monitoreo 2 · abril', 'Monitoreo 1 · marzo'],
+      setToma: (v) => this.setState({ toma: v.indexOf('Monitoreo 1') === 0 ? 'M1' : 'M2', wave: (st.wave || 0) + 1 }),
       bAnim: (st.wave || 0) % 2 ? 'vlBarB' : 'vlBar',
       indSub: (toma === 'M1' ? 'Monitoreo 1 · Paso ABC (marzo)' : 'Monitoreo 2 · Bongo (abril)') + ' · de mayor a menor velocidad.',
       barras: lista.map((x, i) => {

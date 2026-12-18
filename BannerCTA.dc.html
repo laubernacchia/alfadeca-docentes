@@ -20,13 +20,13 @@ body{margin:0}
 </style>
 </helmet>
 <sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ false }}">
-<section class="bc-banner" style="box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 18px 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DCE3EA; font-family: 'Inter', system-ui, sans-serif">
-  <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-width: 0">
-    <span aria-hidden="true" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; background: {{ iconBg }}; display: flex; align-items: center; justify-content: center; font-size: 24px">{{ emoji }}</span>
-    <span style="font-size: 20px; line-height: 26px; font-weight: 700; color: #004676">{{ title }}</span>
-    <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FFE3BC; color: #8A4A00; font-size: 15px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ badge }}</span>
+<section class="bc-banner" aria-disabled="true" aria-label="{{ ariaSoon }}" style="position: relative; box-sizing: border-box; height: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 20px; margin-top: 14px; border-radius: 16px; background: #F6F7F9; border: 1.5px dashed #B8C2CD; cursor: not-allowed; font-family: 'Inter', system-ui, sans-serif">
+  <span style="position: absolute; top: -14px; right: 12px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FFE3BC; color: #8A4A00; font-size: 15px; font-weight: 700; box-shadow: 0 0 0 3px #FFFFFF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ badge }}</span>
+  <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; background: #EEF1F4; display: flex; align-items: center; justify-content: center"><span style="font-size: 26px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; filter: grayscale(1) opacity(.55)">{{ emoji }}</span></span>
+  <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+    <span style="font-size: 20px; line-height: 26px; font-weight: 700; color: #4B5866">{{ title }}</span>
+    <span style="font-size: 15px; line-height: 20px; color: #5F6B78">{{ text }}</span>
   </span>
-  <span style="font-size: 16px; line-height: 22px; color: #5F6B78">{{ text }}</span>
 </section>
 </sc-if>
 <sc-if value="{{ noBadge }}" hint-placeholder-val="{{ true }}">
@@ -55,6 +55,7 @@ class Component extends DCLogic {
       ctaLabel: p.ctaLabel ?? 'Contactar al equipo',
       badge: p.badge || '',
       hasBadge: !!p.badge,
+      ariaSoon: (p.title || '') + ' (próximamente). ' + (p.text || ''),
       noBadge: !p.badge,
       isDone: !!p.done && !p.badge,
       doneLabel: p.doneLabel || 'Solicitud enviada',

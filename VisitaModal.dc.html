@@ -144,7 +144,7 @@ class Component extends DCLogic {
         { k: 'Qué se hará', v: 'Observación de clase y Monitoreo 3 (Pasos 3 a 5).' },
         { k: 'Duración', v: '90 minutos, durante la clase de lenguaje.' }
       ],
-      preparar: ['Ten listo el Libro A en el Paso 4, que corresponde a esa semana.', 'Revisa el feedback del acompañamiento del 14 May, 2026.', 'Prepara la lista de estudiantes en apoyo para conversar sobre ellos.'],
+      preparar: ['Ten listo el Libro A en el Paso 4, que corresponde a esa semana.', 'Revisa la retroalimentación del acompañamiento del 14 May, 2026.', 'Prepara la lista de estudiantes en apoyo para conversar sobre ellos.'],
       irCambio: () => this.setState({ paso: 'cambio', err: null, fecha: sol ? sol.fecha : st.fecha, motivo: sol ? sol.motivo : st.motivo, porque: sol ? sol.porque : st.porque }),
       volver: () => this.setState({ paso: 'info', err: null }),
       fecha,

@@ -89,9 +89,9 @@ a{color:#004676}
 @keyframes alfMascot{0%{opacity:0;transform:translateY(14px) rotate(-6deg)}60%{opacity:1;transform:translateY(-3px) rotate(2deg)}100%{opacity:1;transform:none}}
 .alf-mascot{animation:alfMascot .9s cubic-bezier(.22,1,.36,1) .35s backwards}
 @media (max-width:720px){.alf-mascot{display:none}}
-.alf-qa-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-@media (max-width:1180px){.alf-qa-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.alf-qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alf-qa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1180px){.alf-qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.alf-qa-grid{grid-template-columns:minmax(0,1fr)}}
 .alf-qa{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background-color .25s ease,border-color .25s ease}
 .alf-qa:hover,.alf-qa:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,58,91,.10);background:#FFFFFF !important;border-color:#DCE3EA !important}
 @property --alfAng{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -100,6 +100,8 @@ a{color:#004676}
 .alf-qa:active::after{animation:alfQaSweepB 1.3s cubic-bezier(.45,.05,.35,1) 1}
 @keyframes alfQaSweepA{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
 @keyframes alfQaSweepB{0%{--alfAng:0deg;opacity:0}12%{opacity:1}85%{opacity:1}100%{--alfAng:360deg;opacity:0}}
+.alf-qa:not(.alf-qa-soon):hover .alf-ctx-arr,.alf-qa:not(.alf-qa-soon):focus-visible .alf-ctx-arr{transform:translateX(2px);background:#004676 !important;color:#FFFFFF !important}
+.alf-qa:not(.alf-qa-soon):hover .alf-ctx,.alf-qa:not(.alf-qa-soon):focus-visible .alf-ctx{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .alf-qa-go{background:transparent;color:#004676;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease}
 .alf-qa:hover .alf-qa-go,.alf-qa:focus-visible .alf-qa-go{transform:translateX(2px);background:#004676;color:#FFFFFF}
 .alf-qa:active{transform:translateY(-1px) scale(.99)}
@@ -224,9 +226,9 @@ a{color:#004676}
 .epm-res:hover .epm-res-arr{transform:translateX(2px);background:#004676;color:#FFFFFF}
 .epm-res:focus-visible,.epm-cta:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
 .epm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.epm-fecha{margin-top:-6px;display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:18px;color:#6B7684}
+.epm-fecha{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:18px;color:#6B7684}
 .epm-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#004676;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
-.epm-cta:hover{background:#EEF2F9;color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.18)}
+
 .epm-cta:active{transform:scale(.98)}
 @media (max-width:860px){.epm-grid{grid-template-columns:minmax(0,1fr)}.epm-res-col{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid #E3E8EF}}
 @media (max-width:480px){.epm-cta{width:100%;justify-content:center}}
@@ -240,9 +242,11 @@ a{color:#004676}
 .mc-hoy-izq,.mc-hoy-cta{display:contents}
 .mc-hoy-izq>*{grid-column:1;margin:0 !important;min-width:0}
 .mc-hoy-cta>*{grid-column:2;justify-self:end}
-.mc-hoy-izq>:nth-child(1),.mc-hoy-cta>:nth-child(1){grid-row:1}
-.mc-hoy-izq>:nth-child(2),.mc-hoy-cta>:nth-child(2){grid-row:2}
-.mc-hoy-izq>:nth-child(3),.mc-hoy-cta>:nth-child(3){grid-row:3}
+.mc-hoy-izq>:nth-child(1){grid-row:1}
+.mc-hoy-izq>:nth-child(2){grid-row:2}
+.mc-hoy-izq>:nth-child(3){grid-row:3}
+.mc-hoy-cta>:nth-child(1){grid-row:1;align-self:center}
+.mc-hoy-cta>:nth-child(2){grid-row:2;align-self:center}
 .mc-hoy-cta .alf-cta{gap:10px}
 .mc-plan{container-type:inline-size}
 @container (max-width:720px){.mc-hoy{display:flex;flex-direction:column;align-items:stretch;gap:16px}.mc-hoy-izq{display:flex;flex-direction:column;gap:10px}.mc-hoy-cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:16px;border-top:1px solid #E3E8EF}.mc-hoy-cta>*{justify-self:auto}.mc-hoy-cta>span:last-child{text-align:left !important}}
@@ -327,7 +331,7 @@ a{color:#004676}
 .mc-mini-body{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:2px}
 @media (max-width:640px){.mc-plan-row{flex-direction:column;gap:16px}.mc-plan-div{height:1px}.mc-plan-seg,.mc-plan-seg+.mc-plan-div+.mc-plan-seg{padding:0}}
 .alf-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;box-sizing:border-box;border:1.5px solid #004676;border-radius:999px;background:#004676;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
-.alf-cta:hover{background:#EEF2F9;color:#004676;box-shadow:0 6px 16px rgba(28,111,163,.18)}
+
 .alf-cta:active{transform:scale(.98)}
 .alf-cta:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
 .alf-h2ico{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -354,6 +358,11 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
 body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):active{transform:translateY(-1px) scale(.99)}
 body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan)::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):hover::after,body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):focus-within::after{animation:alfQaSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+/* Barrido del borde en todos los elementos clickeables tipo tarjeta (18 dic 2026) */
+body :is(.ik-card:not(.ik-off),.sp-st-btn,.epm-res,.mc-res,.ap-page,.alf-tile){position:relative}
+body :is(.ik-card:not(.ik-off),.sp-st-btn,.epm-res,.mc-res,.ap-page,.alf-tile)::after{content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--alfAng),rgba(110,122,135,0) 0deg,rgba(110,122,135,0) 220deg,rgba(110,122,135,.35) 300deg,#6E7A87 340deg,rgba(110,122,135,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+body :is(.ik-card:not(.ik-off),.sp-st-btn,.epm-res,.mc-res,.ap-page,.alf-tile):hover::after,body :is(.ik-card:not(.ik-off),.sp-st-btn,.epm-res,.mc-res,.ap-page,.alf-tile):focus-visible::after{animation:alfQaSweepA 1.3s cubic-bezier(.45,.05,.35,1) 1}
+@media (prefers-reduced-motion:reduce){body :is(.ik-card,.sp-st-btn,.epm-res,.mc-res,.ap-page,.alf-tile)::after{animation:none !important}}
 @media (prefers-reduced-motion:reduce){body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan),body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan):hover{transform:none}body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-plan)::after{animation:none !important}}
 .alf-mhead{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:60px;padding:0 8px;background:#004676;color:#FFFFFF}
 .alf-mbtn{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -379,6 +388,12 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
 .tx-def dd{margin:0;color:#3B4652}
 .tx-def dd em{display:block;font-style:normal;color:#5F6B78}
 .alf-seg button:focus-visible{outline:2px solid #5890C8;outline-offset:2px}
+
+/* Botones azules: hover con relleno de izquierda a derecha (18 dic 2026) */
+.alf-cta,.epm-cta{background-image:linear-gradient(90deg,#1A6AA6,#1A6AA6) !important;background-repeat:no-repeat !important;background-position:left center !important;background-size:0% 100% !important;transition:background-size .55s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,transform .35s cubic-bezier(.22,1,.36,1),border-color .35s ease !important}
+.alf-cta:hover,.epm-cta:hover,.alf-cta:focus-visible,.epm-cta:focus-visible{background-color:#004676 !important;background-size:100% 100% !important;border-color:#1A6AA6 !important;color:#FFFFFF !important;box-shadow:0 8px 20px rgba(0,70,118,.25) !important;transform:translateY(-1px)}
+.alf-cta:active,.epm-cta:active{transform:translateY(0) scale(.98)}
+@media (prefers-reduced-motion:reduce){.alf-cta,.epm-cta{transition:none !important}}
 </style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #E4ECF5; font-family: 'Inter', system-ui, sans-serif; color: #1F2A37">
@@ -396,7 +411,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <header class="alf-mhead">
         <button class="alf-mbtn" onClick="{{ openMob }}" aria-label="Abrir menú" aria-expanded="{{ mobMenuAria }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-        <img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="height: 26px; width: auto; display: block; filter: brightness(0) invert(1)">
+        <img src="assets/65f32f2e0881e0c5cfa44b99cc96795e.svg" alt="Alfadeca Plataforma" style="height: 38px; width: auto; display: block">
         <span style="flex: 1 1 auto"></span>
         <button class="alf-mbtn" onClick="{{ openNotif }}" aria-label="{{ bellAria }}" style="position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #E0455F; color: #FFFFFF; font-size: 15px; font-weight: 800; line-height: 20px; text-align: center">{{ unreadN }}</span></sc-if></button>
       </header>
@@ -442,14 +457,14 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
           <h1 style="margin: 4px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676"><span class="alf-wave" aria-hidden="true">👋</span> Hola, María. ¿Qué deseas hacer hoy?</h1>
           <div class="alf-qa-grid" style="margin-top: 24px">
             <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
-              <button class="{{ q.cls }}" onClick="{{ q.go }}" aria-disabled="{{ q.dis }}" aria-label="{{ q.aria }}" style="animation-delay: {{ q.delay }}; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 168px; box-sizing: border-box; padding: 16px 16px 18px 16px; border: 1px solid {{ q.bd }}; border-radius: 16px; background: {{ q.cardBg }}; font-family: inherit; text-align: left; cursor: {{ q.cursor }}">
+              <button class="{{ q.cls }}" onClick="{{ q.go }}" aria-disabled="{{ q.dis }}" aria-label="{{ q.aria }}" style="animation-delay: {{ q.delay }}; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; box-sizing: border-box; padding: 16px 16px 16px 16px; border: 1px solid {{ q.bd }}; border-radius: 16px; background: {{ q.cardBg }}; font-family: inherit; text-align: left; cursor: {{ q.cursor }}">
                 <span aria-hidden="true" style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; background: {{ q.bg }}; display: flex; align-items: center; justify-content: center">
                   <span style="font-size: 26px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; filter: {{ q.emoFilter }}">{{ q.emoji }}</span>
                 </span>
                 <span style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
                   <sc-if value="{{ q.soon }}" hint-placeholder-val="{{ false }}"><span class="alf-soon-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Próximamente</span></sc-if>
                   <span style="font-size: 20px; line-height: 26px; font-weight: 700; color: {{ q.tFg }}">{{ q.t }}</span>
-                  <span style="min-height: 40px; font-size: 15px; line-height: 20px; color: {{ q.dFg }}">{{ q.d }}</span>
+                  <span style="font-size: 15px; line-height: 20px; color: {{ q.dFg }}">{{ q.d }}</span>
                 </span>
               </button>
             </sc-for>
@@ -480,17 +495,15 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
                   <div class="mc-hoy">
                     <div class="mc-hoy-izq">
                       <span class="mc-plan-h"><span class="mc-ico mc-ico-plan" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.5 12h7M12.5 8.5l3.5 3.5-3.5 3.5"></path></svg></span>Clase de hoy</span>
-                      <span style="display: flex; flex-wrap: wrap; align-items: baseline; margin-top: 14px; gap: 4px 8px"><strong style="font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ c.pasoTit }}</strong><span style="font-size: 16px; color: #5F6B78">{{ c.pasoDe }}</span><span style="display: inline-flex; align-self: center; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ c.libro.bg }}; color: {{ c.libro.fg }}; font-weight: 700; white-space: nowrap">{{ c.libro.l }}</span></span>
+                      <span style="display: flex; flex-wrap: wrap; align-items: baseline; margin-top: 14px; gap: 4px 8px"><strong style="font-size: 32px; line-height: 36px; font-weight: 800; color: #1F2A37">{{ c.pasoTit }}</strong><span style="display: inline-flex; align-items: baseline; gap: 6px; color: #1F2A37"><span style="font-size: 20px; font-weight: 700">{{ c.pasoDe }}</span></span><span style="display: inline-flex; align-self: center; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ c.libro.bg }}; color: {{ c.libro.fg }}; font-weight: 700; white-space: nowrap">{{ c.libro.l }}</span></span>
                       <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 15px; line-height: 20px">
                         <span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ c.rtBg }}; color: {{ c.rtFg }}; font-size: 15px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{ c.rtDot }}"></span>{{ c.rtTxt }}</span>
                         <span style="color: #3B4652">Esperado a esta fecha: <strong style="font-weight: 700; color: #1F2A37">{{ c.espTxt }}</strong></span>
-                        <sc-if value="{{ c.alerta }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 14px; background: #FFF1DC; color: #8A4A00; font-size: 15px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"></path><path d="M10 20.5a2.2 2.2 0 0 0 4 0"></path></svg>Se avisó a tu mentora</span></sc-if>
                       </div>
                     </div>
                     <div class="mc-hoy-cta">
                       <button class="alf-cta" onClick="{{ c.goAvance }}" aria-label="{{ c.ariaRegistrar }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>Registrar clase de hoy</button>
                       <span style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-weight: 700; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg>{{ c.semana }}</span>
-                      <span style="max-width: 280px; text-align: right; font-size: 15px; line-height: 20px; color: #3B4652">Marca el Día&nbsp;{{ c.diaHoy }} como enseñado y libera su contenido en la app de casa.</span>
                     </div>
                   </div>
                   </div>
@@ -507,7 +520,6 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
                       <div class="epm-col">
                         <span class="epm-kpi"><strong>{{ c.monHechos }}</strong><span class="epm-kpi-de">de&nbsp;{{ c.n }}</span><span class="epm-kpi-u">estudiantes ya monitoreados</span></span>
                         <span class="epm-bar" aria-hidden="true"><span style="width: {{ c.monPct }}"></span></span>
-                        <span class="epm-sub">Faltan {{ c.monPend }} estudiantes por monitorear.</span>
                         <span class="epm-fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ c.resFecha }}</span>
                       </div>
                       <div class="epm-col epm-res-col">
@@ -1111,7 +1123,7 @@ body :is(.alf-card,.ac-card,.ea-card,.rc-card,.ap-card,.sp-card,.mc-mini,.mc-pla
 <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ false }}">
   <div class="alf-bye" role="dialog" aria-modal="true" aria-label="Sesión cerrada" style="position: fixed; inset: 0; z-index: 90; background: #EEF2F9; display: flex; align-items: center; justify-content: center; padding: 24px; font-family: 'Inter', system-ui, sans-serif">
     <div class="alf-rise" style="animation-delay: .15s; width: 420px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 20px 60px rgba(11,58,91,.12)">
-      <img src="assets/878bf87d2faabab65e0f032b3692a55c.svg" alt="Alfadeca" style="width: 260px; height: auto; display: block">
+      <img src="assets/7a6d9cc30d621ae4b9aeb79364028838.svg" alt="Alfadeca Plataforma" style="width: 260px; height: auto; display: block">
       <h2 style="margin: 18px 0 0 0; font-size: 24px; font-weight: 700; color: #004676; line-height: 30px">Cerraste tu sesión</h2>
       <p style="margin: 6px 0 22px 0; font-size: 16px; line-height: 21px; color: #5F6B78">Tus cambios quedaron guardados. ¡Hasta pronto, María!</p>
       <dc-import name="Boton" label="Volver a ingresar" variant="primary" icon="enter" onClick="{{ reingresar }}" hint-size="200px,46px"></dc-import>
@@ -1351,7 +1363,7 @@ class Component extends DCLogic {
       'Inicial': { bg: '#FDEEE3', fg: '#A1461F', dot: '#E0455F' },
       'En proceso': { bg: '#FCF6D2', fg: '#8A6D00', dot: '#F5901F' },
       'Lector primario': { bg: '#E6F3E2', fg: '#2F6B2E', dot: '#1F9A55' },
-      'Comprensivo': { bg: '#CFE6D4', fg: '#1F5E2B', dot: '#187A44' }
+      'Lector comprensivo': { bg: '#CFE6D4', fg: '#1F5E2B', dot: '#187A44' }
     };
     const chips = (l, ok, seed) => {
       const ordenados = l.map((x, i) => i).sort((a, b) => ((a * 7 + seed * 3) % 11) - ((b * 7 + seed * 3) % 11));
@@ -1397,7 +1409,7 @@ class Component extends DCLogic {
       { id: 1, tag: 'Sistema', t: 'Monitoreo 3 en curso', d: 'Te faltan 19 estudiantes por monitorear en el Monitoreo 3 (Pasos 3 a 5) de 1° Básico A.', time: 'Hace 1 hora', read: false, act: 'monitoreo', cta: 'Continuar monitoreo' },
       { id: 6, tag: 'Personal', t: 'Próximo acompañamiento', d: 'Leandro Ávila Rojas te acompañará en clase el jueves 28 May, 2026 a las 10:00.', time: 'Hace 3 horas', read: false, act: 'visita', cta: 'Ver detalle del acompañamiento' },
       { id: 7, tag: 'Sistema', t: 'Registra la clase de hoy', d: 'El Día 3 del Paso 3 aún no está registrado.', time: 'Hoy a las 08:00', read: false, act: 'avance', cta: 'Registrar clase' },
-      { id: 3, tag: 'Personal', t: 'Recibiste feedback de un acompañamiento', d: 'Leandro Ávila Rojas envió feedback del acompañamiento del 14 May, 2026.', time: '14 May, 2026 · 17:10', read: true, act: 'feedback', cta: 'Ver feedback' },
+      { id: 3, tag: 'Personal', t: 'Recibiste retroalimentación de un acompañamiento', d: 'Leandro Ávila Rojas envió la retroalimentación del acompañamiento del 14 May, 2026.', time: '14 May, 2026 · 17:10', read: true, act: 'feedback', cta: 'Ver retroalimentación' },
       { id: 2, tag: 'Sistema', t: 'Clase registrada', d: 'Registraste el Día 2 del Paso 3 con 1° Básico A.', time: 'Ayer a las 16:35', read: true },
       { id: 4, tag: 'Personal', t: 'Follow-up', d: 'Tu mentor te pide revisar los comentarios del último acompañamiento.', time: '8 May, 2026 · 14:22', read: true, act: 'feedback', cta: 'Revisar comentarios' }
     ];
@@ -1504,7 +1516,7 @@ class Component extends DCLogic {
         'Con 8 de 10 palabras o más, avanza al paso siguiente.',
         'Con menos de 8 de 10, retoma el mismo paso.',
         'Si en Paso 1 lee menos de 8 de 10 palabras y reconoce menos de 8 de las 9 letras, empieza por Reconocer Letras.',
-        'Camino lector: Inicial al reconocer las 5 vocales y 4 consonantes (Pasos 1 y 2), y En proceso al reconocer 15 fonemas (Pasos 3 a 5).',
+        'Camino lector: Inicial al reconocer las vocales y 4 consonantes y relacionarlas con sus sonidos (Pasos 1 y 2), y En proceso al conocer 15 fonemas y leer palabras y frases (Pasos 3 a 5).',
         'Puedes cambiar el punto de inicio antes de comenzar si lo consideras necesario.'
       ].map((t, i) => ({ t, delay: (0.6 + i * 0.06).toFixed(2) + 's' })),
       nivelSug: niveles[nivelAlumno],
@@ -1540,7 +1552,7 @@ class Component extends DCLogic {
       guiaOtra: esAlf,
       guiaAccs: [
         { k: 'mon', t: 'Monitoreo mensual', opcional: false, d: 'Evaluación breve que aplicas cada mes para ver qué letras y palabras reconoce cada estudiante y orientar tus próximas clases.', pasosT: 'Pasos para realizar el monitoreo:', pasos: null, nota: 'El monitoreo es una herramienta de apoyo a la enseñanza. Su objetivo es reconocer los avances de cada estudiante y ayudarte a planificar los próximos pasos.' },
-        { k: 'alf', t: 'AlfaRuta', opcional: true, d: 'Evaluación de profundización, opcional, para los estudiantes con más dificultades. Puedes aplicarla a algunos estudiantes o a todo el curso.', pasosT: 'Pasos para aplicar AlfaRuta:', pasos: [{ b: 'Elige a los estudiantes:', t: 'quienes necesitan una mirada más profunda (por ejemplo, quienes leen menos de 8 de las 10 palabras del paso).' }, { b: 'Aplica por habilidad:', t: 'conciencia fonológica, comprensión oral, lectura de pseudopalabras y comprensión lectora.' }, { b: 'Registra las respuestas', t: 'de cada estudiante en la app.' }, { b: 'Revisa los resultados', t: 'en Evaluaciones y Progreso.' }], nota: 'El Camino Lector, junto con la calidad y la velocidad lectora, es la medida principal de avance. AlfaRuta solo profundiza en los casos que lo necesitan.' }
+        { k: 'alf', t: 'AlfaRuta', opcional: true, d: 'Evaluación de profundización, opcional, para los estudiantes con más dificultades. Puedes aplicarla a algunos estudiantes o a todo el curso.', pasosT: 'Pasos para aplicar AlfaRuta:', pasos: [{ b: 'Elige a los estudiantes:', t: 'quienes necesitan una mirada más profunda (por ejemplo, quienes leen menos de 8 de las 10 palabras del paso).' }, { b: 'Aplica por habilidad:', t: 'conciencia fonológica, comprensión oral, lectura de pseudopalabras y comprensión lectora.' }, { b: 'Registra las respuestas', t: 'de cada estudiante en la app.' }, { b: 'Revisa los resultados', t: 'en Evaluaciones y progreso.' }], nota: 'El Camino Lector, junto con la calidad y la velocidad lectora, es la medida principal de avance. AlfaRuta solo profundiza en los casos que lo necesitan.' }
       ].map((a) => { const exp = (st.guiaAcc || null) === a.k; return Object.assign({}, a, { pasos: a.pasos || guiaPasosBase, exp: exp ? 'true' : 'false', rows: exp ? '1fr' : '0fr', op: exp ? 1 : 0, rot: exp ? 'rotate(180deg)' : 'rotate(0deg)', toggle: () => this.setState({ guiaAcc: exp ? null : a.k }) }); }),
       guiaPasos: guiaPasosBase.map((g, i) => Object.assign({ delay: (0.3 + i * 0.07).toFixed(2) + 's' }, g)),
 
@@ -1698,7 +1710,7 @@ class Component extends DCLogic {
         if (id === 'avance') { this.setState({ screen: 'avance', drawer: null }); this.top(); return; }
         if (id === 'perfil') { this.setState({ screen: 'perfil', drawer: null, destacarMon: false }); this.top(); return; }
         if (id === 'acerca') { this.setState({ screen: 'acerca', drawer: null }); this.top(); return; }
-        const nombres = { avance: 'Avance de Pasos', perfil: 'Perfil Súper Profe', recursos: 'Recursos', acerca: 'Acerca de Alfadeca' };
+        const nombres = { avance: 'Avance de pasos', perfil: 'Perfil Súper Profe', recursos: 'Recursos', acerca: 'Acerca de Alfadeca' };
         this.showToast((nombres[id] || 'Esta sección') + ': pantalla por diseñar.');
       },
       isInicio: screen === 'inicio',
@@ -1790,9 +1802,9 @@ class Component extends DCLogic {
               diasAria: c.dia + ': ' + (d - 1) + (d - 1 === 1 ? ' día realizado' : ' días realizados') + ', hoy el día ' + d };
           })(),
           pasoTit: id === '2A' ? 'Paso ' + c.pasoLbl : c.pasoLbl,
-          pasoDe: id === '2A' ? '(' + c.paso + ' de 24 pasos del año)' : 'de 20 pasos del año',
+          pasoDe: id === '2A' ? '(' + c.paso + ' de 24)' : 'de 20',
           espTxt: id === '2A' ? 'Paso ' + c.espLbl : c.espLbl,
-          semana: 'Semana 3 · 18 al 21 May, 2026',
+          semana: '20 May, 2026',
           diaHoy: (/(\d+) de/.exec(c.dia) || [0, 1])[1],
           ariaRegistrar: 'Registrar la clase de hoy de ' + c.nombre + ' (' + c.pasoLbl + ', ' + c.dia + ')',
           alerta: c.esperado > c.paso,
@@ -1801,7 +1813,7 @@ class Component extends DCLogic {
             return { diasSeg: Array.from({ length: dt }, (_, k) => ({ bg: k + 1 < d ? '#1F9A55' : k + 1 === d ? '#5890C8' : '#D4DEF0' })), diasTxt: (d - 1) + (d - 1 === 1 ? ' realizado' : ' realizados') + ' · hoy el Día ' + d,
               pctAct: ((c.paso - 0.5) / T * 100).toFixed(1) + '%', pctEsp: ((c.esperado - 0.5) / T * 100).toFixed(1) + '%', anioTxt: 'Paso ' + c.paso + ' de ' + T + ' · naranja = esperado' }; })(),
           ariaLista: 'Ver la lista de los ' + c.n + ' estudiantes de ' + c.nombre,
-          ariaAvance: 'Clase de hoy: ' + c.pasoLbl + ', ' + c.libro.l + ', ' + c.dia + ' por registrar. Esperado: ' + c.espLbl + ', ' + c.ritmo.l + '. Ir a Avance de Pasos',
+          ariaAvance: 'Clase de hoy: ' + c.pasoLbl + ', ' + c.libro.l + ', ' + c.dia + ' por registrar. Esperado: ' + c.espLbl + ', ' + c.ritmo.l + '. Ir a Avance de pasos',
           ariaMon: 'Monitoreo ' + c.mon + ' de ' + c.monTot + ': ' + c.monHechos + ' de ' + c.n + ' estudiantes ya monitoreados. ' + ((c.monEstado || 'curso') === 'fin' ? 'Ver resultados' : (c.monEstado || 'curso') === 'pend' ? 'Iniciar monitoreo' : 'Continuar monitoreo'),
           ariaPaf: (id === '2A' ? 5 : 26) + ' estudiantes leen PAF. Ver quiénes son',
           ariaTextos: (id === '2A' ? 25 : 2) + ' estudiantes leen textos. Ver quiénes son',
@@ -1852,14 +1864,14 @@ class Component extends DCLogic {
       reingresar: () => { this.setState({ loggedOut: false, screen: 'inicio' }); this.top(); },
       pendiente: (e) => { if (e && e.preventDefault) e.preventDefault(); this.showToast('Esta pantalla todavía no está en el prototipo.'); },
       quick: [
-        { t: 'Registrar avance', d: 'Marca las clases que has realizado', bg: '#E6F3E2', fg: '#2F6B2E', iCheck: true, emoji: '✅', go: 'avance' },
-        { t: 'Iniciar evaluación', d: 'Aplica un monitoreo o una AlfaRuta', bg: '#FDE7E7', fg: '#C0353F', iList: true, emoji: '📋', go: 'setup' },
-        { t: 'Explorar recursos', d: 'Encuentra actividades y materiales', bg: '#FCF6D2', fg: '#8A6D00', iBook: true, emoji: '📚', go: 'recursos' },
-        { t: 'Grupos de apoyo', d: 'Registra el apoyo a tus estudiantes', bg: '#EEF1F4', fg: '#8E979F', iGroup: true, emoji: '🤝', go: 'soon' },
-        { t: 'Priorización', d: 'Define a quién apoyar primero', bg: '#EEF1F4', fg: '#8E979F', iGroup: true, emoji: '🎯', go: 'soon' }
+        { t: 'Registrar avance', d: 'Marca las clases que has realizado', bg: '#E6F3E2', fg: '#2F6B2E', iCheck: true, emoji: '✅', go: 'avance', cta: 'Registrar' },
+        { t: 'Iniciar evaluación', d: 'Aplica un monitoreo o una AlfaRuta', bg: '#FDE7E7', fg: '#C0353F', iList: true, emoji: '📋', go: 'setup', cta: 'Iniciar' },
+        { t: 'Explorar recursos', d: 'Encuentra actividades y materiales', bg: '#FCF6D2', fg: '#8A6D00', iBook: true, emoji: '📚', go: 'recursos', cta: 'Ver recursos' },
+        { t: 'Grupos de apoyo', d: 'Registra el apoyo a tus estudiantes', bg: '#EEF1F4', fg: '#8E979F', iGroup: true, emoji: '🤝', go: 'soon', cta: 'Ver grupos' }
       ].map((q, i) => Object.assign({ iCheck: false, iList: false, iGroup: false, iBook: false }, q, {
         delay: (introOn ? 1.2 + i * 0.1 : 0.08 + i * 0.06).toFixed(2) + 's',
         soon: q.go === 'soon',
+        ctaFg: q.go === 'soon' ? '#8E979F' : '#004676', arrBg: q.go === 'soon' ? '#EEF1F4' : '#FFFFFF',
         dis: q.go === 'soon' ? 'true' : 'false',
         cls: 'alf-qa' + (q.go === 'soon' ? ' alf-qa-soon' : '') + (introOn ? ' alf-in-qa' : ' alf-rise'),
         cursor: q.go === 'soon' ? 'not-allowed' : 'pointer',
